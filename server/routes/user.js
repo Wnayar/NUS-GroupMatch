@@ -9,6 +9,7 @@ router.post('/', async (req, res) => {
         const query = {email: req.body.email};
         const result = await collection.findOne(query);
         res.send({approved: 'true'});
+        console.log('success');
     } catch(err) {
         console.log(err);
     }
