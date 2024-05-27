@@ -5,15 +5,13 @@ const router = express.Router();
 
 router.post('/', async (req, res) => {
     try {
-        // const collection = db.collection("users");
-        // const query = {email: req.body.email};
-        // const result = await collection.findOne(query);
-        res.send({test: "hi"});
-        console.log('success');
+        const collection = db.collection("users");
+        const query = {email: req.body.email};
+        const result = await collection.findOne(query);
+        res.send({approved: 'true'});
     } catch(err) {
         console.log(err);
     }
-    
 });
 
 router.post("/signup", async (req, res) => {
