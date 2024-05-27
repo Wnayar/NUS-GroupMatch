@@ -1,14 +1,14 @@
 import React, {useEffect, useState} from 'react';
 import './login.css';
-import { Link } from "react-router-dom";
+import { Link, useHistory} from "react-router-dom";
 
 const Login = () => {
     const [emailInput, updateEmail] = useState('');
     const [passwordInput, updatePassword] = useState('');
 
     async function handleSubmit() {
-      alert('success');
       try {
+        const history = useHistory();
         let approved = await fetch("http://localhost:5050/", {
           method: "POST",
           headers: {
@@ -16,14 +16,12 @@ const Login = () => {
           },
           body: JSON.stringify({email: emailInput, password: passwordInput})
         });
-        alert(approved.ok);
         approved = await approved.json();
-        alert(approved.test);
+
       } catch(err) {
         console.log(err);
         alert("Error: " + err);
       }
-      
     }
 
     return (
