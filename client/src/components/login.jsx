@@ -15,6 +15,8 @@ const Login = () => {
           },
           body: JSON.stringify({email: emailInput, password: passwordInput})
         });
+        approved = await approved.json();
+        alert(approved.approved);
       } catch(err) {
         console.log(err);
         alert("Error: " + err);
