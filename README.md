@@ -1,2 +1,2 @@
-run client: in client directory, run 'npm run dev'.
-run server: in server directory, run 'npm run server'
+client: in client directory, 'npm run dev'.
+server: in server directory, 'npm run server'
