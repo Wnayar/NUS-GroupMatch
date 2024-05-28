@@ -8,25 +8,35 @@ router.post('/', async (req, res) => {
         const collection = db.collection("users");
         const query = {email: req.body.email};
         const result = await collection.findOne(query);
-        res.send({user: 'Tom', token: "Yes", message: "User does not exist"});
-        console.log('success');
+        if (result?.password === req.body.password) {
+            res.send({user: result.email, token: "Yes"});
+            return;
+        }
+        res.send({wrongInput: "Invalid Email or Password"});
     } catch(err) {
         console.log(err);
+        res.status(500).send({errorMessage: err});
     }
 });
 
 router.post("/signup", async (req, res) => {
     try {
-        let newUser = {
+        const newUser = {
         email: req.body.email,
         password: req.body.password,
         };
-        let collection = db.collection("users");
-        let result = await collection.insertOne(newUser);
-        res.send("Successfully Signed Up").status(200);
+        const collection = db.collection("users");
+        const query = {email: newUser.email};
+        const duplicate = await collection.findOne(query);
+        if (duplicate) {
+            res.send({message: "User already exists"});
+            return;
+        }
+        const result = await collection.insertOne(newUser);
+        res.send({success: true}).status(200);
     } catch(err) {
-        console.error(err);
-        res.status(500).send("Error signing up, try again");
+        console.log(err);
+        res.status(500).send({errorMessage: err});
     }
 })
 
