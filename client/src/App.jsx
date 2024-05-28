@@ -13,9 +13,7 @@ const App = () => {
           <Routes>
               <Route path='/' element={<Login/>} />
               <Route path='/signup' element={<SignUp/>} />
-              <Route element={<PrivateRoute/>}>
-                <Route path='/user' element={<Mainpage/>} />
-              </Route>
+              <Route path='/user' element={<PrivateRoute> <Mainpage/> </PrivateRoute>} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>
