@@ -1,23 +1,20 @@
 import React, {useEffect, useState} from 'react';
+import { useAuth } from "./AuthProvider";
+import { Link} from "react-router-dom";
 import './login.css';
-import {Link, useNavigate} from "react-router-dom";
 
 const Login = () => {
     const [emailInput, updateEmail] = useState('');
     const [passwordInput, updatePassword] = useState('');
+    const auth = useAuth();
 
     async function handleSubmit() {
       try {
-        const navigate = useNavigate();
-        let approved = await fetch("http://localhost:5050/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({email: emailInput, password: passwordInput})
-        });
-        approved = await approved.json();
-        alert(navigate);
+        if (emailInput !== "" && passwordInput !== "") {
+          auth.loginAction(emailInput, passwordInput);
+          return;
+        }
+        alert('Please enter Valid Input');
       } catch(err) {
         console.log(err);
         alert("Error: " + err);
