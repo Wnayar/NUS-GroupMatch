@@ -9,14 +9,14 @@ const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("site") || "");
   const navigate = useNavigate();
   
-  const loginAction = async (emailInput, passwordInput) => {
+  const loginAction = async (input) => {
     try {
       const response = await fetch("http://localhost:5050/", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({email: emailInput, password: passwordInput})
+          body: JSON.stringify(input)
         });
 
       const res = await response.json();
@@ -26,8 +26,12 @@ const AuthProvider = ({ children }) => {
         localStorage.setItem("site", res.token);
         navigate("/user");
         return;
+      } else if (res.wrongInput) {
+        alert(res.wrongInput);
+        return;
+      } else {
+        throw new Error(res.errorMessage);
       }
-      throw new Error(res.message);
     } catch (err) {
       console.error(err);
     }

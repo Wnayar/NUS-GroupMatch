@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Login from './components/login.jsx';
 import SignUp from './components/signup.jsx';
-import User from './components/user.jsx';
 import AuthProvider from "./components/AuthProvider";
 import PrivateRoute from "./components/PrivateRoute.jsx";
+import Mainpage from './components/mainpage.jsx';
 
 const App = () => {
   return (
@@ -11,10 +11,10 @@ const App = () => {
       <BrowserRouter>
         <AuthProvider> 
           <Routes>
-              <Route path='/login' element={<Login/>} />
+              <Route path='/' element={<Login/>} />
               <Route path='/signup' element={<SignUp/>} />
               <Route element={<PrivateRoute/>}>
-                <Route path='/user' element={<User/>} />
+                <Route path='/user' element={<Mainpage/>} />
               </Route>
           </Routes>
         </AuthProvider>

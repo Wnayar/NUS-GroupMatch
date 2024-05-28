@@ -1,32 +1,60 @@
 import React, {useEffect, useState} from 'react';
 import './signup.css';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
 
 
 const SignUp = () => {
-    const [emailInput, updateEmail] = useState('');
-    const [passwordInput, updatePassword] = useState('');
+    const [input, setInput] = useState({
+      email: "",
+      password: "",
+    });
+    const navigate = useNavigate();
 
-    async function handleSubmit() {
-      let success = await fetch("http://localhost:5050/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({email: emailInput, password: passwordInput})
-      });
-      success = await success.json();
-      alert(success.body);
+    async function handleSubmit(e) {
+      try {
+        e.preventDefault();
+        if (input.email === "" || input.password === "") {
+          alert("Please enter a Valid Input");
+          return;
+        }
+        let response = await fetch("http://localhost:5050/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(input)
+        });
+        response = await response.json();
+
+        if (response.success) {
+          navigate("/");
+        } else if (response.message) {
+          alert(response.message);
+        } else {
+          throw new Error(response.errorMessage);
+        }
+      } catch(err) {
+        console.error(err);
+      }
     }
+
+    const handleInput = (e) => {
+      const { name, value } = e.target;
+      setInput((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    };
 
     return (
       <div className='signupMain'>
         <form onSubmit={handleSubmit}>
           <div className='emailInput'>
-            <input placeholder='New Email' type="email" value={emailInput} onChange={(e) => updateEmail(e.target.value)} />
+            <input id='emailSignUp' name='email' type="email" placeholder='New Email'onChange={handleInput} />
           </div>
           <div className='passwordInput'>
-            <input placeholder='New Password' type="password" value={passwordInput} onChange={(e) => updatePassword(e.target.value)} />
+            <input id='passwordSignUp' name='password' type="password" placeholder='New Password' onChange={handleInput} />
           </div>
           <div className='submit'>
             <input type="submit" value="Sign Up" />
