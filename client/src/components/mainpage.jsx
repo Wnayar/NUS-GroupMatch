@@ -1,12 +1,12 @@
 import React from 'react';
 
-const User = () => {
+const Mainpage = () => {
 
     return (
-      <div className='loginMain'>
+      <div className='Mainpage'>
         This is the main page.
       </div>
     );
 };
 
-export default User;
+export default Mainpage;
