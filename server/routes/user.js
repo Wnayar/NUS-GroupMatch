@@ -8,7 +8,7 @@ router.post('/', async (req, res) => {
         const collection = db.collection("users");
         const query = {email: req.body.email};
         const result = await collection.findOne(query);
-        res.send({approved: 'true'});
+        res.send({user: 'Tom', token: "Yes", message: "User does not exist"});
         console.log('success');
     } catch(err) {
         console.log(err);
