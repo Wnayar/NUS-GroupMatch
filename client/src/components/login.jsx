@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import { useAuth } from "./AuthProvider";
+import { useAuth } from "../wrapper/AuthProvider";
 import { Link} from "react-router-dom";
 import './login.css';
 

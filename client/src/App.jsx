@@ -1,8 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Login from './components/login.jsx';
 import SignUp from './components/signup.jsx';
-import AuthProvider from "./components/AuthProvider";
-import PrivateRoute from "./components/PrivateRoute.jsx";
+import AuthProvider from "./wrapper/AuthProvider.jsx";
+import PrivateRoute from "./wrapper/PrivateRoute.jsx";
 import Mainpage from './components/mainpage.jsx';
 
 const App = () => {
