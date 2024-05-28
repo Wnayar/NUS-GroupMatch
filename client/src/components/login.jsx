@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import './login.css';
-import { Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 
 const Login = () => {
     const [emailInput, updateEmail] = useState('');
@@ -8,6 +8,7 @@ const Login = () => {
 
     async function handleSubmit() {
       try {
+        const navigate = useNavigate();
         let approved = await fetch("http://localhost:5050/", {
           method: "POST",
           headers: {
@@ -16,7 +17,7 @@ const Login = () => {
           body: JSON.stringify({email: emailInput, password: passwordInput})
         });
         approved = await approved.json();
-        alert(approved.approved);
+        alert(navigate);
       } catch(err) {
         console.log(err);
         alert("Error: " + err);
