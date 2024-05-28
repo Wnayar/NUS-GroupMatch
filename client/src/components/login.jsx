@@ -8,7 +8,8 @@ const Login = () => {
     const [passwordInput, updatePassword] = useState('');
     const auth = useAuth();
 
-    async function handleSubmit() {
+    async function handleSubmit(e) {
+      e.preventDefault();
       try {
         if (emailInput !== "" && passwordInput !== "") {
           auth.loginAction(emailInput, passwordInput);
