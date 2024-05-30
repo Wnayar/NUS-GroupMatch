@@ -1,19 +1,27 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Login from './components/login.jsx';
-import SignUp from './components/signup.jsx';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Login from "./components/login.jsx";
+import SignUp from "./components/signup.jsx";
 import AuthProvider from "./wrapper/AuthProvider.jsx";
 import PrivateRoute from "./wrapper/PrivateRoute.jsx";
-import Mainpage from './components/mainpage.jsx';
+import Mainpage from "./components/mainpage.jsx";
 
 const App = () => {
   return (
     <div className="App">
       <BrowserRouter>
-        <AuthProvider> 
+        <AuthProvider>
           <Routes>
-              <Route path='/' element={<Login/>} />
-              <Route path='/signup' element={<SignUp/>} />
-              <Route path='/user' element={<PrivateRoute> <Mainpage/> </PrivateRoute>} />
+            <Route path="/" element={<Login />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route
+              path="/user"
+              element={
+                <PrivateRoute>
+                  {" "}
+                  <Mainpage />{" "}
+                </PrivateRoute>
+              }
+            />
           </Routes>
         </AuthProvider>
       </BrowserRouter>
@@ -21,4 +29,4 @@ const App = () => {
   );
 };
 
-export default App
+export default App;

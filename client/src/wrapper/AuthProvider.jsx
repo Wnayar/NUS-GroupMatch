@@ -1,22 +1,26 @@
 import { useContext, createContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+/*
+This is a wrapper component that allows child components to access user login information
+*/
+
 const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem("site") || "");
   const navigate = useNavigate();
-  
+
   const loginAction = async (input) => {
     try {
       const response = await fetch("http://localhost:5050/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(input)
-        });
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(input),
+      });
 
       const res = await response.json();
       if (res.user) {
@@ -49,10 +53,8 @@ const AuthProvider = ({ children }) => {
   );
 };
 
-
-
 export default AuthProvider;
 
 export const useAuth = () => {
   return useContext(AuthContext);
-}; 
+};
