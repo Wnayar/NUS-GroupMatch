@@ -10,7 +10,12 @@ router.post("/", async (req, res) => {
     const collection = db.collection("users");
     const query = { email: req.body.email };
     const result = await collection.findOne(query);
-    const match = await bcrypt.compare(req.body.password, result?.password)
+    if (result === null) {
+      res.send({ wrongInput: "Invalid Email or Password" });
+      return;
+    }
+
+    const match = await bcrypt.compare(req.body.password, result.password);
     // if (result?.password === req.body.password) {
     if (match) {
       res.send({ user: result.email, token: "Yes" });
@@ -26,8 +31,8 @@ router.post("/", async (req, res) => {
 //SignUp function
 router.post("/signup", async (req, res) => {
   try {
-    const salt = await bcrypt.genSalt(10)
-    const hash = await bcrypt.hash(req.body.password, salt)
+    const salt = await bcrypt.genSalt(10);
+    const hash = await bcrypt.hash(req.body.password, salt);
     const newUser = {
       email: req.body.email,
       password: hash,
