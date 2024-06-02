@@ -1,6 +1,8 @@
 How to:
-client: in client directory, 'npm run dev'.
-server: in server directory, 'npm run server'
+
+client: cd client > npm run dev
+
+server: cd server > npm run server
 
 How to (in depth):
 If you have Node.js installed, skip this step. Else download Node.js    from this link https://nodejs.org/en/download/prebuilt-installer and ensure it can be launched from a terminal. If installed correctly when you type node -v in the terminal you should see the version of node you downloaded. 
