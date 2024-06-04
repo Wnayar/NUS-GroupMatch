@@ -4,6 +4,7 @@ import SignUp from "./components/signup.jsx";
 import AuthProvider from "./wrapper/AuthProvider.jsx";
 import PrivateRoute from "./wrapper/PrivateRoute.jsx";
 import Mainpage from "./components/mainpage.jsx";
+import User from "./components/user.jsx";
 
 const App = () => {
   return (
@@ -14,11 +15,18 @@ const App = () => {
             <Route path="/" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
             <Route
-              path="/user"
+              path="/dashboard"
               element={
                 <PrivateRoute>
-                  {" "}
-                  <Mainpage />{" "}
+                  <Mainpage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/:username"
+              element={
+                <PrivateRoute>
+                  <User />
                 </PrivateRoute>
               }
             />
