@@ -7,6 +7,13 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// log requests
+app.use((req, res, next) => {
+  console.log(req.path, req.method)
+  next()
+})
+
 app.use("/", router);
 
 // start the Express server

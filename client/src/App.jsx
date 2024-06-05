@@ -17,8 +17,7 @@ const App = () => {
               path="/user"
               element={
                 <PrivateRoute>
-                  {" "}
-                  <Mainpage />{" "}
+                  <Mainpage />
                 </PrivateRoute>
               }
             />
