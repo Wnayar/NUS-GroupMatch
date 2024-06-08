@@ -102,9 +102,10 @@ router.patch("/joinGroup", async (req, res) => {
 });
 
 // showMyGroups function (get)
-router.get("/showMyGroups", async (req, res) => {
+router.get("/showMyGroups/:member", async (req, res) => {
   try {
-    const subjectSearch = {members: req.body.member};
+    // const subjectSearch = {members: req.body.member};
+    const subjectSearch = {members: req.params.member};
 
     const collection = db.collection("groups");
     const query = subjectSearch;
@@ -122,9 +123,11 @@ router.get("/showMyGroups", async (req, res) => {
 
 
 // showGroupsBySubject (get)
-router.get("/showGroupsBySubject", async (req, res) => {
+router.get("/showGroupsBySubject/:subject", async (req, res) => {
   try {
-    const subjectSearch = {subject: req.body.subject.toUpperCase()};
+    // const subjectSearch = {subject: req.body.subject.toUpperCase()};
+    const subjectSearch = {subject: req.params.subject.toUpperCase()};
+
 
     const collection = db.collection("groups");
     const query = subjectSearch;
