@@ -27,7 +27,7 @@ const AuthProvider = ({ children }) => {
         setUser(res.user);
         setToken(res.token);
         localStorage.setItem("site", res.token);
-        navigate("/user");
+        navigate("/dashboard");
         return;
       } else if (res.wrongInput) {
         alert(res.wrongInput);
