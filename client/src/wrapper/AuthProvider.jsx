@@ -31,8 +31,8 @@ const AuthProvider = ({ children }) => {
         localStorage.setItem("site", res.token);
         navigate("/dashboard");
         return;
-      } else if (res.wrongInput) {
-        alert(res.wrongInput);
+      } else if (res.message) {
+        alert(res.message);
         return;
       } else {
         throw new Error(res.errorMessage);

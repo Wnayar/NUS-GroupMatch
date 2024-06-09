@@ -56,7 +56,7 @@ const SignUp = () => {
           <input
             id="username"
             name="username"
-            type="username"
+            type="text"
             placeholder="Username"
             onChange={handleInput}
           />
@@ -65,7 +65,7 @@ const SignUp = () => {
           <input
             id="telegramHandle"
             name="telegramHandle"
-            type="telegramHandle"
+            type="text"
             placeholder="Telegram Handle"
             onChange={handleInput}
           />
@@ -74,7 +74,7 @@ const SignUp = () => {
           <input
             id="course"
             name="course"
-            type="course"
+            type="text"
             placeholder="Course Of Study"
             onChange={handleInput}
           />
@@ -83,7 +83,7 @@ const SignUp = () => {
           <input
             id="yearOfStudy"
             name="yearOfStudy"
-            type="yearOfStudy"
+            type="text"
             placeholder="Year Of Study"
             onChange={handleInput}
           />
