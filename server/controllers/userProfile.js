@@ -28,7 +28,6 @@ export async function updateProfile(req, res) {
         course: req.body.course,
       },
     };
-    console.log(newDetails);
     const collection = db.collection("UserProfiles");
     const query = { username: username };
     const result = await collection.updateOne(query, newDetails);

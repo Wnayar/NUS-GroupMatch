@@ -1,5 +1,5 @@
 import { React, useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 const UserProfile = () => {
   const params = useParams();
@@ -35,11 +35,11 @@ const UserProfile = () => {
 
   return (
     <div className="userprofile">
-      Hi, you are {user.username} <br />
+      Username: {user.username} <br />
       Email: {user.email} <br />
       Bio: {user.bio} <br />
       Telegram: {user.telegramHandle} <br />
-      Course: {user.course}, Year: {user.yearOfStudy} <br />
+      Course: {user.course}, Year {user.yearOfStudy} <br />
       <nav>
         <Link to="update" state={user}>
           Edit

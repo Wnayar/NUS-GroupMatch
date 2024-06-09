@@ -1,5 +1,5 @@
-import { React, useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams, Link } from "react-router-dom";
+import { React, useState } from "react";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 
 const userUpdate = () => {
   const location = useLocation();

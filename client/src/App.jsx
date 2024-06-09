@@ -24,16 +24,16 @@ const App = () => {
                 </PrivateRoute>
               }
             />
-            <Route path="/:username" element={<User />}>
+            <Route
+              path="/:username"
+              element={
+                <PrivateRoute>
+                  <User />
+                </PrivateRoute>
+              }
+            >
               <Route index element={<UserProfile />} />
-              <Route
-                path="update"
-                element={
-                  <PrivateRoute>
-                    <UserUpdate />
-                  </PrivateRoute>
-                }
-              />
+              <Route path="update" element={<UserUpdate />} />
             </Route>
           </Routes>
         </AuthProvider>
