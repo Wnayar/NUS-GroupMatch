@@ -111,7 +111,7 @@ router.get("/showMyGroups/:member", async (req, res) => {
     const query = subjectSearch;
     let result = await collection.find(query).toArray();
     if (result.length === 0) {
-      res.send({ wrongInput: "You are not part of any groups"});
+      res.send({ _id: null});
       return;
     }
     res.status(200).json(result);

@@ -27,6 +27,7 @@ const AuthProvider = ({ children }) => {
         setUser(res.user);
         setToken(res.token);
         localStorage.setItem("site", res.token);
+        localStorage.setItem("userEmail", res.user);
         navigate("/dashboard");
         return;
       } else if (res.wrongInput) {
@@ -43,6 +44,7 @@ const AuthProvider = ({ children }) => {
     setUser(null);
     setToken("");
     localStorage.removeItem("site");
+    localStorage.removeItem("userEmail");
     navigate("/");
   };
 
