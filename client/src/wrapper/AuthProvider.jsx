@@ -8,7 +8,8 @@ This is a wrapper component that allows child components to access user login in
 const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [userEmail, setUserEmail] = useState(null);
+  const [username, setUsername] = useState(null);
   const [token, setToken] = useState(localStorage.getItem("site") || "");
   const navigate = useNavigate();
 
@@ -23,15 +24,16 @@ const AuthProvider = ({ children }) => {
       });
 
       const res = await response.json();
-      if (res.user) {
-        setUser(res.user);
+      if (res.userEmail) {
+        setUserEmail(res.userEmail);
+        setUsername(res.username);
         setToken(res.token);
         localStorage.setItem("site", res.token);
-        localStorage.setItem("userEmail", res.user);
+        localStorage.setItem("userEmail", res.userEmail);
         navigate("/dashboard");
         return;
-      } else if (res.wrongInput) {
-        alert(res.wrongInput);
+      } else if (res.message) {
+        alert(res.message);
         return;
       } else {
         throw new Error(res.errorMessage);
@@ -41,7 +43,8 @@ const AuthProvider = ({ children }) => {
     }
   };
   const logOut = () => {
-    setUser(null);
+    setUserEmail(null);
+    setUsername(null);
     setToken("");
     localStorage.removeItem("site");
     localStorage.removeItem("userEmail");
@@ -49,7 +52,9 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, user, loginAction, logOut }}>
+    <AuthContext.Provider
+      value={{ token, userEmail, username, loginAction, logOut }}
+    >
       {children}
     </AuthContext.Provider>
   );

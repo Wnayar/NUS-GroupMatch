@@ -7,7 +7,9 @@ Wrapper component that checks user is logged in before allowing access to main p
 */
 const PrivateRoute = ({ children }) => {
   const user = useAuth();
-  if (!user.token) return <Navigate to="/" />;
+  if (!user.token) {
+    return <Navigate to="/" />;
+  }
   return children;
 };
 

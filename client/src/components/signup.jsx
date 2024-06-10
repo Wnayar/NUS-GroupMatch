@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./signup.css";
 import { Link, useNavigate } from "react-router-dom";
 
 const SignUp = () => {
   const [input, setInput] = useState({
+    username: "",
+    telegramHandle: "",
+    yearOfStudy: "",
+    course: "",
     email: "",
     password: "",
   });
@@ -48,6 +52,42 @@ const SignUp = () => {
   return (
     <div className="signupMain">
       <form onSubmit={handleSubmit}>
+        <div className="usernameInput">
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Username"
+            onChange={handleInput}
+          />
+        </div>
+        <div className="telegramHandleInput">
+          <input
+            id="telegramHandle"
+            name="telegramHandle"
+            type="text"
+            placeholder="Telegram Handle"
+            onChange={handleInput}
+          />
+        </div>
+        <div className="course">
+          <input
+            id="course"
+            name="course"
+            type="text"
+            placeholder="Course Of Study"
+            onChange={handleInput}
+          />
+        </div>
+        <div className="yearOfStudy">
+          <input
+            id="yearOfStudy"
+            name="yearOfStudy"
+            type="text"
+            placeholder="Year Of Study"
+            onChange={handleInput}
+          />
+        </div>
         <div className="emailInput">
           <input
             id="emailSignUp"

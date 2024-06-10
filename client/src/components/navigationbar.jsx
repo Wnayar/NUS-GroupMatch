@@ -4,6 +4,7 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
+import { Link } from "react-router-dom";
 
 const Navigationbar = () => {
     const auth = useAuth();
@@ -28,7 +29,7 @@ const Navigationbar = () => {
             <Nav.Link href="/creategroup">Create Group</Nav.Link>
             </Nav>
             <NavDropdown title= "Profile" id="basic-nav-dropdown">
-                <NavDropdown.Item href="/myprofile">Profile</NavDropdown.Item>
+                <NavDropdown.Item href = {`/${auth.username}`} >Profile</NavDropdown.Item>
                 <NavDropdown.Divider />
                 <NavDropdown.Item onClick={auth.logOut}>Log out</NavDropdown.Item>
             </NavDropdown>
