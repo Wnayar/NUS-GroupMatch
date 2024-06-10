@@ -60,6 +60,13 @@ router.post("/createGroup", async (req, res) => {
       members: [req.body.member]
     };
 
+    // note that the html transforms blank spaces to %20 which makes sense no url has spaces
+    // this is troublesoem to deal with so just make group names with no spaces
+    if (newGroup.groupName.indexOf(' ') >= 0) {
+      res.send({ message: "No blank spaces allowed"});
+      return;
+    }
+
     const collection = db.collection("groups");
     const query = { groupName: newGroup.groupName };
     const duplicate = await collection.findOne(query);
@@ -170,10 +177,10 @@ router.patch("/leaveGroup", async (req, res) => {
 });
 
 // deleteGroup function -global- if members array becomes empty delete the whole group (delete)
-router.delete("/deleteGroup", async (req, res) => {
+router.delete("/deleteGroup/:groupName", async (req, res) => {
   try{
     const groupToDelete = {
-      groupName: req.body.groupName
+      groupName: req.params.groupName
     };
 
     const collection = db.collection("groups");
@@ -183,8 +190,8 @@ router.delete("/deleteGroup", async (req, res) => {
       res.send({ message: groupToDelete.groupName + " does not exist"});
       return;
     }
-    if (target.members.length !== 0){
-      res.send({ message:"Groups can only be deleted when there are no more members inside"});
+    if (target.members.length != 1){
+      res.send({ message:"Groups can only be deleted when there is one remaining member"});
       return;
     }
     const result = await collection.findOneAndDelete(query);

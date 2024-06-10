@@ -16,6 +16,28 @@ import Col from 'react-bootstrap/Col';
 const Dashboard = () => {
   const [data, setData] = useState(null);
 
+  const leaveClickEvent = async (groupName, numberOfMembers) => {
+    if (numberOfMembers === 1) {
+      const response = await fetch(`http://localhost:5050/deleteGroup/${groupName}`, {
+        method: 'DELETE',
+      })
+      if (response.ok){
+        setData(data.filter((group) => group.groupName !== groupName))
+      }
+    } else {
+      const response = await fetch(`http://localhost:5050/leaveGroup`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({member: localStorage.userEmail, groupName: groupName}),
+      })
+      if (response.ok){
+        setData(data.filter((group) => group.groupName !== groupName))
+      }
+    }
+  }
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -45,7 +67,9 @@ const Dashboard = () => {
                   </Row>
                   <Row>
                   <Col sm={10}><div></div></Col>
-                  <Col sm={2}><Button variant="danger">Leave</Button></Col>
+                  <Col sm={2}>
+                    <Button onClick={() => leaveClickEvent(x.groupName, x.members.length)} variant="danger">Leave</Button>
+                  </Col>
                   </Row>
                 </ListGroup.Item>  
               )
