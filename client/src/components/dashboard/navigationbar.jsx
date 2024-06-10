@@ -1,5 +1,5 @@
 import React from "react";
-import { useAuth } from "../wrapper/AuthProvider";
+import { useAuth } from "../../wrapper/AuthProvider";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
