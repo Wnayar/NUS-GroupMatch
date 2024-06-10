@@ -31,7 +31,7 @@ const UserProfile = () => {
     }
 
     fetchData();
-  });
+  }, []);
 
   return (
     <div className="userprofile">
@@ -44,6 +44,7 @@ const UserProfile = () => {
         <Link to="update" state={user}>
           Edit
         </Link>
+        <Link to="/dashboard"> Back </Link>
       </nav>
     </div>
   );
