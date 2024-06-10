@@ -21,6 +21,7 @@ const AuthProvider = ({ children }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(input),
+        credentials: "include",
       });
 
       const res = await response.json();
@@ -42,13 +43,25 @@ const AuthProvider = ({ children }) => {
       console.error(err);
     }
   };
-  const logOut = () => {
-    setUserEmail(null);
-    setUsername(null);
-    setToken("");
-    localStorage.removeItem("site");
-    localStorage.removeItem("userEmail");
-    navigate("/");
+  const logOut = async () => {
+    try {
+      const response = await fetch("http://localhost:5050/logout", {
+        method: "POST",
+        credentials: "include",
+        withCredentials: true,
+      });
+      const res = await response.json();
+      if (res.success) {
+        setUserEmail(null);
+        setUsername(null);
+        setToken("");
+        localStorage.removeItem("site");
+        localStorage.removeItem("userEmail");
+        navigate("/");
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
