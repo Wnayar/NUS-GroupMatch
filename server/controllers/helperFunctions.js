@@ -1,5 +1,19 @@
-const sessionizeUser = (user) => {
+export const sessionizeUser = (user) => {
   return { userId: user.id, username: user.username };
 };
 
-export default sessionizeUser;
+export function protectRoutes(req, res, next) {
+  try {
+    if (req.path === "/" || req.path === "/signup") {
+      next();
+    } else if (!req.session.user) {
+      console.log("blocked");
+      res.send({ failedAuthentication: true });
+    } else {
+      next();
+    }
+  } catch (err) {
+    console.log(err);
+    res.send({ authenticationError: err });
+  }
+}

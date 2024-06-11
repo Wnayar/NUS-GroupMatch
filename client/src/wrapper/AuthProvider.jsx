@@ -10,7 +10,6 @@ const AuthContext = createContext();
 const AuthProvider = ({ children }) => {
   const [userEmail, setUserEmail] = useState(null);
   const [username, setUsername] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem("site") || "");
   const navigate = useNavigate();
 
   const loginAction = async (input) => {
@@ -28,14 +27,10 @@ const AuthProvider = ({ children }) => {
       if (res.userEmail) {
         setUserEmail(res.userEmail);
         setUsername(res.username);
-        setToken(res.token);
-        localStorage.setItem("site", res.token);
         localStorage.setItem("userEmail", res.userEmail);
         navigate("/dashboard");
-        return;
       } else if (res.message) {
         alert(res.message);
-        return;
       } else {
         throw new Error(res.errorMessage);
       }
@@ -54,10 +49,10 @@ const AuthProvider = ({ children }) => {
       if (res.success) {
         setUserEmail(null);
         setUsername(null);
-        setToken("");
-        localStorage.removeItem("site");
         localStorage.removeItem("userEmail");
         navigate("/");
+      } else {
+        throw new Error(res.errorMessage);
       }
     } catch (err) {
       console.error(err);
@@ -65,9 +60,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider
-      value={{ token, userEmail, username, loginAction, logOut }}
-    >
+    <AuthContext.Provider value={{ userEmail, username, loginAction, logOut }}>
       {children}
     </AuthContext.Provider>
   );

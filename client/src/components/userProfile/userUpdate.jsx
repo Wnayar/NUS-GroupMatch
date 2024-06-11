@@ -1,5 +1,6 @@
 import { React, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
+import protectedFetch from "../protectedFetch";
 
 const userUpdate = () => {
   const location = useLocation();
@@ -9,15 +10,17 @@ const userUpdate = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
-
-      let response = await fetch("http://localhost:5050/${username}/update", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(user),
-      });
-      response = await response.json();
+      const response = await protectedFetch(
+        `/${user.username}/update`,
+        navigate,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(user),
+        }
+      );
 
       if (response.success) {
         alert("Successfully Updated Details");

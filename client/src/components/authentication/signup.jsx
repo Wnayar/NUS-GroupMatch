@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./signup.css";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../wrapper/AuthProvider";
 
 const SignUp = () => {
   const [input, setInput] = useState({
@@ -12,6 +13,7 @@ const SignUp = () => {
     password: "",
   });
   const navigate = useNavigate();
+  const auth = useAuth();
 
   async function handleSubmit(e) {
     try {
@@ -30,14 +32,15 @@ const SignUp = () => {
       response = await response.json();
 
       if (response.success) {
-        navigate("/");
+        const credentials = { email: input.email, password: input.password };
+        auth.loginAction(credentials);
       } else if (response.message) {
         alert(response.message);
       } else {
-        throw new Error(response.errorMessage);
+        throw response;
       }
     } catch (err) {
-      console.error(err);
+      console.error(err.message);
     }
   }
 

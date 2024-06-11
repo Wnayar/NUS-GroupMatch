@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
 import router from "./routes/router.js";
-import { dbClient } from "./db/connection.js";
 import mongoose from "mongoose";
 import MongoStore from "connect-mongo";
 import session from "express-session";
 import { SESS_NAME, SESS_SECRET, SESS_LIFETIME } from "./sessionconfig.js";
+import { protectRoutes } from "./controllers/helperFunctions.js";
 
 const PORT = process.env.PORT || 5050;
 const app = express();
@@ -20,12 +20,17 @@ const app = express();
     console.log(err);
   }
 })();
+
+// Set corsoptions for development, might be able to remove in production
 const corsOptions = {
   origin: "http://localhost:5173",
   credentials: true,
 };
+
 app.use(cors(corsOptions));
 app.use(express.json());
+
+// express-session middleware
 app.use(
   session({
     name: SESS_NAME,
@@ -42,15 +47,19 @@ app.use(
       sameSite: true,
       maxAge: parseInt(SESS_LIFETIME),
       secure: false,
-      // secure: true (Add in when deploying, allows only https connection to start a session)
+      // secure: true (replace above with this when deploying, allows only https connection to start a session)
     },
   })
 );
+
 // log requests
 app.use((req, res, next) => {
   console.log(req.path, req.method);
   next();
 });
+
+// authentication check middleware
+app.use(protectRoutes);
 
 app.use("/", router);
 

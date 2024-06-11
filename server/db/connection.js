@@ -1,3 +1,5 @@
+// Can remove if mongoose works fine
+
 import { MongoClient, ServerApiVersion } from "mongodb";
 
 const uri = process.env.ATLAS_URI || "";

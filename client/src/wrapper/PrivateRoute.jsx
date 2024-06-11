@@ -1,3 +1,5 @@
+// can be removed if everything works alright
+
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthProvider";

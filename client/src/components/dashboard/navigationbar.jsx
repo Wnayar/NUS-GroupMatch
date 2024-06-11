@@ -13,7 +13,7 @@ const Navigationbar = () => {
       <Container>
         <Navbar.Brand href="/dashboard">
           <img
-            src="/logo.png"
+            src="logo.png"
             width="30"
             height="30"
             className="d-inline-block align-top"

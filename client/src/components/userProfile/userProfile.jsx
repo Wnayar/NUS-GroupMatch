@@ -1,5 +1,6 @@
 import { React, useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import protectedFetch from "../protectedFetch";
 
 const UserProfile = () => {
   const params = useParams();
@@ -11,26 +12,35 @@ const UserProfile = () => {
     course: "",
     email: "",
   });
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchData() {
       const username = user.username;
-      const res = await fetch(`http://localhost:5050/${username}`);
+      const res = await protectedFetch(`/${username}`, navigate);
 
-      const resObject = await res.json();
-      const userFromServer = resObject.user;
-      setUser(() => ({
-        username: userFromServer.username,
-        bio: userFromServer.bio,
-        telegramHandle: userFromServer.telegramHandle,
-        yearOfStudy: userFromServer.yearOfStudy,
-        course: userFromServer.course,
-        email: userFromServer.email,
-      }));
-      return;
+      if (res.message) {
+        alert(res.message);
+      } else if (res.errorMessage) {
+        throw new Error(res.errorMessage);
+      } else {
+        const userFromServer = res.user;
+        setUser(() => ({
+          username: userFromServer.username,
+          bio: userFromServer.bio,
+          telegramHandle: userFromServer.telegramHandle,
+          yearOfStudy: userFromServer.yearOfStudy,
+          course: userFromServer.course,
+          email: userFromServer.email,
+        }));
+      }
     }
 
-    fetchData();
+    try {
+      fetchData();
+    } catch (err) {
+      console.error(err);
+    }
   }, []);
 
   return (

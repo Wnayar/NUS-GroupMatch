@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./components/authentication/login.jsx";
 import SignUp from "./components/authentication/signup.jsx";
 import AuthProvider from "./wrapper/AuthProvider.jsx";
-import PrivateRoute from "./wrapper/PrivateRoute.jsx";
 import Dashboard from "./components/dashboard/dashboard.jsx";
 import JoinGroup from "./components/group/joingroup.jsx";
 import CreateGroup from "./components/group/creategroup.jsx";
@@ -19,39 +18,11 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
-            <Route
-              path="/dashboard"
-              element={
-                <PrivateRoute>
-                  <Dashboard />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/joingroup"
-              element={
-                <PrivateRoute>
-                  <JoinGroup />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/creategroup"
-              element={
-                <PrivateRoute>
-                  <CreateGroup />
-                </PrivateRoute>
-              }
-            />
-            {/* <Route path="/myprofile" element={<PrivateRoute><MyProfile /></PrivateRoute>}/> */}
-            <Route
-              path="/:username"
-              element={
-                <PrivateRoute>
-                  <User />
-                </PrivateRoute>
-              }
-            >
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/joingroup" element={<JoinGroup />} />
+            <Route path="/creategroup" element={<CreateGroup />} />
+            {/* <Route path="/myprofile" element={<MyProfile /><}/> */}
+            <Route path="/:username" element={<User />}>
               <Route index element={<UserProfile />} />
               <Route path="update" element={<UserUpdate />} />
             </Route>
