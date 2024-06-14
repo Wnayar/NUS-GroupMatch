@@ -58,6 +58,7 @@ const SignUp = () => {
   return (
     <div class="container">
       <form onSubmit={handleSubmit}>
+        <div class="row mb-5"></div>
         <div class="row mb-3">
           <label for="username" class="col-form-label col-1">
             *Username:
@@ -154,7 +155,11 @@ const SignUp = () => {
         </div>
         <div class="row">
           <div class="col-2">
-            <input type="submit" class="form-control" value="Sign Up" />
+            <input
+              type="submit"
+              class="form-control btn btn-success"
+              value="Sign Up"
+            />
           </div>
           <div class="col-2">
             <Link to="/">

@@ -29,6 +29,7 @@ const Login = () => {
   return (
     <div class="container">
       <form onSubmit={handleSubmit}>
+        <div class="row mb-5"></div>
         <div class="row mb-3">
           <label class="col-form-label col-2"> Email Address:</label>
           <div class="col-sm-10">
@@ -59,7 +60,11 @@ const Login = () => {
         </div>
         <div class="row">
           <div class="col-1 offset-md-2">
-            <input type="submit" class="form-control" value="Login" />
+            <input
+              type="submit"
+              class="form-control btn btn-success"
+              value="Login"
+            />
           </div>
           <div class="col-1">
             <Link to="/signup">
