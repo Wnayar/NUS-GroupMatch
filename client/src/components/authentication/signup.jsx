@@ -17,14 +17,7 @@ const SignUp = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
-      if (
-        input.email === "" ||
-        input.password === "" ||
-        input.username === ""
-      ) {
-        alert("Some Required fields are empty");
-        return;
-      }
+
       let response = await fetch("http://localhost:5050/signup", {
         method: "POST",
         headers: {
@@ -57,7 +50,7 @@ const SignUp = () => {
 
   return (
     <div class="container">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} class="needs-validation">
         <div class="row mb-5"></div>
         <div class="row mb-3">
           <label for="username" class="col-form-label col-1">
@@ -71,6 +64,7 @@ const SignUp = () => {
               class="form-control"
               autoComplete="off"
               onChange={handleInput}
+              required
             />
           </div>
           <label for="telegramHandle" class="col-form-label col-1">
@@ -137,6 +131,7 @@ const SignUp = () => {
               class="form-control"
               autoComplete="on"
               onChange={handleInput}
+              required
             />
           </div>
           <label for="passwordSignUp" class="col-form-label col-1">
@@ -150,6 +145,7 @@ const SignUp = () => {
               class="form-control"
               autoComplete="on"
               onChange={handleInput}
+              required
             />
           </div>
         </div>

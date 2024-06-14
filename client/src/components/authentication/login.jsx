@@ -11,10 +11,6 @@ const Login = () => {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (input.email === "" || input.password === "") {
-      alert("Please enter a Valid Input");
-      return;
-    }
     auth.loginAction(input);
   }
 
@@ -28,35 +24,33 @@ const Login = () => {
 
   return (
     <div class="container">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} class="needs-validation">
         <div class="row mb-5"></div>
-        <div class="row mb-3">
-          <label class="col-form-label col-2"> Email Address:</label>
-          <div class="col-sm-10">
-            <input
-              id="emailLogin"
-              name="email"
-              type="email"
-              class="form-control"
-              autoComplete="on"
-              placeholder="Email"
-              onChange={handleInput}
-            />
-          </div>
+        <div class="form-floating mb-3">
+          <input
+            id="emailLogin"
+            name="email"
+            type="email"
+            class="form-control"
+            autoComplete="on"
+            placeholder="Email"
+            onChange={handleInput}
+            required
+          />
+          <label for="emailLogin"> Email </label>
         </div>
-        <div class="row mb-2">
-          <label class="col-form-label col-2"> Password: </label>
-          <div class="col-sm-10">
-            <input
-              id="passwordLogin"
-              name="password"
-              type="password"
-              class="form-control"
-              autoComplete="on"
-              placeholder="Password"
-              onChange={handleInput}
-            />
-          </div>
+        <div class="form-floating mb-3">
+          <input
+            id="passwordLogin"
+            name="password"
+            type="password"
+            class="form-control"
+            autoComplete="on"
+            placeholder="Password"
+            onChange={handleInput}
+            required
+          />
+          <label for="password"> Password </label>
         </div>
         <div class="row">
           <div class="col-1 offset-md-2">

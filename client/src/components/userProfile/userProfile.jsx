@@ -56,7 +56,7 @@ const UserProfile = () => {
             <div class="col-1">
               <h1> {user.username}</h1>
             </div>
-            <div class="col gy-2 gx-4">
+            <div class="col-1">
               <Link to="update" state={user}>
                 <img
                   src="pencil-fill.svg"
