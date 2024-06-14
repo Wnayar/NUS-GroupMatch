@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../../wrapper/AuthProvider";
 import { Link } from "react-router-dom";
-import "./login.css";
 
 const Login = () => {
   const [input, setInput] = useState({
@@ -28,29 +27,45 @@ const Login = () => {
   };
 
   return (
-    <div className="loginMain">
+    <div class="container">
       <form onSubmit={handleSubmit}>
-        <div className="emailInput">
-          <input
-            id="emailLogin"
-            name="email"
-            type="email"
-            placeholder="Email"
-            onChange={handleInput}
-          />
+        <div class="row mb-3">
+          <label class="col-form-label col-2"> Email Address:</label>
+          <div class="col-sm-10">
+            <input
+              id="emailLogin"
+              name="email"
+              type="email"
+              class="form-control"
+              autoComplete="on"
+              placeholder="Email"
+              onChange={handleInput}
+            />
+          </div>
         </div>
-        <div className="passwordInput">
-          <input
-            id="passwordLogin"
-            name="password"
-            type="password"
-            placeholder="Password"
-            onChange={handleInput}
-          />
+        <div class="row mb-2">
+          <label class="col-form-label col-2"> Password: </label>
+          <div class="col-sm-10">
+            <input
+              id="passwordLogin"
+              name="password"
+              type="password"
+              class="form-control"
+              autoComplete="on"
+              placeholder="Password"
+              onChange={handleInput}
+            />
+          </div>
         </div>
-        <div className="submit">
-          <input type="submit" value="Login" />
-          <Link to="/signup">SignUp</Link>
+        <div class="row">
+          <div class="col-1 offset-md-2">
+            <input type="submit" class="form-control" value="Login" />
+          </div>
+          <div class="col-1">
+            <Link to="/signup">
+              <button class="form-control btn btn-info"> SignUp </button>
+            </Link>
+          </div>
         </div>
       </form>
     </div>

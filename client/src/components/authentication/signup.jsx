@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./signup.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../wrapper/AuthProvider";
 
@@ -18,8 +17,12 @@ const SignUp = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
-      if (input.email === "" || input.password === "") {
-        alert("Please enter a Valid Input");
+      if (
+        input.email === "" ||
+        input.password === "" ||
+        input.username === ""
+      ) {
+        alert("Some Required fields are empty");
         return;
       }
       let response = await fetch("http://localhost:5050/signup", {
@@ -53,65 +56,113 @@ const SignUp = () => {
   };
 
   return (
-    <div className="signupMain">
+    <div class="container">
       <form onSubmit={handleSubmit}>
-        <div className="usernameInput">
-          <input
-            id="username"
-            name="username"
-            type="text"
-            placeholder="Username"
-            onChange={handleInput}
-          />
+        <div class="row mb-3">
+          <label for="username" class="col-form-label col-1">
+            *Username:
+          </label>
+          <div class="col-2">
+            <input
+              id="username"
+              name="username"
+              type="text"
+              class="form-control"
+              autoComplete="off"
+              onChange={handleInput}
+            />
+          </div>
+          <label for="telegramHandle" class="col-form-label col-1">
+            Telegram:
+          </label>
+          <div class="col-3">
+            <div class="input-group">
+              <div class="input-group-text"> @ </div>
+              <input
+                id="telegramHandle"
+                name="telegramHandle"
+                type="text"
+                class="form-control"
+                autoComplete="off"
+                onChange={handleInput}
+              />
+            </div>
+          </div>
         </div>
-        <div className="telegramHandleInput">
-          <input
-            id="telegramHandle"
-            name="telegramHandle"
-            type="text"
-            placeholder="Telegram Handle"
-            onChange={handleInput}
-          />
+        <div class="row mb-3">
+          <label for="course" class="col-form-label col-1">
+            Course:
+          </label>
+          <div class="col-2">
+            <input
+              id="course"
+              name="course"
+              type="text"
+              class="form-control"
+              autoComplete="off"
+              placeholder="eg. Data Science"
+              onChange={handleInput}
+            />
+          </div>
+          <div class="col-2">
+            <div class="input-group">
+              <label class="input-group-text" for="yearOfStudy">
+                Year
+              </label>
+              <select
+                class="form-select"
+                id="yearOfStudy"
+                name="yearOfStudy"
+                onChange={handleInput}
+              >
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value=""> NA </option>
+              </select>
+            </div>
+          </div>
         </div>
-        <div className="course">
-          <input
-            id="course"
-            name="course"
-            type="text"
-            placeholder="Course Of Study"
-            onChange={handleInput}
-          />
+        <div class="row mb-3">
+          <label for="emailSignUp" class="col-form-label col-1">
+            *Email:
+          </label>
+          <div class="col-2">
+            <input
+              id="emailSignUp"
+              name="email"
+              type="email"
+              class="form-control"
+              autoComplete="on"
+              onChange={handleInput}
+            />
+          </div>
+          <label for="passwordSignUp" class="col-form-label col-1">
+            *Password:
+          </label>
+          <div class="col-2">
+            <input
+              id="passwordSignUp"
+              name="password"
+              type="password"
+              class="form-control"
+              autoComplete="on"
+              onChange={handleInput}
+            />
+          </div>
         </div>
-        <div className="yearOfStudy">
-          <input
-            id="yearOfStudy"
-            name="yearOfStudy"
-            type="text"
-            placeholder="Year Of Study"
-            onChange={handleInput}
-          />
-        </div>
-        <div className="emailInput">
-          <input
-            id="emailSignUp"
-            name="email"
-            type="email"
-            placeholder="New Email"
-            onChange={handleInput}
-          />
-        </div>
-        <div className="passwordInput">
-          <input
-            id="passwordSignUp"
-            name="password"
-            type="password"
-            placeholder="New Password"
-            onChange={handleInput}
-          />
-        </div>
-        <div className="submit">
-          <input type="submit" value="Sign Up" />
-          <Link to="/">Back to Login Page </Link>
+        <div class="row">
+          <div class="col-2">
+            <input type="submit" class="form-control" value="Sign Up" />
+          </div>
+          <div class="col-2">
+            <Link to="/">
+              <button class="form-control btn btn-info">
+                Back to Login Page
+              </button>
+            </Link>
+          </div>
         </div>
       </form>
     </div>

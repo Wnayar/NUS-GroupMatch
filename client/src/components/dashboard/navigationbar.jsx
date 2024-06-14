@@ -29,14 +29,13 @@ const Navigationbar = () => {
             <Nav.Link href="/creategroup">Create Group</Nav.Link>
           </Nav>
           <NavDropdown title="Profile" id="basic-nav-dropdown">
-            <NavDropdown.Item href={`/${auth.username}`}>
+            <NavDropdown.Item as={Link} to={`/${auth.username}`}>
               Profile
             </NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={auth.logOut}>Log out</NavDropdown.Item>
           </NavDropdown>
         </Navbar.Collapse>
-        <Link to={`/${auth.username}`}> Profile </Link>
       </Container>
     </Navbar>
   );
