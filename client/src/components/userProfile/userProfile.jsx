@@ -44,18 +44,51 @@ const UserProfile = () => {
   }, []);
 
   return (
-    <div className="userprofile">
-      Username: {user.username} <br />
-      Email: {user.email} <br />
-      Bio: {user.bio} <br />
-      Telegram: {user.telegramHandle} <br />
-      Course: {user.course}, Year {user.yearOfStudy} <br />
-      <nav>
-        <Link to="update" state={user}>
-          Edit
-        </Link>
-        <Link to="/dashboard"> Back </Link>
-      </nav>
+    <div class="container">
+      <div class="row">
+        <div class="col-1 gy-2">
+          <Link to="/dashboard">
+            <img src="arrow-left.svg" alt="Bootstrap" width="32" height="32" />
+          </Link>
+        </div>
+        <div class="col-9">
+          <div class="row">
+            <div class="col-1">
+              <h1> {user.username}</h1>
+            </div>
+            <div class="col gy-2 gx-4">
+              <Link to="update" state={user}>
+                <img
+                  src="pencil-fill.svg"
+                  alt="Bootstrap"
+                  width="20"
+                  height="20"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div class="col-2 gy-2">
+          <img src="telegram.svg" alt="Bootstrap" width="25" height="25" /> @
+          {user.telegramHandle}
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-1"></div>
+        <div class="col-9">
+          <em>
+            {user.course}, Year {user.yearOfStudy}
+          </em>
+        </div>
+        <div class="col-2">
+          <img src="envelope-fill.svg" alt="Bootstrap" width="25" height="25" />
+          {user.email}
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-1"></div>
+        <div class="col-9">{user.bio}</div>
+      </div>
     </div>
   );
 };

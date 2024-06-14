@@ -28,7 +28,15 @@ const Navigationbar = () => {
             <Nav.Link href="/joingroup">Join Group</Nav.Link>
             <Nav.Link href="/creategroup">Create Group</Nav.Link>
           </Nav>
-          <NavDropdown title="Profile" id="basic-nav-dropdown">
+          <NavDropdown
+            title=<img
+              src="../person-fill.svg"
+              alt="Bootstrap"
+              width="32"
+              height="32"
+            />
+            id="basic-nav-dropdown"
+          >
             <NavDropdown.Item as={Link} to={`/${auth.username}`}>
               Profile
             </NavDropdown.Item>
