@@ -24,7 +24,7 @@ const Dashboard = () => {
           method: "DELETE",
         }
       );
-      if (response.ok) {
+      if (response.success === true) {
         setData(data.filter((group) => group.groupName !== groupName));
       }
     } else {
@@ -38,7 +38,7 @@ const Dashboard = () => {
           groupName: groupName,
         }),
       });
-      if (response.ok) {
+      if (response.success === true) {
         setData(data.filter((group) => group.groupName !== groupName));
       }
     }

@@ -109,12 +109,12 @@ export async function createGroup (req, res) {
       const query = groupToLeave;
       let result = await collection.findOne(query);
       if (result === null) {
-        res.send({ wrongInput: "Group no longer exists" });
+        res.send({ success: "Failed, Group no longer exists" });
         return;
       }
       result = await collection.findOne({$and: [query, newMember]});
       if (result === null) {
-        res.send({ wrongInput: "You are not a part of this group" });
+        res.send({ success: "Failed, You are not a part of this group" });
         return;
       }
       result = await collection.updateOne(query, {$pull: newMember});
