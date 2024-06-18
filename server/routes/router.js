@@ -22,9 +22,9 @@ router.post("/signup", signUp);
 router.post("/logout", logout);
 
 // User Profile
-router.get("/:username", displayProfile);
+router.get("/user/:username", displayProfile);
 
-router.patch("/:username/update", updateProfile);
+router.patch("/user/:username/update", updateProfile);
 
 // createGroup function (post)
 router.post("/createGroup", createGroup);
@@ -33,7 +33,7 @@ router.post("/createGroup", createGroup);
 router.patch("/joinGroup", joinGroup);
 
 // showMyGroups function (get)
-router.get("/showMyGroups/:member", showMyGroups);
+router.get("/showMyGroups", showMyGroups);
 
 // showGroupsBySubject (get)
 router.get("/showGroupsBySubject/:subject", showGroupsBySubject);

@@ -22,5 +22,5 @@ try {
 }
 
 let db = client.db("users");
-export const dbClient = client;
+// export const dbClient = client;
 export default db;

@@ -11,7 +11,7 @@ const userUpdate = () => {
     try {
       e.preventDefault();
       const response = await protectedFetch(
-        `/${user.username}/update`,
+        `/user/${user.username}/update`,
         navigate,
         {
           method: "PATCH",
@@ -42,10 +42,10 @@ const userUpdate = () => {
   };
 
   return (
-    <div class="container">
+    <div className="container">
       <form onSubmit={handleSubmit}>
-        <div class="row">
-          <div class="col-1 gy-2">
+        <div className="row">
+          <div className="col-1 gy-2">
             <Link to="..">
               <img
                 src="../arrow-left.svg"
@@ -55,30 +55,30 @@ const userUpdate = () => {
               />
             </Link>
           </div>
-          <div class="col-8">
+          <div className="col-8">
             <h1> {user.username}</h1>
           </div>
-          <div class="col-3 gy-2">
-            <div class="row">
-              <div class="col-1 gy-1">
-                <lable for="telegramHandle" class="col-form-label">
+          <div className="col-3 gy-2">
+            <div className="row">
+              <div className="col-1 gy-1">
+                <label htmlFor="telegramHandle" className="col-form-label">
                   <img
                     src="../telegram.svg"
                     alt="Bootstrap"
                     width="25"
                     height="25"
                   />
-                </lable>
+                </label>
               </div>
-              <div class="col gx-5">
-                <div class="input-group">
-                  <div class="input-group-text"> @ </div>
+              <div className="col gx-5">
+                <div className="input-group">
+                  <div className="input-group-text"> @ </div>
                   <input
                     type="text"
                     id="telegramHandle"
                     name="telegramHandle"
                     value={user.telegramHandle}
-                    class="form-control"
+                    className="form-control"
                     onChange={handleInput}
                   />
                 </div>
@@ -86,22 +86,22 @@ const userUpdate = () => {
             </div>
           </div>
         </div>
-        <div class="row mb-3 g-2">
-          <div class="col-1"></div>
-          <div class="col-2">
+        <div className="row mb-3 g-2">
+          <div className="col-1"></div>
+          <div className="col-2">
             <input
               type="text"
               id="course"
               name="course"
               value={user.course}
               placeholder="Course"
-              class="form-control"
+              className="form-control"
               onChange={handleInput}
             />
           </div>
-          <div class="col-1">
+          <div className="col-1">
             <select
-              class="form-select"
+              className="form-select"
               id="yearOfStudy"
               name="yearOfStudy"
               value={user.yearOfStudy}
@@ -114,8 +114,8 @@ const userUpdate = () => {
               <option value=""> NA </option>
             </select>
           </div>
-          <div class="col-6"></div>
-          <div class="col-2">
+          <div className="col-6"></div>
+          <div className="col-2">
             <img
               src="../envelope-fill.svg"
               alt="Bootstrap"
@@ -125,26 +125,26 @@ const userUpdate = () => {
             {user.email}
           </div>
         </div>
-        <div class="row mb-3">
-          <div class="col-1"></div>
-          <div class="col-9">
+        <div className="row mb-3">
+          <div className="col-1"></div>
+          <div className="col-9">
             <textarea
               type="text"
               id="bio"
               name="bio"
               value={user.bio}
-              class="form-control"
+              className="form-control"
               placeholder="Bio"
               onChange={handleInput}
             />
           </div>
         </div>
-        <div class="row">
-          <div class="col-1"></div>
-          <div class="col-1">
+        <div className="row">
+          <div className="col-1"></div>
+          <div className="col-1">
             <input
               type="submit"
-              class="form-control btn btn-success"
+              className="form-control btn btn-success"
               value="Save"
             />
           </div>

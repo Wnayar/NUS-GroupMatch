@@ -1,7 +1,7 @@
 import React from "react";
 import { useEffect } from "react";
 import { useState } from "react";
-// import { useAuth } from "../wrapper/AuthProvider";
+import { useAuth } from "../../wrapper/AuthProvider";
 import Navigationbar from "./navigationbar";
 import Footer from "./footer";
 import { Link, useNavigate } from "react-router-dom";
@@ -13,6 +13,7 @@ import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
 
 const Dashboard = () => {
+  const auth = useAuth();
   const [data, setData] = useState(null);
   const navigate = useNavigate();
   const leaveClickEvent = async (groupName, numberOfMembers) => {
@@ -34,7 +35,7 @@ const Dashboard = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          member: localStorage.userEmail,
+          member: auth.username,
           groupName: groupName,
         }),
       });
@@ -48,7 +49,7 @@ const Dashboard = () => {
     const fetchData = async () => {
       try {
         const jsonData = await protectedFetch(
-          `/showMyGroups/${localStorage.userEmail}`,
+          "/showMyGroups",
           navigate
         );
         if (jsonData._id !== null) {

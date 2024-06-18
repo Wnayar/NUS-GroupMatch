@@ -1,5 +1,5 @@
 import db from "../db/connection.js";
-import bcrypt from "bcrypt";
+// import bcrypt from "bcrypt";
 
 // createGroup function (post)
 export async function createGroup (req, res) {
@@ -7,7 +7,8 @@ export async function createGroup (req, res) {
       const newGroup = {
         groupName: req.body.groupName,
         subject: req.body.subject.toUpperCase(),
-        members: [req.body.member]
+        // members: [req.body.member]
+        members: [req.session.user.username]
       };
   
       // note that the html transforms blank spaces to %20 which makes sense no url has spaces
@@ -35,7 +36,7 @@ export async function createGroup (req, res) {
   // joinGroup function (patch)
   export async function joinGroup (req, res) {
     try {
-      const newMember = {members: req.body.member};
+      const newMember = {members: req.session.user.username};
       const groupToJoin = {groupName: req.body.groupName};
   
       const collection = db.collection("groups");
@@ -62,16 +63,18 @@ export async function createGroup (req, res) {
   export async function showMyGroups(req, res) {
     try {
       // const subjectSearch = {members: req.body.member};
-      const subjectSearch = {members: req.params.member};
+      // const subjectSearch = {members: req.params.member};
+      const userSearch = {members: req.session.user.username};
   
       const collection = db.collection("groups");
-      const query = subjectSearch;
+      const query = userSearch;
       let result = await collection.find(query).toArray();
       if (result.length === 0) {
         res.send({ _id: null});
         return;
       }
-      res.status(200).json(result);
+      res.send(result).status(200);
+      // res.status(200).json(result);
     } catch (err) {
       console.log(err);
       res.status(500).send({ errorMessage: err });

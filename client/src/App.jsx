@@ -21,8 +21,7 @@ const App = () => {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/joingroup" element={<JoinGroup />} />
             <Route path="/creategroup" element={<CreateGroup />} />
-            {/* <Route path="/myprofile" element={<MyProfile /><}/> */}
-            <Route path="/:username" element={<User />}>
+            <Route path="/user/:username" element={<User />}>
               <Route index element={<UserProfile />} />
               <Route path="update" element={<UserUpdate />} />
             </Route>

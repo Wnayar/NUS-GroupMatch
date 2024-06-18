@@ -23,46 +23,46 @@ const Login = () => {
   };
 
   return (
-    <div class="container">
-      <form onSubmit={handleSubmit} class="needs-validation">
-        <div class="row mb-5"></div>
-        <div class="form-floating mb-3">
+    <div className="container">
+      <form onSubmit={handleSubmit} className="needs-validation">
+        <div className="row mb-5"></div>
+        <div className="form-floating mb-3">
           <input
             id="emailLogin"
             name="email"
             type="email"
-            class="form-control"
+            className="form-control"
             autoComplete="on"
             placeholder="Email"
             onChange={handleInput}
             required
           />
-          <label for="emailLogin"> Email </label>
+          <label htmlFor="emailLogin"> Email </label>
         </div>
-        <div class="form-floating mb-3">
+        <div className="form-floating mb-3">
           <input
             id="passwordLogin"
             name="password"
             type="password"
-            class="form-control"
+            className="form-control"
             autoComplete="on"
             placeholder="Password"
             onChange={handleInput}
             required
           />
-          <label for="password"> Password </label>
+          <label htmlFor="password"> Password </label>
         </div>
-        <div class="row">
-          <div class="col-1 offset-md-2">
+        <div className="row">
+          <div className="col-1 offset-md-2">
             <input
               type="submit"
-              class="form-control btn btn-success"
+              className="form-control btn btn-success"
               value="Login"
             />
           </div>
-          <div class="col-1">
+          <div className="col-1">
             <Link to="/signup">
-              <button class="form-control btn btn-info"> SignUp </button>
+              <button className="form-control btn btn-info"> SignUp </button>
             </Link>
           </div>
         </div>

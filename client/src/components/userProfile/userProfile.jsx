@@ -17,7 +17,7 @@ const UserProfile = () => {
   useEffect(() => {
     async function fetchData() {
       const username = user.username;
-      const res = await protectedFetch(`/${username}`, navigate);
+      const res = await protectedFetch(`/user/${username}`, navigate);
 
       if (res.message) {
         alert(res.message);
@@ -44,22 +44,22 @@ const UserProfile = () => {
   }, []);
 
   return (
-    <div class="container">
-      <div class="row">
-        <div class="col-1 gy-2">
+    <div className="container">
+      <div className="row">
+        <div className="col-1 gy-2">
           <Link to="/dashboard">
-            <img src="arrow-left.svg" alt="Bootstrap" width="32" height="32" />
+            <img src="/arrow-left.svg" alt="Bootstrap" width="32" height="32" />
           </Link>
         </div>
-        <div class="col-9">
-          <div class="row">
-            <div class="col-1">
+        <div className="col-9">
+          <div className="row">
+            <div className="col-1">
               <h1> {user.username}</h1>
             </div>
-            <div class="col-1">
+            <div className="col-1">
               <Link to="update" state={user}>
                 <img
-                  src="pencil-fill.svg"
+                  src="/pencil-fill.svg"
                   alt="Bootstrap"
                   width="20"
                   height="20"
@@ -68,26 +68,26 @@ const UserProfile = () => {
             </div>
           </div>
         </div>
-        <div class="col-2 gy-2">
-          <img src="telegram.svg" alt="Bootstrap" width="25" height="25" /> @
+        <div className="col-2 gy-2">
+          <img src="/telegram.svg" alt="Bootstrap" width="25" height="25" /> @
           {user.telegramHandle}
         </div>
       </div>
-      <div class="row mb-2">
-        <div class="col-1"></div>
-        <div class="col-9">
+      <div className="row mb-2">
+        <div className="col-1"></div>
+        <div className="col-9">
           <em>
             {user.course}, Year {user.yearOfStudy}
           </em>
         </div>
-        <div class="col-2">
-          <img src="envelope-fill.svg" alt="Bootstrap" width="25" height="25" />
+        <div className="col-2">
+          <img src="/envelope-fill.svg" alt="Bootstrap" width="25" height="25" />
           {user.email}
         </div>
       </div>
-      <div class="row">
-        <div class="col-1"></div>
-        <div class="col-9">{user.bio}</div>
+      <div className="row">
+        <div className="col-1"></div>
+        <div className="col-9">{user.bio}</div>
       </div>
     </div>
   );
