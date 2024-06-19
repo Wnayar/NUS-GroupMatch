@@ -41,7 +41,7 @@ router.get("/showGroupsBySubject/:subject", showGroupsBySubject);
 // leaveGroup function -individual- (patch)
 router.patch("/leaveGroup", leaveGroup);
 
-// deleteGroup function -global- if members array becomes empty delete the whole group (delete)
+// deleteGroup function -global- if members array has one person left then delete instead of leave(delete)
 router.delete("/deleteGroup/:groupName", deleteGroup);
 
 export default router;

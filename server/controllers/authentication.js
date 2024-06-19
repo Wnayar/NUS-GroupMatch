@@ -12,8 +12,6 @@ export async function login(req, res) {
       const sessionUser = sessionizeUser(user);
       req.session.user = sessionUser;
 
-      // to remove after integrating
-      sessionUser.userEmail = user.email;
       res.send(sessionUser);
     } else {
       res.send({ message: "Invalid Email or Password" });

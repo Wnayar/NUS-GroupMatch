@@ -1,5 +1,4 @@
 import db from "../db/connection.js";
-// import bcrypt from "bcrypt";
 
 // createGroup function (post)
 export async function createGroup (req, res) {
@@ -7,12 +6,10 @@ export async function createGroup (req, res) {
       const newGroup = {
         groupName: req.body.groupName,
         subject: req.body.subject.toUpperCase(),
-        // members: [req.body.member]
         members: [req.session.user.username]
       };
   
-      // note that the html transforms blank spaces to %20 which makes sense no url has spaces
-      // this is troublesoem to deal with so just make group names with no spaces
+      // html fetch transforms blank space to %20 when parsing, this make no spaces allowed as troubelsome
       if (newGroup.groupName.indexOf(' ') >= 0) {
         res.send({ message: "No blank spaces allowed"});
         return;
@@ -62,8 +59,6 @@ export async function createGroup (req, res) {
   // showMyGroups function (get)
   export async function showMyGroups(req, res) {
     try {
-      // const subjectSearch = {members: req.body.member};
-      // const subjectSearch = {members: req.params.member};
       const userSearch = {members: req.session.user.username};
   
       const collection = db.collection("groups");
@@ -74,7 +69,6 @@ export async function createGroup (req, res) {
         return;
       }
       res.send(result).status(200);
-      // res.status(200).json(result);
     } catch (err) {
       console.log(err);
       res.status(500).send({ errorMessage: err });
@@ -84,9 +78,7 @@ export async function createGroup (req, res) {
   // showGroupsBySubject (get)
   export async function showGroupsBySubject(req, res) {
     try {
-      // const subjectSearch = {subject: req.body.subject.toUpperCase()};
       const subjectSearch = {subject: req.params.subject.toUpperCase()};
-  
   
       const collection = db.collection("groups");
       const query = subjectSearch;
@@ -105,7 +97,7 @@ export async function createGroup (req, res) {
   // leaveGroup function -individual- (patch)
   export async function leaveGroup(req, res) {
     try {
-      const newMember = {members: req.body.member};
+      const leaveMember = {members: req.session.user.username};
       const groupToLeave = {groupName: req.body.groupName};
   
       const collection = db.collection("groups");
@@ -115,12 +107,12 @@ export async function createGroup (req, res) {
         res.send({ success: "Failed, Group no longer exists" });
         return;
       }
-      result = await collection.findOne({$and: [query, newMember]});
+      result = await collection.findOne({$and: [query, leaveMember]});
       if (result === null) {
         res.send({ success: "Failed, You are not a part of this group" });
         return;
       }
-      result = await collection.updateOne(query, {$pull: newMember});
+      result = await collection.updateOne(query, {$pull: leaveMember});
       res.send({ success: true }).status(200);
     } catch (err) {
       console.log(err);
@@ -128,7 +120,7 @@ export async function createGroup (req, res) {
     }
   }
   
-  // deleteGroup function -global- if members array becomes empty delete the whole group (delete)
+  // deleteGroup function -global- if members array has one person left then delete instead of leave(delete)
   export async function deleteGroup(req, res) {
     try{
       const groupToDelete = {

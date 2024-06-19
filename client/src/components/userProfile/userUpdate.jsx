@@ -48,7 +48,7 @@ const userUpdate = () => {
           <div className="col-1 gy-2">
             <Link to="..">
               <img
-                src="../arrow-left.svg"
+                src="/arrow-left.svg"
                 alt="Bootstrap"
                 width="32"
                 height="32"
@@ -63,7 +63,7 @@ const userUpdate = () => {
               <div className="col-1 gy-1">
                 <label htmlFor="telegramHandle" className="col-form-label">
                   <img
-                    src="../telegram.svg"
+                    src="/telegram.svg"
                     alt="Bootstrap"
                     width="25"
                     height="25"
@@ -117,7 +117,7 @@ const userUpdate = () => {
           <div className="col-6"></div>
           <div className="col-2">
             <img
-              src="../envelope-fill.svg"
+              src="/envelope-fill.svg"
               alt="Bootstrap"
               width="25"
               height="25"

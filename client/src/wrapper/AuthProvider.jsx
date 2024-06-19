@@ -8,7 +8,6 @@ This is a wrapper component that allows child components to access user login in
 const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
-  const [userEmail, setUserEmail] = useState(null);
   const [username, setUsername] = useState(null);
   const navigate = useNavigate();
 
@@ -24,10 +23,8 @@ const AuthProvider = ({ children }) => {
       });
 
       const res = await response.json();
-      if (res.userEmail) {
-        setUserEmail(res.userEmail);
+      if (res.username) {
         setUsername(res.username);
-        localStorage.setItem("userEmail", res.userEmail);
         navigate("/dashboard");
       } else if (res.message) {
         alert(res.message);
@@ -47,9 +44,7 @@ const AuthProvider = ({ children }) => {
       });
       const res = await response.json();
       if (res.success) {
-        setUserEmail(null);
         setUsername(null);
-        localStorage.removeItem("userEmail");
         navigate("/");
       } else {
         throw new Error(res.errorMessage);
@@ -60,7 +55,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ userEmail, username, loginAction, logOut }}>
+    <AuthContext.Provider value={{ username, loginAction, logOut }}>
       {children}
     </AuthContext.Provider>
   );
