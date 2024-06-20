@@ -1,8 +1,7 @@
 import React from "react";
 import Container from "react-bootstrap/Container";
-import Navigationbar from "../dashboard/navigationbar";
-import Footer from "../dashboard/footer";
-import { useAuth } from "../../wrapper/AuthProvider";
+import Navigationbar from "../general/navigationbar";
+import Footer from "../general/footer";
 
 const JoinGroup = () => {
   return (

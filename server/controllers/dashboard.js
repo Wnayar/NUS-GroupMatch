@@ -8,10 +8,28 @@ export async function createGroup (req, res) {
         subject: req.body.subject.toUpperCase(),
         members: [req.session.user.username]
       };
+
+      // if groupName empty
+      if (!newGroup.groupName) {
+        res.send({ message: "GroupName cannot be empty"});
+        return;
+      }
+
+      // if subject is empty
+      if (!newGroup.subject) {
+        res.send({ message: "Subject cannot be empty"});
+        return;
+      }
   
-      // html fetch transforms blank space to %20 when parsing, this make no spaces allowed as troubelsome
+      // html fetch transforms blank space to %20 when parsing, which is troubelsome to deal with for get and del requests
+      // showGroupsBySubject (get) is a get request which for simplicity neccesiates no spaces
+      if (newGroup.subject.indexOf(' ') >= 0) {
+        res.send({ message: "No blank spaces allowed for subjects"});
+        return;
+      }
+      // deleteGroup (del) is a del request for simpclity dont allow blank spaces
       if (newGroup.groupName.indexOf(' ') >= 0) {
-        res.send({ message: "No blank spaces allowed"});
+        res.send({ message: "No blank spaces allowed for group Names"});
         return;
       }
   
@@ -23,7 +41,7 @@ export async function createGroup (req, res) {
         return;
       }
       const result = await collection.insertOne(newGroup);
-      res.send({ success: true }).status(200);
+      res.send({ success: true, message: "Successfully created group" }).status(200);
     } catch (err) {
       console.log(err);
       res.status(500).send({ errorMessage: err });
