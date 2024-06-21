@@ -5,6 +5,7 @@ import {
   createGroup,
   joinGroup,
   showMyGroups,
+  showGroup,
   showGroupsBySubject,
   leaveGroup,
   deleteGroup,
@@ -34,6 +35,9 @@ router.patch("/joinGroup", joinGroup);
 
 // showMyGroups function (get)
 router.get("/showMyGroups", showMyGroups);
+
+// showMyGroups function (get)
+router.get("/showGroup/:groupName", showGroup);
 
 // showGroupsBySubject (get)
 router.get("/showGroupsBySubject/:subject", showGroupsBySubject);

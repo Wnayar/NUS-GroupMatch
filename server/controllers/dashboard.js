@@ -102,10 +102,29 @@ export async function createGroup (req, res) {
       const query = subjectSearch;
       let result = await collection.find(query).toArray();
       if (result.length === 0) {
-        res.send({ wrongInput: "There are no current groups for " + subjectSearch.subject});
+        res.send({ message: "There are no current groups for " + subjectSearch.subject});
         return;
       }
-      res.status(200).json(result);
+      res.status(200).send(result);
+    } catch (err) {
+      console.log(err);
+      res.status(500).send({ errorMessage: err });
+    }
+  }
+
+  // showGroupsBySubject (get)
+  export async function showGroup(req, res) {
+    try {
+      const groupSearch = {groupName: req.params.groupName};
+  
+      const collection = db.collection("groups");
+      const query = groupSearch;
+      let result = await collection.find(query).toArray();
+      if (result.length === 0) {
+        res.send({ message: "There is no group named: " + groupSearch.groupName});
+        return;
+      }
+      res.status(200).send(result);
     } catch (err) {
       console.log(err);
       res.status(500).send({ errorMessage: err });

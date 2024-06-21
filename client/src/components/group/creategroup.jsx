@@ -15,7 +15,7 @@ const CreateGroup = () => {
       e.preventDefault();
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
-      console.log(JSON.stringify(formDataObj));
+      // console.log(JSON.stringify(formDataObj));
 
       // field checking to optimize performance, reduce backend api calls
       // if groupName empty
@@ -50,7 +50,7 @@ const CreateGroup = () => {
       });
 
       if (response.success) {
-        navigate("/dashboard")
+        navigate("/dashboard");
       } else if (response.message) {
         alert(response.message);
       } else {
