@@ -49,7 +49,7 @@ app.use(
       secure: false,
       // secure: true (replace above with this when deploying, allows only https connection to start a session)
     },
-  })
+  }),
 );
 
 // log requests

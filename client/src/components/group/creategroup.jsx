@@ -4,8 +4,8 @@ import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
 import React from "react";
 import Container from "react-bootstrap/Container";
-import Button from 'react-bootstrap/Button';
-import Form from 'react-bootstrap/Form';
+import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
 
 const CreateGroup = () => {
   const navigate = useNavigate();
@@ -29,19 +29,17 @@ const CreateGroup = () => {
         return;
       }
       // if groupName contaisn empty spaces
-      if (formDataObj.groupName.indexOf(' ') >= 0) {
-        alert("No blank spaces allowed for group Names")
+      if (formDataObj.groupName.indexOf(" ") >= 0) {
+        alert("No blank spaces allowed for group Names");
         return;
       }
-      // if subject contains empty spaces 
-      if (formDataObj.subject.indexOf(' ') >= 0) {
+      // if subject contains empty spaces
+      if (formDataObj.subject.indexOf(" ") >= 0) {
         alert("No blank spaces allowed for subjects");
         return;
       }
 
-      let response = await protectedFetch("/createGroup", 
-        navigate, 
-        {
+      let response = await protectedFetch("/createGroup", navigate, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -56,9 +54,8 @@ const CreateGroup = () => {
       } else {
         throw response;
       }
-
     } catch (err) {
-      console.error(err.message)
+      console.error(err.message);
     }
   }
 
@@ -71,7 +68,11 @@ const CreateGroup = () => {
         <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-3" controlId="formBasicGroupName">
             <Form.Label>Group Name</Form.Label>
-            <Form.Control type="text" name="groupName" placeholder="Enter group name" />
+            <Form.Control
+              type="text"
+              name="groupName"
+              placeholder="Enter group name"
+            />
             <Form.Text className="text-muted">
               Ensure group name has no blank spaces.
             </Form.Text>
@@ -85,7 +86,9 @@ const CreateGroup = () => {
           </Form.Group>
           <br></br>
           <div className="text-center">
-            <Button type="submit" variant="success">Create Group</Button>
+            <Button type="submit" variant="success">
+              Create Group
+            </Button>
           </div>
         </Form>
       </Container>

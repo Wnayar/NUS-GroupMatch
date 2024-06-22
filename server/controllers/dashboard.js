@@ -1,184 +1,193 @@
 import db from "../db/connection.js";
 
 // createGroup function (post)
-export async function createGroup (req, res) {
-    try{
-      const newGroup = {
-        groupName: req.body.groupName,
-        subject: req.body.subject.toUpperCase(),
-        members: [req.session.user.username]
-      };
+export async function createGroup(req, res) {
+  try {
+    const newGroup = {
+      groupName: req.body.groupName,
+      subject: req.body.subject.toUpperCase(),
+      members: [req.session.user.username],
+    };
 
-      // if groupName empty
-      if (!newGroup.groupName) {
-        res.send({ message: "GroupName cannot be empty"});
-        return;
-      }
+    // if groupName empty
+    if (!newGroup.groupName) {
+      res.send({ message: "GroupName cannot be empty" });
+      return;
+    }
 
-      // if subject is empty
-      if (!newGroup.subject) {
-        res.send({ message: "Subject cannot be empty"});
-        return;
-      }
-  
-      // html fetch transforms blank space to %20 when parsing, which is troubelsome to deal with for get and del requests
-      // showGroupsBySubject (get) is a get request which for simplicity neccesiates no spaces
-      if (newGroup.subject.indexOf(' ') >= 0) {
-        res.send({ message: "No blank spaces allowed for subjects"});
-        return;
-      }
-      // deleteGroup (del) is a del request for simpclity dont allow blank spaces
-      if (newGroup.groupName.indexOf(' ') >= 0) {
-        res.send({ message: "No blank spaces allowed for group Names"});
-        return;
-      }
-  
-      const collection = db.collection("groups");
-      const query = { groupName: newGroup.groupName };
-      const duplicate = await collection.findOne(query);
-      if (duplicate) {
-        res.send({ message: "Group Name already exists"});
-        return;
-      }
-      const result = await collection.insertOne(newGroup);
-      res.send({ success: true, message: "Successfully created group" }).status(200);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
+    // if subject is empty
+    if (!newGroup.subject) {
+      res.send({ message: "Subject cannot be empty" });
+      return;
     }
-  }
-  
-  // joinGroup function (patch)
-  export async function joinGroup (req, res) {
-    try {
-      const newMember = {members: req.session.user.username};
-      const groupToJoin = {groupName: req.body.groupName};
-  
-      const collection = db.collection("groups");
-      const query = groupToJoin;
-      let result = await collection.findOne(query);
-      if (result === null) {
-        res.send({ wrongInput: "Group does not exist" });
-        return;
-      }
-      result = await collection.findOne({$and: [query, newMember]});
-      if (result) {
-        res.send({ wrongInput: "You have already joined this group" });
-        return;
-      }
-      result = await collection.updateOne(query, {$push: newMember});
-      res.send({ success: true }).status(200);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
-    }
-  }
-  
-  // showMyGroups function (get)
-  export async function showMyGroups(req, res) {
-    try {
-      const userSearch = {members: req.session.user.username};
-  
-      const collection = db.collection("groups");
-      const query = userSearch;
-      let result = await collection.find(query).toArray();
-      if (result.length === 0) {
-        res.send({ _id: null});
-        return;
-      }
-      res.send(result).status(200);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
-    }
-  }
-  
-  // showGroupsBySubject (get)
-  export async function showGroupsBySubject(req, res) {
-    try {
-      const subjectSearch = {subject: req.params.subject.toUpperCase()};
-  
-      const collection = db.collection("groups");
-      const query = subjectSearch;
-      let result = await collection.find(query).toArray();
-      if (result.length === 0) {
-        res.send({ message: "There are no current groups for " + subjectSearch.subject});
-        return;
-      }
-      res.status(200).send(result);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
-    }
-  }
 
-  // showGroupsBySubject (get)
-  export async function showGroup(req, res) {
-    try {
-      const groupSearch = {groupName: req.params.groupName};
-  
-      const collection = db.collection("groups");
-      const query = groupSearch;
-      let result = await collection.find(query).toArray();
-      if (result.length === 0) {
-        res.send({ message: "There is no group named: " + groupSearch.groupName});
-        return;
-      }
-      res.status(200).send(result);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
+    // html fetch transforms blank space to %20 when parsing, which is troubelsome to deal with for get and del requests
+    // showGroupsBySubject (get) is a get request which for simplicity neccesiates no spaces
+    if (newGroup.subject.indexOf(" ") >= 0) {
+      res.send({ message: "No blank spaces allowed for subjects" });
+      return;
     }
-  }
-  
-  // leaveGroup function -individual- (patch)
-  export async function leaveGroup(req, res) {
-    try {
-      const leaveMember = {members: req.session.user.username};
-      const groupToLeave = {groupName: req.body.groupName};
-  
-      const collection = db.collection("groups");
-      const query = groupToLeave;
-      let result = await collection.findOne(query);
-      if (result === null) {
-        res.send({ success: "Failed, Group no longer exists" });
-        return;
-      }
-      result = await collection.findOne({$and: [query, leaveMember]});
-      if (result === null) {
-        res.send({ success: "Failed, You are not a part of this group" });
-        return;
-      }
-      result = await collection.updateOne(query, {$pull: leaveMember});
-      res.send({ success: true }).status(200);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
+    // deleteGroup (del) is a del request for simpclity dont allow blank spaces
+    if (newGroup.groupName.indexOf(" ") >= 0) {
+      res.send({ message: "No blank spaces allowed for group Names" });
+      return;
     }
-  }
-  
-  // deleteGroup function -global- if members array has one person left then delete instead of leave(delete)
-  export async function deleteGroup(req, res) {
-    try{
-      const groupToDelete = {
-        groupName: req.params.groupName
-      };
-  
-      const collection = db.collection("groups");
-      const query = { groupName: groupToDelete.groupName};
-      const target = await collection.findOne(query);
-      if (target === null) {
-        res.send({ message: groupToDelete.groupName + " does not exist"});
-        return;
-      }
-      if (target.members.length != 1){
-        res.send({ message:"Groups can only be deleted when there is one remaining member"});
-        return;
-      }
-      const result = await collection.findOneAndDelete(query);
-      res.send({ success: true }).status(200);
-    } catch (err) {
-      console.log(err);
-      res.status(500).send({ errorMessage: err });
+
+    const collection = db.collection("groups");
+    const query = { groupName: newGroup.groupName };
+    const duplicate = await collection.findOne(query);
+    if (duplicate) {
+      res.send({ message: "Group Name already exists" });
+      return;
     }
+    const result = await collection.insertOne(newGroup);
+    res
+      .send({ success: true, message: "Successfully created group" })
+      .status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
   }
+}
+
+// joinGroup function (patch)
+export async function joinGroup(req, res) {
+  try {
+    const newMember = { members: req.session.user.username };
+    const groupToJoin = { groupName: req.body.groupName };
+
+    const collection = db.collection("groups");
+    const query = groupToJoin;
+    let result = await collection.findOne(query);
+    if (result === null) {
+      res.send({ wrongInput: "Group does not exist" });
+      return;
+    }
+    result = await collection.findOne({ $and: [query, newMember] });
+    if (result) {
+      res.send({ wrongInput: "You have already joined this group" });
+      return;
+    }
+    result = await collection.updateOne(query, { $push: newMember });
+    res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// showMyGroups function (get)
+export async function showMyGroups(req, res) {
+  try {
+    const userSearch = { members: req.session.user.username };
+
+    const collection = db.collection("groups");
+    const query = userSearch;
+    let result = await collection.find(query).toArray();
+    if (result.length === 0) {
+      res.send({ _id: null });
+      return;
+    }
+    res.send(result).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// showGroupsBySubject (get)
+export async function showGroupsBySubject(req, res) {
+  try {
+    const subjectSearch = { subject: req.params.subject.toUpperCase() };
+
+    const collection = db.collection("groups");
+    const query = subjectSearch;
+    let result = await collection.find(query).toArray();
+    if (result.length === 0) {
+      res.send({
+        message: "There are no current groups for " + subjectSearch.subject,
+      });
+      return;
+    }
+    res.status(200).send(result);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// showGroupsBySubject (get)
+export async function showGroup(req, res) {
+  try {
+    const groupSearch = { groupName: req.params.groupName };
+
+    const collection = db.collection("groups");
+    const query = groupSearch;
+    let result = await collection.find(query).toArray();
+    if (result.length === 0) {
+      res.send({
+        message: "There is no group named: " + groupSearch.groupName,
+      });
+      return;
+    }
+    res.status(200).send(result);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// leaveGroup function -individual- (patch)
+export async function leaveGroup(req, res) {
+  try {
+    const leaveMember = { members: req.session.user.username };
+    const groupToLeave = { groupName: req.body.groupName };
+
+    const collection = db.collection("groups");
+    const query = groupToLeave;
+    let result = await collection.findOne(query);
+    if (result === null) {
+      res.send({ success: "Failed, Group no longer exists" });
+      return;
+    }
+    result = await collection.findOne({ $and: [query, leaveMember] });
+    if (result === null) {
+      res.send({ success: "Failed, You are not a part of this group" });
+      return;
+    }
+    result = await collection.updateOne(query, { $pull: leaveMember });
+    res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// deleteGroup function -global- if members array has one person left then delete instead of leave(delete)
+export async function deleteGroup(req, res) {
+  try {
+    const groupToDelete = {
+      groupName: req.params.groupName,
+    };
+
+    const collection = db.collection("groups");
+    const query = { groupName: groupToDelete.groupName };
+    const target = await collection.findOne(query);
+    if (target === null) {
+      res.send({ message: groupToDelete.groupName + " does not exist" });
+      return;
+    }
+    if (target.members.length != 1) {
+      res.send({
+        message:
+          "Groups can only be deleted when there is one remaining member",
+      });
+      return;
+    }
+    const result = await collection.findOneAndDelete(query);
+    res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}

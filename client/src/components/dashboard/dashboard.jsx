@@ -21,7 +21,7 @@ const Dashboard = () => {
         navigate,
         {
           method: "DELETE",
-        }
+        },
       );
       if (response.success === true) {
         setData(data.filter((group) => group.groupName !== groupName));
@@ -45,10 +45,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const jsonData = await protectedFetch(
-          "/showMyGroups",
-          navigate
-        );
+        const jsonData = await protectedFetch("/showMyGroups", navigate);
         if (jsonData._id !== null) {
           setData(jsonData);
         }

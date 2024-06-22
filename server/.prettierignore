@@ -1,0 +1,16 @@
+# Ignore artifacts:
+config.env
+package-lock.json
+package.json
+
+
+# How to use:
+# 1: first run the line of code below, this, this tells u which files it will change, so good way to make sure the ignore files are working
+# npx prettier . --check
+# 2: Then tun the line of code below this, which actually makes the changes 
+# npx prettier . --write
+
+# Notes:
+# By default ignores 
+# https://prettier.io/docs/en/ignore.html
+# By default prettier ignores files in version control systems directories (".git", ".sl", ".svn" and ".hg") and node_modules (unless the --with-node-modules CLI option is specified). Prettier will also follow rules specified in the ".gitignore" file if it exists in the same directory from which it is run.

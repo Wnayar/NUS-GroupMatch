@@ -20,21 +20,31 @@ const Navigationbar = () => {
             alt="React Bootstrap logo"
           />
         </Navbar.Brand>
-        <Navbar.Brand as={Link} to={"/dashboard"}>NUS GroupMatch</Navbar.Brand>
+        <Navbar.Brand as={Link} to={"/dashboard"}>
+          NUS GroupMatch
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
-            <Nav.Link as={Link} to={"/dashboard"}>My Groups</Nav.Link>
-            <Nav.Link as={Link} to={"/joingroup"}>Join Group</Nav.Link>
-            <Nav.Link as={Link} to={"/creategroup"}>Create Group</Nav.Link>
+            <Nav.Link as={Link} to={"/dashboard"}>
+              My Groups
+            </Nav.Link>
+            <Nav.Link as={Link} to={"/joingroup"}>
+              Join Group
+            </Nav.Link>
+            <Nav.Link as={Link} to={"/creategroup"}>
+              Create Group
+            </Nav.Link>
           </Nav>
           <NavDropdown
-            title={<img
-              src="/person-fill.svg"
-              alt="Bootstrap"
-              width="32"
-              height="32"
-            />}
+            title={
+              <img
+                src="/person-fill.svg"
+                alt="Bootstrap"
+                width="32"
+                height="32"
+              />
+            }
             id="basic-nav-dropdown"
           >
             <NavDropdown.Item as={Link} to={`/user/${auth.username}`}>

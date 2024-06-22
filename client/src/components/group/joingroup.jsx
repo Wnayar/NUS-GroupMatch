@@ -5,34 +5,34 @@ import protectedFetch from "../protectedFetch";
 import Container from "react-bootstrap/Container";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
-import Form from 'react-bootstrap/Form';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
+import Form from "react-bootstrap/Form";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
 
 const JoinGroup = () => {
-  const [type, setType]= useState("Select search criteria");
+  const [type, setType] = useState("Select search criteria");
   const [data, setData] = useState(null);
   const navigate = useNavigate();
 
   const joinClickEvent = async (groupName) => {
     try {
-    const response = await protectedFetch(`/joinGroup`, navigate, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        groupName: groupName,
-      }),
-    });
-    if (response.success === true) {
+      const response = await protectedFetch(`/joinGroup`, navigate, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          groupName: groupName,
+        }),
+      });
+      if (response.success === true) {
         navigate("/dashboard");
-      } else if (response.wrongInput){
-        alert(response.wrongInput)
+      } else if (response.wrongInput) {
+        alert(response.wrongInput);
       } else {
-        throw (response)
+        throw response;
       }
     } catch (err) {
       console.error(err.message);
@@ -46,61 +46,62 @@ const JoinGroup = () => {
       const formDataObj = Object.fromEntries(formData.entries());
       // console.log(JSON.stringify(formDataObj));
 
-      // if no type set for search criteria 
+      // if no type set for search criteria
       if (type === "Select search criteria") {
         alert("Please select a search criteria");
         return;
       }
 
-      // if no searchInput 
+      // if no searchInput
       if (!formDataObj.searchInput) {
         alert("Please fill in the search field");
         return;
       }
 
       // if user attempts to alter shown settings in crhome elements developer tab
-      if (type !== "Subject" && type !=="Group Name") {
-        alert("Please select a valid search criteria")
+      if (type !== "Subject" && type !== "Group Name") {
+        alert("Please select a valid search criteria");
         return;
       }
 
-      // if searchInput has a space in it 
-      if (formDataObj.searchInput.indexOf(' ') >= 0) {
-        alert("Please remove any blank spaces from search input")
+      // if searchInput has a space in it
+      if (formDataObj.searchInput.indexOf(" ") >= 0) {
+        alert("Please remove any blank spaces from search input");
         return;
       }
 
       if (type === "Subject") {
-        let response = await protectedFetch(`/showGroupsBySubject/${formDataObj.searchInput}`, 
-          navigate, 
+        let response = await protectedFetch(
+          `/showGroupsBySubject/${formDataObj.searchInput}`,
+          navigate,
         );
-        if (!response.message) { 
-            setData(response);
+        if (!response.message) {
+          setData(response);
         } else if (response.message) {
-            alert(response.message);
-            setData(null)
+          alert(response.message);
+          setData(null);
         } else {
           throw response;
         }
         return;
       }
       if (type === "Group Name") {
-        let response = await protectedFetch(`/showGroup/${formDataObj.searchInput}`, 
-          navigate, 
+        let response = await protectedFetch(
+          `/showGroup/${formDataObj.searchInput}`,
+          navigate,
         );
-        if (!response.message) { 
-            setData(response);
+        if (!response.message) {
+          setData(response);
         } else if (response.message) {
-            alert(response.message);
-            setData(null);
+          alert(response.message);
+          setData(null);
         } else {
           throw response;
         }
-        return
+        return;
       }
-
     } catch (err) {
-      console.error(err.message)
+      console.error(err.message);
     }
   }
 
@@ -110,11 +111,16 @@ const JoinGroup = () => {
       <Container>
         <br></br>
         <Form onSubmit={handleSubmit}>
-          <Row className="align-items-center"> 
+          <Row className="align-items-center">
             <Col xs="auto" className="my-1">
               <Form.Group as={Col} controlId="searchCriteria">
-                <Form.Select value={type} onChange={(e) => setType(e.currentTarget.value)}> 
-                  <option value="Select search criteria">Select search criteria</option>
+                <Form.Select
+                  value={type}
+                  onChange={(e) => setType(e.currentTarget.value)}
+                >
+                  <option value="Select search criteria">
+                    Select search criteria
+                  </option>
                   <option value="Subject">Subject</option>
                   <option value="Group Name">Group Name</option>
                 </Form.Select>
@@ -122,14 +128,20 @@ const JoinGroup = () => {
             </Col>
             <Col xs="auto" className="my-1">
               <Form.Group as={Col} controlId="searchInput">
-                <Form.Control type="text" name="searchInput" placeholder="Search" />
+                <Form.Control
+                  type="text"
+                  name="searchInput"
+                  placeholder="Search"
+                />
               </Form.Group>
             </Col>
             <Col xs="auto" className="my-1">
-              <Button type="submit" variant="success">Search</Button>
+              <Button type="submit" variant="success">
+                Search
+              </Button>
             </Col>
           </Row>
-        </Form> 
+        </Form>
 
         <ListGroup>
           {data &&
@@ -158,9 +170,7 @@ const JoinGroup = () => {
                   </Col>
                   <Col sm={2}>
                     <Button
-                      onClick={() =>
-                        joinClickEvent(x.groupName)
-                      }
+                      onClick={() => joinClickEvent(x.groupName)}
                       variant="success"
                     >
                       Join

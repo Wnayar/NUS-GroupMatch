@@ -19,7 +19,7 @@ const userUpdate = () => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(user),
-        }
+        },
       );
 
       if (response.success) {

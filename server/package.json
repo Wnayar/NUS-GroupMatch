@@ -19,5 +19,8 @@
     "express-session": "^1.18.0",
     "mongodb": "^6.6.2",
     "mongoose": "^8.4.0"
+  },
+  "devDependencies": {
+    "prettier": "3.3.2"
   }
 }

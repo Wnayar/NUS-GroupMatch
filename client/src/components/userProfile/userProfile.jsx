@@ -81,7 +81,12 @@ const UserProfile = () => {
           </em>
         </div>
         <div className="col-2">
-          <img src="/envelope-fill.svg" alt="Bootstrap" width="25" height="25" />
+          <img
+            src="/envelope-fill.svg"
+            alt="Bootstrap"
+            width="25"
+            height="25"
+          />
           {user.email}
         </div>
       </div>
