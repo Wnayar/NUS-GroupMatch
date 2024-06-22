@@ -100,6 +100,18 @@ export async function showGroupsBySubject(req, res) {
   try {
     const subjectSearch = { subject: req.params.subject.toUpperCase() };
 
+    // if no searchInput
+    if (!subjectSearch.subject) {
+      res.send({ message: "Please fill in the search field" });
+      return;
+    }
+
+    // if searchInput has a space in it
+    if (subjectSearch.subject.indexOf(" ") >= 0) {
+      res.send({ message: "Please remove any blank spaces from search input" });
+      return;
+    }
+
     const collection = db.collection("groups");
     const query = subjectSearch;
     let result = await collection.find(query).toArray();
@@ -116,10 +128,22 @@ export async function showGroupsBySubject(req, res) {
   }
 }
 
-// showGroupsBySubject (get)
+// showGroup (get)
 export async function showGroup(req, res) {
   try {
     const groupSearch = { groupName: req.params.groupName };
+
+    // if no searchInput
+    if (!groupSearch.groupName) {
+      res.send({ message: "Please fill in the search field" });
+      return;
+    }
+
+    // if searchInput has a space in it
+    if (groupSearch.groupName.indexOf(" ") >= 0) {
+      res.send({ message: "Please remove any blank spaces from search input" });
+      return;
+    }
 
     const collection = db.collection("groups");
     const query = groupSearch;
