@@ -1,4 +1,4 @@
-import db from "../db/connection.js";
+import Group from "../schemas/groupSchema.js";
 
 // createGroup function (post)
 export async function createGroup(req, res) {
@@ -33,14 +33,14 @@ export async function createGroup(req, res) {
       return;
     }
 
-    const collection = db.collection("groups");
     const query = { groupName: newGroup.groupName };
-    const duplicate = await collection.findOne(query);
+    const duplicate = await Group.findOne(query);
     if (duplicate) {
       res.send({ message: "Group Name already exists" });
       return;
     }
-    const result = await collection.insertOne(newGroup);
+    const result = await Group.create(newGroup);
+
     res
       .send({ success: true, message: "Successfully created group" })
       .status(200);
@@ -56,19 +56,18 @@ export async function joinGroup(req, res) {
     const newMember = { members: req.session.user.username };
     const groupToJoin = { groupName: req.body.groupName };
 
-    const collection = db.collection("groups");
     const query = groupToJoin;
-    let result = await collection.findOne(query);
+    let result = await Group.findOne(query);
     if (result === null) {
       res.send({ wrongInput: "Group does not exist" });
       return;
     }
-    result = await collection.findOne({ $and: [query, newMember] });
+    result = await Group.findOne({ $and: [query, newMember] });
     if (result) {
       res.send({ wrongInput: "You have already joined this group" });
       return;
     }
-    result = await collection.updateOne(query, { $push: newMember });
+    result = await Group.updateOne(query, { $push: newMember });
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);
@@ -81,9 +80,9 @@ export async function showMyGroups(req, res) {
   try {
     const userSearch = { members: req.session.user.username };
 
-    const collection = db.collection("groups");
     const query = userSearch;
-    let result = await collection.find(query).toArray();
+    let result = await Group.find(query);
+
     if (result.length === 0) {
       res.send({ _id: null });
       return;
@@ -112,9 +111,8 @@ export async function showGroupsBySubject(req, res) {
       return;
     }
 
-    const collection = db.collection("groups");
     const query = subjectSearch;
-    let result = await collection.find(query).toArray();
+    let result = await Group.find(query);
     if (result.length === 0) {
       res.send({
         message: "There are no current groups for " + subjectSearch.subject,
@@ -145,9 +143,8 @@ export async function showGroup(req, res) {
       return;
     }
 
-    const collection = db.collection("groups");
     const query = groupSearch;
-    let result = await collection.find(query).toArray();
+    let result = await Group.find(query);
     if (result.length === 0) {
       res.send({
         message: "There is no group named: " + groupSearch.groupName,
@@ -162,24 +159,24 @@ export async function showGroup(req, res) {
 }
 
 // leaveGroup function -individual- (patch)
+// secure backend by makign sure more than 1 i.e 2, onyl front end secured now
 export async function leaveGroup(req, res) {
   try {
     const leaveMember = { members: req.session.user.username };
     const groupToLeave = { groupName: req.body.groupName };
 
-    const collection = db.collection("groups");
     const query = groupToLeave;
-    let result = await collection.findOne(query);
+    let result = await Group.findOne(query);
     if (result === null) {
       res.send({ success: "Failed, Group no longer exists" });
       return;
     }
-    result = await collection.findOne({ $and: [query, leaveMember] });
+    result = await Group.findOne({ $and: [query, leaveMember] });
     if (result === null) {
       res.send({ success: "Failed, You are not a part of this group" });
       return;
     }
-    result = await collection.updateOne(query, { $pull: leaveMember });
+    result = await Group.updateOne(query, { $pull: leaveMember });
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);
@@ -194,9 +191,8 @@ export async function deleteGroup(req, res) {
       groupName: req.params.groupName,
     };
 
-    const collection = db.collection("groups");
     const query = { groupName: groupToDelete.groupName };
-    const target = await collection.findOne(query);
+    const target = await Group.findOne(query);
     if (target === null) {
       res.send({ message: groupToDelete.groupName + " does not exist" });
       return;
@@ -208,7 +204,7 @@ export async function deleteGroup(req, res) {
       });
       return;
     }
-    const result = await collection.findOneAndDelete(query);
+    const result = await Group.findOneAndDelete(query);
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);
