@@ -51,11 +51,8 @@ const UserProfile = () => {
             <img src="/arrow-left.svg" alt="Bootstrap" width="32" height="32" />
           </Link>
         </div>
-        <div className="col-9">
+        <div className="col-7 col-md-9">
           <div className="row">
-            <div className="col-1">
-              <h1> {user.username}</h1>
-            </div>
             <div className="col-1">
               <Link to="update" state={user}>
                 <img
@@ -66,6 +63,9 @@ const UserProfile = () => {
                 />
               </Link>
             </div>
+            <div className="col-3 ">
+              <h1> {user.username}</h1>
+            </div>
           </div>
         </div>
         <div className="col-2 gy-2">
@@ -74,20 +74,20 @@ const UserProfile = () => {
         </div>
       </div>
       <div className="row mb-2">
-        <div className="col-1"></div>
-        <div className="col-9">
+        <div className="col-2"></div>
+        <div className="col-6 col-md-8">
           <em>
             {user.course}, Year {user.yearOfStudy}
           </em>
         </div>
-        <div className="col-2">
+        <div className="col-2 col-md-2">
           <img
             src="/envelope-fill.svg"
             alt="Bootstrap"
             width="25"
             height="25"
           />
-          {user.email}
+          {" " + user.email}
         </div>
       </div>
       <div className="row">

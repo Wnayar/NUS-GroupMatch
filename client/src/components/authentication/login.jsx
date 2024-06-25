@@ -53,14 +53,14 @@ const Login = () => {
           <label htmlFor="password"> Password </label>
         </div>
         <div className="row">
-          <div className="col-1 offset-md-2">
+          <div className="col-3 offset-md-3">
             <input
               type="submit"
               className="form-control btn btn-success"
               value="Login"
             />
           </div>
-          <div className="col-1">
+          <div className="col-3">
             <Link to="/signup">
               <button className="form-control btn btn-info"> SignUp </button>
             </Link>

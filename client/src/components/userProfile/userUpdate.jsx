@@ -55,10 +55,10 @@ const userUpdate = () => {
               />
             </Link>
           </div>
-          <div className="col-8">
+          <div className="col-6 col-md-8">
             <h1> {user.username}</h1>
           </div>
-          <div className="col-3 gy-2">
+          <div className="col-5 col-md-3 gy-2">
             <div className="row">
               <div className="col-1 gy-1">
                 <label htmlFor="telegramHandle" className="col-form-label">
@@ -114,20 +114,20 @@ const userUpdate = () => {
               <option value=""> NA </option>
             </select>
           </div>
-          <div className="col-6"></div>
-          <div className="col-2">
+          <div className="col-4 col-md-6"></div>
+          <div className="col-4 col-md-2">
             <img
               src="/envelope-fill.svg"
               alt="Bootstrap"
               width="25"
               height="25"
             />
-            {user.email}
+            {" " + user.email}
           </div>
         </div>
         <div className="row mb-3">
           <div className="col-1"></div>
-          <div className="col-9">
+          <div className="col-11">
             <textarea
               type="text"
               id="bio"
@@ -141,7 +141,7 @@ const userUpdate = () => {
         </div>
         <div className="row">
           <div className="col-1"></div>
-          <div className="col-1">
+          <div className="col-3 col-md-2">
             <input
               type="submit"
               className="form-control btn btn-success"
