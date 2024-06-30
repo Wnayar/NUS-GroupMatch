@@ -2,10 +2,14 @@ import UserProfile from "../schemas/userProfileSchema.js";
 
 export async function displayProfile(req, res) {
   try {
-    const username = req.session.user.username;
+    // const username = req.session.user.username;
+    let username = req.params.username;
+    // if (username == ""){
+    //   username = req.session.user.username;
+    // }
     const userProfile = await UserProfile.findOne({ username });
     if (userProfile) {
-      res.send({ user: userProfile });
+      res.send({ user: userProfile, viewer: req.session.user.username });
     } else {
       res.send({ message: "User does not exist" });
     }

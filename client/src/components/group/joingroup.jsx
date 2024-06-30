@@ -10,6 +10,7 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
+import { Link } from "react-router-dom";
 
 const JoinGroup = () => {
   const [type, setType] = useState("Select search criteria");
@@ -159,7 +160,13 @@ const JoinGroup = () => {
                   <div>
                     {x.members.map((y) => (
                       <div key={y}>
-                        {x.members.indexOf(y) + 1}. {y}
+                        {x.members.indexOf(y) + 1}.{" "}
+                        <Link
+                          to={`/user/${y}`}
+                          style={{ textDecoration: "none", color: "#3d6e9e" }}
+                        >
+                          {y}
+                        </Link>
                       </div>
                     ))}
                   </div>

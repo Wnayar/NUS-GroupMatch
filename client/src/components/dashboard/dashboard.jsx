@@ -76,7 +76,13 @@ const Dashboard = () => {
                   <div>
                     {x.members.map((y) => (
                       <div key={y}>
-                        {x.members.indexOf(y) + 1}. {y}
+                        {x.members.indexOf(y) + 1}.{" "}
+                        <Link
+                          to={`/user/${y}`}
+                          style={{ textDecoration: "none", color: "#3d6e9e" }}
+                        >
+                          {y}
+                        </Link>
                       </div>
                     ))}
                   </div>

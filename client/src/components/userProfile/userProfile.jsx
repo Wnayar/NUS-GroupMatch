@@ -11,6 +11,7 @@ const UserProfile = () => {
     yearOfStudy: "",
     course: "",
     email: "",
+    owner: false,
   });
   const navigate = useNavigate();
 
@@ -25,14 +26,27 @@ const UserProfile = () => {
         throw new Error(res.errorMessage);
       } else {
         const userFromServer = res.user;
-        setUser(() => ({
-          username: userFromServer.username,
-          bio: userFromServer.bio,
-          telegramHandle: userFromServer.telegramHandle,
-          yearOfStudy: userFromServer.yearOfStudy,
-          course: userFromServer.course,
-          email: userFromServer.email,
-        }));
+        if (userFromServer.username === res.viewer) {
+          setUser(() => ({
+            username: userFromServer.username,
+            bio: userFromServer.bio,
+            telegramHandle: userFromServer.telegramHandle,
+            yearOfStudy: userFromServer.yearOfStudy,
+            course: userFromServer.course,
+            email: userFromServer.email,
+            owner: true,
+          }));
+        } else {
+          setUser(() => ({
+            username: userFromServer.username,
+            bio: userFromServer.bio,
+            telegramHandle: userFromServer.telegramHandle,
+            yearOfStudy: userFromServer.yearOfStudy,
+            course: userFromServer.course,
+            email: userFromServer.email,
+            owner: false,
+          }));
+        }
       }
     }
 
@@ -54,14 +68,16 @@ const UserProfile = () => {
         <div className="col-7 col-md-9">
           <div className="row">
             <div className="col-1">
-              <Link to="update" state={user}>
-                <img
-                  src="/pencil-fill.svg"
-                  alt="Bootstrap"
-                  width="20"
-                  height="20"
-                />
-              </Link>
+              {user.owner && (
+                <Link to="update" state={user}>
+                  <img
+                    src="/pencil-fill.svg"
+                    alt="Bootstrap"
+                    width="20"
+                    height="20"
+                  />
+                </Link>
+              )}
             </div>
             <div className="col-3 ">
               <h1> {user.username}</h1>
@@ -76,9 +92,7 @@ const UserProfile = () => {
       <div className="row mb-2">
         <div className="col-2"></div>
         <div className="col-6 col-md-8">
-          <em>
-            {user.course}, Year {user.yearOfStudy}
-          </em>
+          Course: {user.course}, Year {user.yearOfStudy}
         </div>
         <div className="col-2 col-md-2">
           <img
@@ -91,8 +105,8 @@ const UserProfile = () => {
         </div>
       </div>
       <div className="row">
-        <div className="col-1"></div>
-        <div className="col-9">{user.bio}</div>
+        <div className="col-2"></div>
+        <div className="col-9">Bio: {user.bio}</div>
       </div>
     </div>
   );
