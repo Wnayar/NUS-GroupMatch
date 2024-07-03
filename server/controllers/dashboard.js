@@ -36,6 +36,22 @@ export async function createGroup(req, res) {
       return;
     }
 
+    // if year not selected
+    if (newGroup.year == "Select Year") {
+      res.send({ message: "Academic year cannot be empty" });
+      return;
+    }
+    // if user tried to send request with modified year outside of what was specified
+    if (newGroup.year != "2024-2025" && newGroup.year !== "2023-2024") {
+      res.send({ message: "Invalid academic year" });
+      return;
+    }
+    // if semester not selected
+    if (newGroup.semester == "Select Semester") {
+      res.send({ message: "Semester cannot be empty" });
+      return;
+    }
+
     const query = { groupName: newGroup.groupName };
     const duplicate = await Group.findOne(query);
     if (duplicate) {
