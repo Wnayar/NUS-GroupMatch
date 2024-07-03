@@ -46,7 +46,7 @@ const userUpdate = () => {
       <form onSubmit={handleSubmit}>
         <div className="row">
           <div className="col-1 gy-2">
-            <Link to="..">
+            <Link to=".." state={{ fromUserProfile: true }}>
               <img
                 src="/arrow-left.svg"
                 alt="Bootstrap"

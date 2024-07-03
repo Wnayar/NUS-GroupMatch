@@ -1,5 +1,5 @@
 import { React, useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 
 const UserProfile = () => {
@@ -14,6 +14,8 @@ const UserProfile = () => {
     owner: false,
   });
   const navigate = useNavigate();
+  const location = useLocation();
+  const [previousPage, setPreviousPage] = useState(location.state);
 
   useEffect(() => {
     async function fetchData() {
@@ -61,9 +63,28 @@ const UserProfile = () => {
     <div className="container">
       <div className="row">
         <div className="col-1 gy-2">
-          <Link to="/dashboard">
-            <img src="/arrow-left.svg" alt="Bootstrap" width="32" height="32" />
-          </Link>
+          {(previousPage && (
+            <Link to="/dashboard">
+              <img
+                src="/arrow-left.svg"
+                alt="Bootstrap"
+                width="32"
+                height="32"
+              />
+            </Link>
+          )) || (
+            <button
+              onClick={() => navigate(-1)}
+              style={{ border: "none", background: "transparent" }}
+            >
+              <img
+                src="/arrow-left.svg"
+                alt="Bootstrap"
+                width="32"
+                height="32"
+              />
+            </button>
+          )}
         </div>
         <div className="col-7 col-md-9">
           <div className="row">
