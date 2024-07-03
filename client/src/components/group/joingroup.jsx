@@ -154,6 +154,15 @@ const JoinGroup = () => {
                   </u>
                 </Row>
                 <Row>
+                  <div>
+                    {x.year} Semester {x.sem}
+                  </div>
+                </Row>
+                <Row>
+                  <div>{x.tutDayTime}</div>
+                </Row>
+
+                <Row>
                   <h4>{x.groupName}</h4>
                 </Row>
                 <Row>
@@ -163,7 +172,7 @@ const JoinGroup = () => {
                         {x.members.indexOf(y) + 1}.{" "}
                         <Link
                           to={`/user/${y}`}
-                          style={{ textDecoration: "none", color: "#3d6e9e" }}
+                          style={{ textDecoration: "none", color: "#800080" }}
                         >
                           {y}
                         </Link>

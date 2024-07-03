@@ -7,6 +7,9 @@ export async function createGroup(req, res) {
       groupName: req.body.groupName,
       subject: req.body.subject.toUpperCase(),
       members: [req.session.user.username],
+      year: req.body.year,
+      sem: req.body.semester,
+      tutDayTime: req.body.tut,
     };
 
     // if groupName empty

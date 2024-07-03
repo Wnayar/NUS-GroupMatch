@@ -12,6 +12,18 @@ const GroupSchema = new mongoose.Schema({
   members: {
     type: [String],
   },
+  year: {
+    type: String,
+    required: true,
+  },
+  sem: {
+    type: String,
+    required: true,
+  },
+  tutDayTime: {
+    type: String,
+    required: true,
+  },
 });
 
 const Group = mongoose.model("Group", GroupSchema);
