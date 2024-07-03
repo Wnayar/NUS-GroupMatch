@@ -1,6 +1,7 @@
 import { React, useEffect, useState } from "react";
 import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
+import "./userProfile.css";
 
 const UserProfile = () => {
   const params = useParams();
@@ -86,36 +87,34 @@ const UserProfile = () => {
             </button>
           )}
         </div>
-        <div className="col-7 col-md-9">
-          <div className="row">
-            <div className="col-1">
-              {user.owner && (
-                <Link to="update" state={user}>
-                  <img
-                    src="/pencil-fill.svg"
-                    alt="Bootstrap"
-                    width="20"
-                    height="20"
-                  />
-                </Link>
-              )}
-            </div>
-            <div className="col-3 ">
-              <h1> {user.username}</h1>
-            </div>
-          </div>
+        <div className="col-9">
+          <h1>
+            {user.username}
+            {user.owner && (
+              <Link to="update" state={user}>
+                <img
+                  id="updateProfileIcon"
+                  src="/pencil-fill.svg"
+                  alt="Bootstrap"
+                  width="20"
+                  height="20"
+                />
+              </Link>
+            )}
+          </h1>
         </div>
-        <div className="col-2 gy-2">
+
+        <div className="col-2 gy-3">
           <img src="/telegram.svg" alt="Bootstrap" width="25" height="25" /> @
           {user.telegramHandle}
         </div>
       </div>
       <div className="row mb-2">
-        <div className="col-2"></div>
-        <div className="col-6 col-md-8">
+        <div className="col-1"></div>
+        <div className="col-9">
           Course: {user.course}, Year {user.yearOfStudy}
         </div>
-        <div className="col-2 col-md-2">
+        <div className="col-2">
           <img
             src="/envelope-fill.svg"
             alt="Bootstrap"
@@ -126,8 +125,9 @@ const UserProfile = () => {
         </div>
       </div>
       <div className="row">
-        <div className="col-2"></div>
+        <div className="col-1"></div>
         <div className="col-9">Bio: {user.bio}</div>
+        <div className="col-2"></div>
       </div>
     </div>
   );
