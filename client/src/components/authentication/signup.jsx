@@ -56,7 +56,7 @@ const SignUp = () => {
           <label htmlFor="username" className="col-form-label">
             *Username:
           </label>
-          <div className="col-6 col-md-3">
+          <div className="col-12 col-md-3">
             <input
               id="username"
               name="username"
@@ -70,7 +70,7 @@ const SignUp = () => {
           <label htmlFor="telegramHandle" className="col-form-label">
             Telegram:
           </label>
-          <div className="col-6 col-md-3">
+          <div className="col-12 col-md-3">
             <div className="input-group">
               <div className="input-group-text"> @ </div>
               <input
@@ -99,7 +99,7 @@ const SignUp = () => {
               onChange={handleInput}
             />
           </div>
-          <div className="col-4 col-md-3 col-lg-3">
+          <div className="col-5 col-lg-2">
             <div className="input-group">
               <label className="input-group-text" htmlFor="yearOfStudy">
                 Year
@@ -123,7 +123,7 @@ const SignUp = () => {
           <label htmlFor="emailSignUp" className="col-form-label">
             *Email:
           </label>
-          <div className="col-6 col-md-3">
+          <div className="col-12 col-md-3">
             <input
               id="emailSignUp"
               name="email"
@@ -137,7 +137,7 @@ const SignUp = () => {
           <label htmlFor="passwordSignUp" className="col-form-label">
             *Password:
           </label>
-          <div className="col-6 col-md-3">
+          <div className="col-8 col-md-3">
             <input
               id="passwordSignUp"
               name="password"
@@ -150,14 +150,14 @@ const SignUp = () => {
           </div>
         </div>
         <div className="row">
-          <div className="col-3 col-md-2">
+          <div className="col-6 col-lg-2">
             <input
               type="submit"
               className="form-control btn btn-success"
               value="Sign Up"
             />
           </div>
-          <div className="col-5 col-md-4 col-lg-2">
+          <div className="col-6 col-lg-2">
             <Link to="/">
               <button className="form-control btn btn-info">
                 Back to Login Page

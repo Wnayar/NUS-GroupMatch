@@ -24,7 +24,7 @@ const userUpdate = () => {
 
       if (response.success) {
         alert("Successfully Updated Details");
-        navigate("..");
+        navigate("..", { state: { fromUserProfile: true } });
       } else {
         throw new Error(response.errorMessage);
       }
@@ -45,7 +45,7 @@ const userUpdate = () => {
     <div className="container">
       <form onSubmit={handleSubmit}>
         <div className="row">
-          <div className="col-1 gy-2">
+          <div className="col-1 pt-2">
             <Link to=".." state={{ fromUserProfile: true }}>
               <img
                 src="/arrow-left.svg"
@@ -55,40 +55,51 @@ const userUpdate = () => {
               />
             </Link>
           </div>
-          <div className="col-6 col-md-8">
+          <div className="col-10 pt-2">
             <h1> {user.username}</h1>
           </div>
-          <div className="col-5 col-md-3 gy-2">
-            <div className="row">
-              <div className="col-1 gy-1">
-                <label htmlFor="telegramHandle" className="col-form-label">
-                  <img
-                    src="/telegram.svg"
-                    alt="Bootstrap"
-                    width="25"
-                    height="25"
-                  />
-                </label>
-              </div>
-              <div className="col gx-5">
-                <div className="input-group">
-                  <div className="input-group-text"> @ </div>
-                  <input
-                    type="text"
-                    id="telegramHandle"
-                    name="telegramHandle"
-                    value={user.telegramHandle}
-                    className="form-control"
-                    onChange={handleInput}
-                  />
-                </div>
-              </div>
+        </div>
+        <div className="row">
+          <div className="col-1"> </div>
+          <div className="col-11">
+            <img
+              className="me-1"
+              src="/envelope-fill.svg"
+              alt="Bootstrap"
+              width="25"
+              height="25"
+            />
+            {user.email}
+          </div>
+        </div>
+        <div className="row">
+          <div className="col-1"> </div>
+          <div className="col-6 col-lg-2 pt-2">
+            <div className="input-group">
+              <label htmlFor="telegramHandle" className="col-form-label">
+                <img
+                  src="/telegram.svg"
+                  alt="Bootstrap"
+                  width="25"
+                  height="25"
+                />
+              </label>
+              <div className="input-group-text ms-1"> @ </div>
+              <input
+                type="text"
+                id="telegramHandle"
+                name="telegramHandle"
+                value={user.telegramHandle}
+                placeholder="Telegram Handle"
+                className="form-control"
+                onChange={handleInput}
+              />
             </div>
           </div>
         </div>
-        <div className="row mb-3 g-2">
+        <div className="row mt-2">
           <div className="col-1"></div>
-          <div className="col-2">
+          <div className="col-6 col-lg-2">
             <input
               type="text"
               id="course"
@@ -99,7 +110,7 @@ const userUpdate = () => {
               onChange={handleInput}
             />
           </div>
-          <div className="col-1">
+          <div className="col-3 col-lg-1">
             <select
               className="form-select"
               id="yearOfStudy"
@@ -114,18 +125,8 @@ const userUpdate = () => {
               <option value=""> NA </option>
             </select>
           </div>
-          <div className="col-4 col-md-6"></div>
-          <div className="col-4 col-md-2">
-            <img
-              src="/envelope-fill.svg"
-              alt="Bootstrap"
-              width="25"
-              height="25"
-            />
-            {" " + user.email}
-          </div>
         </div>
-        <div className="row mb-3">
+        <div className="row mt-2">
           <div className="col-1"></div>
           <div className="col-11">
             <textarea
@@ -134,14 +135,14 @@ const userUpdate = () => {
               name="bio"
               value={user.bio}
               className="form-control"
-              placeholder="Bio"
+              placeholder="Introduce Yourself Here!"
               onChange={handleInput}
             />
           </div>
         </div>
-        <div className="row">
+        <div className="row mt-2">
           <div className="col-1"></div>
-          <div className="col-3 col-md-2">
+          <div className="col-3">
             <input
               type="submit"
               className="form-control btn btn-success"

@@ -63,7 +63,7 @@ const UserProfile = () => {
   return (
     <div className="container">
       <div className="row">
-        <div className="col-1 gy-2">
+        <div className="col-1 pt-2">
           {(previousPage && (
             <Link to="/dashboard">
               <img
@@ -87,7 +87,7 @@ const UserProfile = () => {
             </button>
           )}
         </div>
-        <div className="col-9">
+        <div className="col-11 pt-2">
           <h1>
             {user.username}
             {user.owner && (
@@ -103,18 +103,10 @@ const UserProfile = () => {
             )}
           </h1>
         </div>
-
-        <div className="col-2 gy-3">
-          <img src="/telegram.svg" alt="Bootstrap" width="25" height="25" /> @
-          {user.telegramHandle}
-        </div>
       </div>
-      <div className="row mb-2">
-        <div className="col-1"></div>
-        <div className="col-9">
-          Course: {user.course}, Year {user.yearOfStudy}
-        </div>
-        <div className="col-2">
+      <div className="row">
+        <div className="col-1"> </div>
+        <div className="col-11">
           <img
             src="/envelope-fill.svg"
             alt="Bootstrap"
@@ -122,11 +114,28 @@ const UserProfile = () => {
             height="25"
           />
           {" " + user.email}
+          <img
+            src="/telegram.svg"
+            alt="Bootstrap"
+            width="25"
+            height="25"
+            className="ms-1"
+          />
+          @{user.telegramHandle}
         </div>
       </div>
-      <div className="row">
+      <div className="row mt-2">
         <div className="col-1"></div>
-        <div className="col-9">Bio: {user.bio}</div>
+        <div className="col-7">
+          <em> Course: </em> {user.course}, Year {user.yearOfStudy}
+        </div>
+      </div>
+      <div className="row mt-5">
+        <div className="col-1"></div>
+        <div className="col-9">
+          <em> Bio: </em>
+          {user.bio}
+        </div>
         <div className="col-2"></div>
       </div>
     </div>
