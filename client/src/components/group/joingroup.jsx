@@ -148,31 +148,45 @@ const JoinGroup = () => {
           {data &&
             data.map((x) => (
               <ListGroup.Item variant="light" key={x._id}>
-                <Row>
+                <Row style={{ fontFamily: "Times New Roman" }}>
                   <u>
-                    <h4>{x.subject}</h4>
+                    <h4>
+                      <b>
+                        {x.subject}
+                        {" - " + x.groupName}
+                      </b>{" "}
+                    </h4>{" "}
                   </u>
                 </Row>
                 <Row>
-                  <div>
+                  <div style={{ fontFamily: "Times New Roman" }}>
                     {x.year} Semester {x.sem}
                   </div>
                 </Row>
                 <Row>
-                  <div>{x.tutDayTime}</div>
+                  <div style={{ fontFamily: "Times New Roman" }}>
+                    {x.tutDayTime}
+                  </div>
                 </Row>
 
                 <Row>
-                  <h4>{x.groupName}</h4>
-                </Row>
-                <Row>
                   <div>
                     {x.members.map((y) => (
-                      <div key={y}>
+                      <div
+                        key={y}
+                        style={{
+                          color: "#BF40BF",
+                          fontFamily: "Times New Roman",
+                        }}
+                      >
                         {x.members.indexOf(y) + 1}.{" "}
                         <Link
                           to={`/user/${y}`}
-                          style={{ textDecoration: "none", color: "#800080" }}
+                          style={{
+                            textDecoration: "none",
+                            color: "#BF40BF",
+                            fontFamily: "Times New Roman",
+                          }}
                         >
                           {y}
                         </Link>
