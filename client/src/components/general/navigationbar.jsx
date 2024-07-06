@@ -35,6 +35,11 @@ const Navigationbar = () => {
             <Nav.Link as={Link} to={"/creategroup"}>
               Create Group
             </Nav.Link>
+            {auth.username === import.meta.env.VITE_ADMIN_USER && (
+              <Nav.Link as={Link} to={"/admin"}>
+                Admin
+              </Nav.Link>
+            )}
           </Nav>
           <NavDropdown
             title={

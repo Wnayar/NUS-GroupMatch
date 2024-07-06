@@ -2,6 +2,9 @@ import { React, useEffect, useState } from "react";
 import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 import "./userProfile.css";
+import Button from "react-bootstrap/Button";
+import Modal from "react-bootstrap/Modal";
+import Form from "react-bootstrap/Form";
 
 const UserProfile = () => {
   const params = useParams();
@@ -17,6 +20,37 @@ const UserProfile = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [previousPage, setPreviousPage] = useState(location.state);
+
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+
+  async function handleReportSubmit(e) {
+    try{
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const formDataObj = Object.fromEntries(formData.entries());
+
+    // if reason field is blank 
+    if (!formDataObj.reason) {
+      alert("Reason cannot be empty");
+      return;
+    }
+
+    // protected fetch to report a user
+    
+    console.log(user.username);
+    console.log(formDataObj.reason);
+
+
+
+
+    handleClose();
+  } catch(err) {
+    console.error(err.message);
+  }
+  }
+
 
   useEffect(() => {
     async function fetchData() {
@@ -138,6 +172,43 @@ const UserProfile = () => {
         </div>
         <div className="col-2"></div>
       </div>
+      <div className="row mt-5">
+        <div className="col-1"></div>
+        <div className="col-9">
+          <Button variant="danger" onClick={handleShow}>
+            Report User
+          </Button>
+        </div>
+      </div>
+
+      <Modal show={show} onHide={handleClose} backdrop="static">
+        <Modal.Header closeButton>
+          <Modal.Title>Report User</Modal.Title>
+        </Modal.Header>
+        <Form onSubmit={handleReportSubmit}>
+        <Modal.Body>
+            <Form.Group className="mb-3" controlId="reportUser">
+              <Form.Label>Report</Form.Label>
+              <Form.Control type="text" disabled value={user.username} />
+            </Form.Group>
+            <Form.Group
+              className="mb-3"
+              controlId="reportReason"
+            >
+              <Form.Label>Reason</Form.Label>
+              <Form.Control as="textarea" name="reason" rows={3} autoFocus />
+            </Form.Group>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Close
+          </Button>
+          <Button type="submit" variant="danger">
+            Report
+          </Button>
+        </Modal.Footer>
+        </Form>
+      </Modal>
     </div>
   );
 };
