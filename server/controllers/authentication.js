@@ -28,9 +28,9 @@ export async function signUp(req, res) {
       req.body;
 
     const newUserCredentials = new UserCredential({
-      username: username,
-      email: email,
-      password: password,
+      username,
+      email,
+      password,
     });
     await newUserCredentials.save();
 

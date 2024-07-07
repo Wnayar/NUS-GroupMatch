@@ -9,12 +9,13 @@ import { protectRoutes } from "./controllers/helperFunctions.js";
 
 const PORT = process.env.PORT || 5050;
 const app = express();
+const Mongo_URI =
+  "mongodb+srv://nic:qYJHPI2nfYIcf8nH@mernapp.qpkdhp7.mongodb.net/?retryWrites=true&w=majority&appName=MERNapp";
 
 // Connect to mongoDB with Mongoose
 (async () => {
   try {
-    const MONGO_URI = process.env.ATLAS_URI || "";
-    await mongoose.connect(MONGO_URI);
+    await mongoose.connect(Mongo_URI);
     console.log("Mongoose connected");
   } catch (err) {
     console.log(err);
