@@ -1,6 +1,10 @@
 import express from "express";
 import { login, signUp, logout } from "../controllers/authentication.js";
-import { displayProfile, updateProfile } from "../controllers/userProfile.js";
+import {
+  displayProfile,
+  updateProfile,
+  reportUser,
+} from "../controllers/userProfile.js";
 import {
   createGroup,
   joinGroup,
@@ -26,6 +30,8 @@ router.post("/logout", logout);
 router.get("/user/:username", displayProfile);
 
 router.patch("/user/:username/update", updateProfile);
+
+router.post("/reportUser", reportUser);
 
 // createGroup function (post)
 router.post("/createGroup", createGroup);

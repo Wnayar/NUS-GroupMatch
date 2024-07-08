@@ -26,31 +26,40 @@ const UserProfile = () => {
   const handleShow = () => setShow(true);
 
   async function handleReportSubmit(e) {
-    try{
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const formDataObj = Object.fromEntries(formData.entries());
+    try {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const formDataObj = Object.fromEntries(formData.entries());
 
-    // if reason field is blank 
-    if (!formDataObj.reason) {
-      alert("Reason cannot be empty");
-      return;
+      // if reason field is blank
+      if (!formDataObj.reason) {
+        alert("Reason cannot be empty");
+        return;
+      }
+
+      // protected fetch to report a user
+      let response = await protectedFetch("/reportUser", navigate, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userToBeReported: user.username,
+          reason: formDataObj.reason,
+        }),
+      });
+
+      if (response.success) {
+        alert(response.message);
+      } else {
+        throw response;
+      }
+
+      handleClose();
+    } catch (err) {
+      console.error(err.message);
     }
-
-    // protected fetch to report a user
-    
-    console.log(user.username);
-    console.log(formDataObj.reason);
-
-
-
-
-    handleClose();
-  } catch(err) {
-    console.error(err.message);
   }
-  }
-
 
   useEffect(() => {
     async function fetchData() {
@@ -175,38 +184,36 @@ const UserProfile = () => {
       <div className="row mt-5">
         <div className="col-1"></div>
         <div className="col-9">
-          <Button variant="danger" onClick={handleShow}>
-            Report User
-          </Button>
+          {!user.owner && (
+            <Button variant="danger" onClick={handleShow}>
+              Report User
+            </Button>
+          )}
         </div>
       </div>
-
       <Modal show={show} onHide={handleClose} backdrop="static">
         <Modal.Header closeButton>
           <Modal.Title>Report User</Modal.Title>
         </Modal.Header>
         <Form onSubmit={handleReportSubmit}>
-        <Modal.Body>
+          <Modal.Body>
             <Form.Group className="mb-3" controlId="reportUser">
               <Form.Label>Report</Form.Label>
               <Form.Control type="text" disabled value={user.username} />
             </Form.Group>
-            <Form.Group
-              className="mb-3"
-              controlId="reportReason"
-            >
+            <Form.Group className="mb-3" controlId="reportReason">
               <Form.Label>Reason</Form.Label>
               <Form.Control as="textarea" name="reason" rows={3} autoFocus />
             </Form.Group>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
-            Close
-          </Button>
-          <Button type="submit" variant="danger">
-            Report
-          </Button>
-        </Modal.Footer>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="secondary" onClick={handleClose}>
+              Close
+            </Button>
+            <Button type="submit" variant="danger">
+              Report
+            </Button>
+          </Modal.Footer>
         </Form>
       </Modal>
     </div>
