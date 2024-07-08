@@ -8,7 +8,7 @@ export function protectRoutes(req, res, next) {
       next();
     } else if (!req.session.user) {
       console.log("blocked");
-      res.send({ failedAuthentication: true });
+      res.status(401).send({ failedAuthentication: true });
     } else {
       next();
     }

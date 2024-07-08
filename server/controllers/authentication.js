@@ -14,7 +14,7 @@ export async function login(req, res) {
 
       res.send(sessionUser);
     } else {
-      res.send({ message: "Invalid Email or Password" });
+      res.status(401).send({ message: "Invalid Email or Password" });
     }
   } catch (err) {
     console.log(err);
