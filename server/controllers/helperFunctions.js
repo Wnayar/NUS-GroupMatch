@@ -4,7 +4,12 @@ export const sessionizeUser = (user) => {
 
 export function protectRoutes(req, res, next) {
   try {
-    if (req.path === "/" || req.path === "/signup") {
+    if (
+      req.path === "/" ||
+      req.path === "/signup" ||
+      req.path === "/checkUsername" ||
+      req.path === "/checkEmail"
+    ) {
       next();
     } else if (!req.session.user) {
       console.log("blocked");

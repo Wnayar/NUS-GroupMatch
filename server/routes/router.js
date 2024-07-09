@@ -1,5 +1,11 @@
 import express from "express";
-import { login, signUp, logout } from "../controllers/authentication.js";
+import {
+  login,
+  signUp,
+  logout,
+  checkUsername,
+  checkEmail,
+} from "../controllers/authentication.js";
 import { displayProfile, updateProfile } from "../controllers/userProfile.js";
 import {
   createGroup,
@@ -18,6 +24,10 @@ router.post("/", login);
 
 //SignUp
 router.post("/signup", signUp);
+
+router.post("/checkUsername", checkUsername);
+
+router.post("/checkEmail", checkEmail);
 
 //Logout
 router.post("/logout", logout);

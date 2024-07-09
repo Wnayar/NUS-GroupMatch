@@ -1,35 +1,104 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../wrapper/AuthProvider";
+import Form from "react-bootstrap/Form";
+import Col from "react-bootstrap/Col";
+import Row from "react-bootstrap/Row";
+import Button from "react-bootstrap/Button";
+import InputGroup from "react-bootstrap/InputGroup";
+import * as formik from "formik";
+import { Field } from "formik";
+import Container from "react-bootstrap/Container";
 
 const SignUp = () => {
-  const [input, setInput] = useState({
-    username: "",
-    telegramHandle: "",
-    yearOfStudy: "",
-    course: "",
-    email: "",
-    password: "",
-  });
   const auth = useAuth();
+  const { Formik } = formik;
+  const [savedPassword, setsavedPassword] = useState("");
 
-  async function handleSubmit(e) {
+  async function checkUsername(value) {
+    let error;
+    if (!value) {
+      error = "Required";
+    } else {
+      let response = await fetch("http://localhost:5050/checkUsername", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username: value }),
+      });
+      response = await response.json();
+      if (response.usernameTaken) {
+        error = "Username Taken!";
+      }
+    }
+    return error;
+  }
+
+  async function checkEmail(value) {
+    let error;
+    if (!value) {
+      error = "Required";
+    } else {
+      let response = await fetch("http://localhost:5050/checkEmail", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: value }),
+      });
+      response = await response.json();
+      if (response.emailTaken) {
+        error = "Email already exists!";
+      }
+    }
+    return error;
+  }
+
+  function checkPassword(value) {
+    let error;
+    if (!value) {
+      error = "Required";
+    } else if (value.length < 8) {
+      error = "Password must be at least 8 characters";
+    } else {
+      setsavedPassword(value);
+    }
+
+    return error;
+  }
+
+  function checkConfirmPassword(value) {
+    let error;
+    if (!value) {
+      error = "Required";
+    } else if (value !== savedPassword) {
+      error = "Passwords must match";
+    }
+
+    return error;
+  }
+
+  async function handleSubmit(values) {
     try {
-      e.preventDefault();
-
+      console.log(values);
       let response = await fetch("http://localhost:5050/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(input),
+        body: JSON.stringify(values),
       });
       response = await response.json();
       if (response.success) {
-        const credentials = { email: input.email, password: input.password };
+        const credentials = {
+          email: values.email,
+          password: values.password,
+        };
         auth.loginAction(credentials);
-      } else if (response.message) {
-        alert(response.message);
+      } else if (response.usernameTaken || response.emailTaken) {
+        setusernameTaken(response.usernameTaken);
+        setemailTaken(response.emailTaken);
       } else {
         throw response;
       }
@@ -38,133 +107,183 @@ const SignUp = () => {
     }
   }
 
-  const handleInput = (e) => {
-    const { name, value } = e.target;
-    setInput((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
   return (
-    <div className="container">
-      <form onSubmit={handleSubmit} className="needs-validation">
-        <div className="row mb-5"></div>
-        <div className="row mb-3">
-          <label htmlFor="username" className="col-form-label">
-            *Username:
-          </label>
-          <div className="col-12 col-md-3">
-            <input
-              id="username"
-              name="username"
-              type="text"
-              className="form-control"
-              autoComplete="off"
-              onChange={handleInput}
-              required
-            />
-          </div>
-          <label htmlFor="telegramHandle" className="col-form-label">
-            Telegram:
-          </label>
-          <div className="col-12 col-md-3">
-            <div className="input-group">
-              <div className="input-group-text"> @ </div>
-              <input
-                id="telegramHandle"
-                name="telegramHandle"
-                type="text"
-                className="form-control"
-                autoComplete="off"
-                onChange={handleInput}
-              />
-            </div>
-          </div>
-        </div>
-        <div className="row mb-3">
-          <label htmlFor="course" className="col-form-label">
-            Course:
-          </label>
-          <div className="col-6 col-md-3">
-            <input
-              id="course"
-              name="course"
-              type="text"
-              className="form-control"
-              autoComplete="off"
-              placeholder="eg. Data Science"
-              onChange={handleInput}
-            />
-          </div>
-          <div className="col-5 col-lg-2">
-            <div className="input-group">
-              <label className="input-group-text" htmlFor="yearOfStudy">
-                Year
-              </label>
-              <select
-                className="form-select"
-                id="yearOfStudy"
-                name="yearOfStudy"
-                onChange={handleInput}
-              >
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value=""> NA </option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div className="row mb-3">
-          <label htmlFor="emailSignUp" className="col-form-label">
-            *Email:
-          </label>
-          <div className="col-12 col-md-3">
-            <input
-              id="emailSignUp"
-              name="email"
-              type="email"
-              className="form-control"
-              autoComplete="on"
-              onChange={handleInput}
-              required
-            />
-          </div>
-          <label htmlFor="passwordSignUp" className="col-form-label">
-            *Password:
-          </label>
-          <div className="col-8 col-md-3">
-            <input
-              id="passwordSignUp"
-              name="password"
-              type="password"
-              className="form-control"
-              autoComplete="on"
-              onChange={handleInput}
-              required
-            />
-          </div>
-        </div>
-        <div className="row">
-          <div className="col-6 col-lg-2">
-            <input
-              type="submit"
-              className="form-control btn btn-success"
-              value="Sign Up"
-            />
-          </div>
-          <div className="col-6 col-lg-2">
-            <Link to="/">
-              <button className="form-control btn btn-info">
-                Back to Login Page
-              </button>
-            </Link>
-          </div>
-        </div>
-      </form>
-    </div>
+    <Container>
+      <Col>
+        <Formik
+          validateOnChange={false}
+          onSubmit={handleSubmit}
+          initialValues={{
+            username: "",
+            email: "",
+            password: "",
+            confirmPassword: "",
+            telegramHandle: "",
+            year: "",
+            course: "",
+          }}
+        >
+          {({ handleSubmit, handleChange, values, touched, errors }) => (
+            <Form onSubmit={handleSubmit} noValidate>
+              <Row className="mt-3">
+                <Col xs="0" lg="3" />
+                <Form.Group
+                  as={Col}
+                  lg="3"
+                  controlId="usernameInput"
+                  className="mb-3"
+                >
+                  <Form.Label> *Username:</Form.Label>
+
+                  <Form.Control
+                    type="text"
+                    name="username"
+                    as={Field}
+                    validate={checkUsername}
+                    isInvalid={touched.username && errors.username}
+                    isValid={touched.username && !errors.username}
+                    value={values.username}
+                    onChange={handleChange}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.username}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </Row>
+              <Row>
+                <Col xs="0" lg="3" />
+                <Form.Group
+                  as={Col}
+                  lg="3"
+                  controlId="telegramInput"
+                  className="mb-3"
+                >
+                  <Form.Label> Telegram: </Form.Label>
+                  <InputGroup>
+                    <InputGroup.Text> @ </InputGroup.Text>
+                    <Form.Control
+                      type="text"
+                      name="telegramHandle"
+                      value={values.telegramHandle}
+                      onChange={handleChange}
+                    />
+                  </InputGroup>
+                </Form.Group>
+              </Row>
+              <Row>
+                <Col xs="0" lg="3" />
+                <Form.Group as={Col} xs="9" lg="3" controlId="courseInput">
+                  <Form.Label> Course: </Form.Label>
+                  <Form.Control
+                    type="text"
+                    name="course"
+                    value={values.course}
+                    onChange={handleChange}
+                  />
+                </Form.Group>
+                <Form.Group as={Col} xs="3" lg="1" controlId="yearInput">
+                  <Form.Label> Year: </Form.Label>
+                  <InputGroup>
+                    <Form.Select
+                      name="year"
+                      value={values.year}
+                      onChange={handleChange}
+                    >
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="0"> NA </option>
+                    </Form.Select>
+                  </InputGroup>
+                </Form.Group>
+              </Row>
+              <Row className="mt-3">
+                <Col xs="0" lg="3" />
+                <Form.Group
+                  as={Col}
+                  lg="5"
+                  controlId="emailInput"
+                  className="mb-3"
+                >
+                  <Form.Label> *Email: </Form.Label>
+                  <Form.Control
+                    type="email"
+                    name="email"
+                    autoComplete="on"
+                    as={Field}
+                    validate={checkEmail}
+                    isInvalid={touched.email && errors.email}
+                    isValid={touched.email && !errors.email}
+                    value={values.email}
+                    onChange={handleChange}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.email}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </Row>
+              <Row>
+                <Col xs="0" lg="3" />
+                <Form.Group as={Col} xs="5" lg="2" controlId="passwordInput">
+                  <Form.Label> *Password: </Form.Label>
+                  <Form.Control
+                    type="password"
+                    name="password"
+                    as={Field}
+                    validate={checkPassword}
+                    isInvalid={touched.password && errors.password}
+                    isValid={touched.password && !errors.password}
+                    value={values.password}
+                    onChange={handleChange}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.password}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </Row>
+              <Row className="mt-3">
+                <Col lg="3" xs="0" />
+                <Form.Group
+                  as={Col}
+                  xs="5"
+                  lg="2"
+                  controlId="confirmPasswordInput"
+                >
+                  <Form.Label> *Confirm Password: </Form.Label>
+                  <Form.Control
+                    type="password"
+                    name="confirmPassword"
+                    as={Field}
+                    validate={checkConfirmPassword}
+                    isInvalid={
+                      touched.confirmPassword && errors.confirmPassword
+                    }
+                    isValid={touched.confirmPassword && !errors.confirmPassword}
+                    value={values.confirmPassword}
+                    onChange={handleChange}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.confirmPassword}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </Row>
+              <Row className="mt-3">
+                <Col xs="0" lg="3" />
+                <Col lg="7">
+                  <Button type="submit" variant="success" className="pe-4 ps-4">
+                    Sign Up
+                  </Button>
+                  <Button className="ms-3 pe-4 ps-4" as={Link} to="/">
+                    Back to Login Page
+                  </Button>
+                </Col>
+              </Row>
+            </Form>
+          )}
+        </Formik>
+      </Col>
+    </Container>
   );
 };
 

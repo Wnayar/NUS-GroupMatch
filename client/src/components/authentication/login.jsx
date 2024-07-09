@@ -45,20 +45,15 @@ const Login = () => {
               variant="danger"
               onClose={() => setDisplay(false)}
               dismissible
-              closeVariant="black"
             >
               Incorrect Email or Password!
             </Alert>
           </Col>
         </Row>
         <Row className="mt-3">
-          <Form.Group
-            as={Col}
-            lg="5"
-            controlId="validationCustom01"
-            className="mx-auto mb-3"
-          >
-            <FloatingLabel controlId="floatingInput" label="Email address">
+          <Col xs="0" lg="3" />
+          <Form.Group as={Col} lg="5" controlId="emailInput" className="mb-3">
+            <FloatingLabel controlId="emailLabel" label="Email address">
               <Form.Control
                 type="email"
                 name="email"
@@ -73,13 +68,9 @@ const Login = () => {
           </Form.Group>
         </Row>
         <Row>
-          <Form.Group
-            as={Col}
-            lg="5"
-            controlId="validationCustom01"
-            className="mx-auto"
-          >
-            <FloatingLabel controlId="floatingPassword" label="Password">
+          <Col xs="0" lg="3" />
+          <Form.Group as={Col} lg="5" controlId="passwordInput">
+            <FloatingLabel controlId="passwordLabel" label="Password">
               <Form.Control
                 type="password"
                 name="password"
@@ -87,12 +78,19 @@ const Login = () => {
                 autoComplete="on"
                 required
               />
+              <Form.Control.Feedback type="invalid">
+                Password is Empty
+              </Form.Control.Feedback>
             </FloatingLabel>
           </Form.Group>
         </Row>
 
         <Row className="mt-3">
-          <Col lg="7" className="d-flex flex-row-reverse">
+          <Col xs="0" lg="3" />
+          <Col lg="7">
+            <Button type="submit" className="pe-4 ps-4">
+              Login
+            </Button>
             <Button
               className="ms-3 pe-4 ps-4"
               as={Link}
@@ -100,9 +98,6 @@ const Login = () => {
               variant="success"
             >
               Sign Up
-            </Button>
-            <Button type="submit" className="pe-4 ps-4">
-              Login
             </Button>
           </Col>
         </Row>

@@ -26,7 +26,7 @@ const AuthProvider = ({ children }) => {
       if (res.username) {
         setUsername(res.username);
         navigate("/dashboard");
-      } else if (res.message) {
+      } else if (res.invalid) {
         return true;
       } else {
         throw new Error(res.errorMessage);

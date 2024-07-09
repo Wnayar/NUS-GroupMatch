@@ -14,7 +14,7 @@ export async function login(req, res) {
 
       res.send(sessionUser);
     } else {
-      res.status(401).send({ message: "Invalid Email or Password" });
+      res.status(401).send({ invalid: true });
     }
   } catch (err) {
     console.log(err);
@@ -46,16 +46,51 @@ export async function signUp(req, res) {
 
     res.send({ success: true });
   } catch (err) {
-    if (err.errors.username) {
-      console.log("Username already exists");
-      res.status(400).send({ message: "Username Taken" });
-    } else if (err.errors.email) {
-      console.log("Email already exists");
-      res.status(400).send({ message: "Email already exists" });
+    if (err.errors.username || err.errors.email) {
+      const usernameTaken = err.errors.username !== undefined;
+      const emailTaken = err.errors.email !== undefined;
+      console.log("Username or Email already exist");
+      res
+        .status(400)
+        .send({ usernameTaken: usernameTaken, emailTaken: emailTaken });
     } else {
       console.log(err);
       res.status(400).send(err);
     }
+  }
+}
+
+export async function checkUsername(req, res) {
+  try {
+    const query = { username: req.body.username };
+
+    const result = await UserCredential.findOne(query);
+
+    if (result !== null) {
+      res.status(400).send({ usernameTaken: true });
+    } else {
+      res.status(200).send({ usernameTaken: false });
+    }
+  } catch (err) {
+    console.log(err);
+    res.status(400).send(err);
+  }
+}
+
+export async function checkEmail(req, res) {
+  try {
+    const query = { email: req.body.email };
+
+    const result = await UserCredential.findOne(query);
+
+    if (result !== null) {
+      res.status(400).send({ emailTaken: true });
+    } else {
+      res.status(200).send({ emailTaken: false });
+    }
+  } catch (err) {
+    console.log(err);
+    res.status(400).send(err);
   }
 }
 
