@@ -9,7 +9,12 @@ import { Link } from "react-router-dom";
 const Navigationbar = () => {
   const auth = useAuth();
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
+    <Navbar
+      expand="lg"
+      className="bg-body-tertiary"
+      data-bs-theme="dark"
+      fixed="top"
+    >
       <Container>
         <Navbar.Brand as={Link} to={"/dashboard"}>
           <img
@@ -18,13 +23,21 @@ const Navigationbar = () => {
             height="30"
             className="d-inline-block align-top"
             alt="React Bootstrap logo"
+            // border-radius= "50%"
           />
         </Navbar.Brand>
         <Navbar.Brand as={Link} to={"/dashboard"}>
           NUS GroupMatch
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
+        <Navbar.Collapse
+          id="basic-navbar-nav"
+          style={{
+            textDecoration: "none",
+            color: "#FFFFFF",
+            fontFamily: "Tahoma  ",
+          }}
+        >
           <Nav className="me-auto">
             <Nav.Link as={Link} to={"/dashboard"}>
               My Groups

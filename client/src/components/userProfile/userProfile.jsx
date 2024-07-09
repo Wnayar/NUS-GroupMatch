@@ -7,6 +7,8 @@ import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 
 const UserProfile = () => {
+  // needed showVar to make it falsely to postive, so as to not show for a split secodn then disappear
+  const [showVar, setShowVar] = useState(false);
   const params = useParams();
   const [user, setUser] = useState({
     username: params.username,
@@ -82,6 +84,7 @@ const UserProfile = () => {
             email: userFromServer.email,
             owner: true,
           }));
+          setShowVar(() => false);
         } else {
           setUser(() => ({
             username: userFromServer.username,
@@ -92,6 +95,7 @@ const UserProfile = () => {
             email: userFromServer.email,
             owner: false,
           }));
+          setShowVar(() => true);
         }
       }
     }
@@ -184,7 +188,7 @@ const UserProfile = () => {
       <div className="row mt-5">
         <div className="col-1"></div>
         <div className="col-9">
-          {!user.owner && (
+          {showVar && !user.owner && (
             <Button variant="danger" onClick={handleShow}>
               Report User
             </Button>

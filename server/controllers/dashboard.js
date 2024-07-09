@@ -131,7 +131,9 @@ export async function showGroupsBySubject(req, res) {
     }
 
     const query = subjectSearch;
-    let result = await Group.find(query);
+    let result = await Group.find({
+      subject: { $regex: req.params.subject.toUpperCase() },
+    });
     if (result.length === 0) {
       res.send({
         message: "There are no current groups for " + subjectSearch.subject,
@@ -163,7 +165,9 @@ export async function showGroup(req, res) {
     }
 
     const query = groupSearch;
-    let result = await Group.find(query);
+    let result = await Group.find({
+      groupName: { $regex: req.params.groupName, $options: "i" },
+    });
     if (result.length === 0) {
       res.send({
         message: "There is no group named: " + groupSearch.groupName,

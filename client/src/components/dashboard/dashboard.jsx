@@ -60,6 +60,15 @@ const Dashboard = () => {
     <div>
       <Navigationbar />
       <Container>
+        <br></br>
+        <br></br>
+        <br></br>
+        <div style={{ fontFamily: "Times New Roman" }} className="text-center">
+          <h3>
+            <b>My Groups</b>
+          </h3>
+        </div>
+        <br></br>
         <ListGroup>
           {data &&
             data.map((x) => (
@@ -74,41 +83,46 @@ const Dashboard = () => {
                     </h4>{" "}
                   </u>
                 </Row>
-                <Row>
-                  <div style={{ fontFamily: "Times New Roman" }}>
-                    {x.year} Semester {x.sem}
-                  </div>
-                </Row>
-                <Row>
-                  <div style={{ fontFamily: "Times New Roman" }}>
-                    {x.tutDayTime}
-                  </div>
-                </Row>
-                <Row>
-                  <div>
-                    {x.members.map((y) => (
-                      <div
-                        key={y}
-                        style={{
-                          color: "#BF40BF",
-                          fontFamily: "Times New Roman",
-                        }}
-                      >
-                        {x.members.indexOf(y) + 1}.{" "}
-                        <Link
-                          to={`/user/${y}`}
+
+                <h5>
+                  <Row>
+                    <div style={{ fontFamily: "Times New Roman" }}>
+                      {x.year} Semester {x.sem}
+                    </div>
+                  </Row>
+                  <Row>
+                    <div style={{ fontFamily: "Times New Roman" }}>
+                      {x.tutDayTime}
+                    </div>
+                  </Row>
+                  <br></br>
+                  <Row>
+                    <div>
+                      {x.members.map((y) => (
+                        <div
+                          key={y}
                           style={{
-                            textDecoration: "none",
                             color: "#BF40BF",
                             fontFamily: "Times New Roman",
                           }}
                         >
-                          {y}
-                        </Link>
-                      </div>
-                    ))}
-                  </div>
-                </Row>
+                          {x.members.indexOf(y) + 1}.{" "}
+                          <Link
+                            to={`/user/${y}`}
+                            style={{
+                              textDecoration: "none",
+                              color: "#BF40BF",
+                              fontFamily: "Times New Roman",
+                            }}
+                          >
+                            {y}
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  </Row>
+                </h5>
+
                 <Row>
                   <Col sm={10}>
                     <div></div>
