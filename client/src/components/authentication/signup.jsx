@@ -166,6 +166,7 @@ const SignUp = () => {
                   <Form.Control
                     type="text"
                     name="username"
+                    disabled={isLoading}
                     as={Field}
                     validate={checkUsername}
                     isInvalid={touched.username && errors.username}
@@ -192,6 +193,7 @@ const SignUp = () => {
                     <Form.Control
                       type="text"
                       name="telegramHandle"
+                      disabled={isLoading}
                       value={values.telegramHandle}
                       onChange={handleChange}
                     />
@@ -205,6 +207,7 @@ const SignUp = () => {
                   <Form.Control
                     type="text"
                     name="course"
+                    disabled={isLoading}
                     value={values.course}
                     onChange={handleChange}
                   />
@@ -215,6 +218,7 @@ const SignUp = () => {
                     <Form.Select
                       name="year"
                       value={values.year}
+                      disabled={isLoading}
                       onChange={handleChange}
                     >
                       <option value="1">1</option>
@@ -238,6 +242,7 @@ const SignUp = () => {
                   <Form.Control
                     type="email"
                     name="email"
+                    disabled={isLoading}
                     autoComplete="on"
                     as={Field}
                     validate={checkEmail}
@@ -258,6 +263,7 @@ const SignUp = () => {
                   <Form.Control
                     type="password"
                     name="password"
+                    disabled={isLoading}
                     as={Field}
                     validate={checkPassword}
                     isInvalid={touched.password && errors.password}
@@ -282,6 +288,7 @@ const SignUp = () => {
                   <Form.Control
                     type="password"
                     name="confirmPassword"
+                    disabled={isLoading}
                     as={Field}
                     validate={checkConfirmPassword}
                     isInvalid={

@@ -83,6 +83,7 @@ const Login = () => {
                 name="email"
                 placeholder="name@example.com"
                 autoComplete="on"
+                disabled={isLoading}
                 required
               />
               <Form.Control.Feedback type="invalid">
@@ -100,6 +101,7 @@ const Login = () => {
                 name="password"
                 placeholder="Password"
                 autoComplete="on"
+                disabled={isLoading}
                 required
               />
               <Form.Control.Feedback type="invalid">
