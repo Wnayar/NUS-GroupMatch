@@ -33,6 +33,7 @@ const AuthProvider = ({ children }) => {
       }
     } catch (err) {
       console.error(err);
+      return false;
     }
   };
   const logOut = async () => {

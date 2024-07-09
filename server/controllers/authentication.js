@@ -46,17 +46,8 @@ export async function signUp(req, res) {
 
     res.send({ success: true });
   } catch (err) {
-    if (err.errors.username || err.errors.email) {
-      const usernameTaken = err.errors.username !== undefined;
-      const emailTaken = err.errors.email !== undefined;
-      console.log("Username or Email already exist");
-      res
-        .status(400)
-        .send({ usernameTaken: usernameTaken, emailTaken: emailTaken });
-    } else {
-      console.log(err);
-      res.status(400).send(err);
-    }
+    console.log(err);
+    res.status(400).send(err);
   }
 }
 

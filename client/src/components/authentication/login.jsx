@@ -12,34 +12,58 @@ import Alert from "react-bootstrap/Alert";
 const Login = () => {
   const [validated, setValidated] = useState(false);
   const [display, setDisplay] = useState(false);
+  const [displayError, setDisplayError] = useState(false);
   const auth = useAuth();
+  const [isLoading, setLoading] = useState(false);
 
   async function handleSubmit(e) {
     const form = e.currentTarget;
     e.preventDefault();
     setDisplay(false);
+    setDisplayError(false);
+    setLoading(true);
 
     if (form.checkValidity() === false) {
       e.stopPropagation();
       setValidated(true);
+      setLoading(false);
       return;
     }
     setValidated(true);
     const formData = new FormData(e.target);
     const formDataObj = Object.fromEntries(formData.entries());
 
-    const invalid = auth.loginAction(formDataObj);
+    const invalid = await auth.loginAction(formDataObj);
     if (invalid) {
       setValidated(false);
       setDisplay(true);
+      setLoading(false);
+    } else {
+      setDisplayError(true);
+      setValidated(false);
+      setLoading(false);
     }
   }
 
   return (
     <Container>
       <Form onSubmit={handleSubmit} validated={validated} noValidate>
-        <Row className="mt-3 d-flex justify-content-center">
-          <Col xs="10" lg="4">
+        <Row className="mt-3">
+          <Col xs="0" lg="3" />
+          <Col xs="12" lg="5">
+            <Alert
+              show={displayError}
+              variant="warning"
+              onClose={() => setDisplayError(false)}
+              dismissible
+            >
+              Something went Wrong! Please try again later.
+            </Alert>
+          </Col>
+        </Row>
+        <Row>
+          <Col xs="0" lg="3" />
+          <Col xs="12" lg="5">
             <Alert
               show={display}
               variant="danger"
@@ -88,13 +112,15 @@ const Login = () => {
         <Row className="mt-3">
           <Col xs="0" lg="3" />
           <Col lg="7">
-            <Button type="submit" className="pe-4 ps-4">
-              Login
+            <Button type="submit" disabled={isLoading} className="pe-4 ps-4">
+              {isLoading ? "Loading…" : "Login"}
             </Button>
             <Button
+              type="null"
               className="ms-3 pe-4 ps-4"
               as={Link}
               to="/signup"
+              disabled={isLoading}
               variant="success"
             >
               Sign Up

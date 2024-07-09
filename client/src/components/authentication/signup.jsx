@@ -9,50 +9,65 @@ import InputGroup from "react-bootstrap/InputGroup";
 import * as formik from "formik";
 import { Field } from "formik";
 import Container from "react-bootstrap/Container";
+import Alert from "react-bootstrap/Alert";
 
 const SignUp = () => {
   const auth = useAuth();
   const { Formik } = formik;
   const [savedPassword, setsavedPassword] = useState("");
+  const [isLoading, setLoading] = useState(false);
+  const [serverError, setserverError] = useState(false);
 
   async function checkUsername(value) {
-    let error;
-    if (!value) {
-      error = "Required";
-    } else {
-      let response = await fetch("http://localhost:5050/checkUsername", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ username: value }),
-      });
-      response = await response.json();
-      if (response.usernameTaken) {
-        error = "Username Taken!";
+    try {
+      let error;
+      if (!value) {
+        error = "Required";
+      } else {
+        let response = await fetch("http://localhost:5050/checkUsername", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ username: value }),
+        });
+        response = await response.json();
+        if (response.usernameTaken) {
+          setserverError(false);
+          error = "Username Taken!";
+        }
       }
+      return error;
+    } catch (err) {
+      console.error(err.message);
+      setserverError(true);
     }
-    return error;
   }
 
   async function checkEmail(value) {
-    let error;
-    if (!value) {
-      error = "Required";
-    } else {
-      let response = await fetch("http://localhost:5050/checkEmail", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email: value }),
-      });
-      response = await response.json();
-      if (response.emailTaken) {
-        error = "Email already exists!";
+    try {
+      let error;
+      if (!value) {
+        error = "Required";
+      } else {
+        let response = await fetch("http://localhost:5050/checkEmail", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email: value }),
+        });
+        response = await response.json();
+        if (response.emailTaken) {
+          setserverError(false);
+          error = "Email already exists!";
+        }
       }
+      return error;
+    } catch (err) {
+      console.error(err.message);
+      setserverError(true);
     }
-    return error;
   }
 
   function checkPassword(value) {
@@ -81,7 +96,8 @@ const SignUp = () => {
 
   async function handleSubmit(values) {
     try {
-      console.log(values);
+      setLoading(true);
+      setserverError(false);
       let response = await fetch("http://localhost:5050/signup", {
         method: "POST",
         headers: {
@@ -96,14 +112,13 @@ const SignUp = () => {
           password: values.password,
         };
         auth.loginAction(credentials);
-      } else if (response.usernameTaken || response.emailTaken) {
-        setusernameTaken(response.usernameTaken);
-        setemailTaken(response.emailTaken);
       } else {
         throw response;
       }
     } catch (err) {
       console.error(err.message);
+      setLoading(false);
+      setserverError(true);
     }
   }
 
@@ -126,6 +141,19 @@ const SignUp = () => {
           {({ handleSubmit, handleChange, values, touched, errors }) => (
             <Form onSubmit={handleSubmit} noValidate>
               <Row className="mt-3">
+                <Col xs="0" lg="3" />
+                <Col xs="12" lg="5">
+                  <Alert
+                    show={serverError}
+                    variant="warning"
+                    onClose={() => setserverError(false)}
+                    dismissible
+                  >
+                    Something went Wrong! Please try again later.
+                  </Alert>
+                </Col>
+              </Row>
+              <Row>
                 <Col xs="0" lg="3" />
                 <Form.Group
                   as={Col}
@@ -271,10 +299,21 @@ const SignUp = () => {
               <Row className="mt-3">
                 <Col xs="0" lg="3" />
                 <Col lg="7">
-                  <Button type="submit" variant="success" className="pe-4 ps-4">
-                    Sign Up
+                  <Button
+                    type="submit"
+                    variant="success"
+                    disabled={isLoading}
+                    className="pe-4 ps-4"
+                  >
+                    {isLoading ? "Loading…" : "Sign Up"}
                   </Button>
-                  <Button className="ms-3 pe-4 ps-4" as={Link} to="/">
+                  <Button
+                    type="null"
+                    disabled={isLoading}
+                    className="ms-3 pe-4 ps-4"
+                    as={Link}
+                    to="/"
+                  >
                     Back to Login Page
                   </Button>
                 </Col>
