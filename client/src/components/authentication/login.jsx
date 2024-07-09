@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../wrapper/AuthProvider";
 import { Link } from "react-router-dom";
 
@@ -49,6 +49,7 @@ const Login = () => {
             placeholder="Password"
             onChange={handleInput}
             required
+            minLength={8}
           />
           <label htmlFor="password"> Password </label>
         </div>

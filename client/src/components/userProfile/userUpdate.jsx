@@ -1,8 +1,8 @@
-import { React, useState } from "react";
+import { useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 
-const userUpdate = () => {
+const UserUpdate = () => {
   const location = useLocation();
   const [user, setUser] = useState(location.state);
   const navigate = useNavigate();
@@ -155,4 +155,4 @@ const userUpdate = () => {
   );
 };
 
-export default userUpdate;
+export default UserUpdate;

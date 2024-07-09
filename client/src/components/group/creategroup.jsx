@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
-import React from "react";
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";

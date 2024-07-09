@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../wrapper/AuthProvider";
 
 const SignUp = () => {
@@ -11,7 +11,6 @@ const SignUp = () => {
     email: "",
     password: "",
   });
-  const navigate = useNavigate();
   const auth = useAuth();
 
   async function handleSubmit(e) {
@@ -26,7 +25,6 @@ const SignUp = () => {
         body: JSON.stringify(input),
       });
       response = await response.json();
-
       if (response.success) {
         const credentials = { email: input.email, password: input.password };
         auth.loginAction(credentials);
