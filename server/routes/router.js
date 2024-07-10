@@ -1,6 +1,11 @@
 import express from "express";
 import { login, signUp, logout } from "../controllers/authentication.js";
-import { reports } from "../controllers/admin.js";
+import {
+  reports,
+  banUser,
+  deleteReport,
+  deleteUser,
+} from "../controllers/admin.js";
 import {
   displayProfile,
   updateProfile,
@@ -36,6 +41,12 @@ router.post("/reportUser", reportUser);
 
 // Admin
 router.get("/reports", reports);
+
+router.post("/banUser", banUser);
+
+router.delete("/deleteReport/:reportId", deleteReport);
+
+router.delete("/deleteUser/:userName", deleteUser);
 
 // createGroup function (post)
 router.post("/createGroup", createGroup);

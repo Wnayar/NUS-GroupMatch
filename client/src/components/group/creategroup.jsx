@@ -178,7 +178,7 @@ const CreateGroup = () => {
         </div>
         <br></br>
 
-        <Form onSubmit={handleSubmit}>
+        <Form onSubmit={handleSubmit} className="needs-validation">
           <Form.Group className="mb-3" controlId="formBasicGroupName">
             <Form.Label>
               <b>Group Name</b>

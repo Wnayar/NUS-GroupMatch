@@ -16,33 +16,48 @@ const Admin = () => {
   const navigate = useNavigate();
 
   // in the ban user event 1. post to db banned user  2. remove the banned user from all groups, so find all groups, if length is one delete else make user leave
-  // const leaveClickEvent = async (groupName, numberOfMembers) => {
-  //   if (numberOfMembers === 1) {
-  //     const response = await protectedFetch(
-  //       `/deleteGroup/${groupName}`,
-  //       navigate,
-  //       {
-  //         method: "DELETE",
-  //       },
-  //     );
-  //     if (response.success === true) {
-  //       setData(data.filter((group) => group.groupName !== groupName));
-  //     }
-  //   } else {
-  //     const response = await protectedFetch(`/leaveGroup`, navigate, {
-  //       method: "PATCH",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         groupName: groupName,
-  //       }),
-  //     });
-  //     if (response.success === true) {
-  //       setData(data.filter((group) => group.groupName !== groupName));
-  //     }
-  //   }
-  // };
+  const banUserEvent = async (userToBeReported, reportId) => {
+    try {
+      // get email of user to be banned
+      let responseUserEmail = await protectedFetch(
+        `/user/${userToBeReported}`,
+        navigate,
+      );
+      let userEmail = { email: responseUserEmail.user.email };
+
+      // post email of banned users to database
+      let responseBan = await protectedFetch("/banUser", navigate, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(userEmail),
+      });
+
+      // delete report from database & update state of report list
+      const responseDeleteReport = await protectedFetch(
+        `/deleteReport/${reportId}`,
+        navigate,
+        {
+          method: "DELETE",
+        },
+      );
+      if (responseDeleteReport.success === true) {
+        setData(data.filter((report) => report._id !== reportId));
+      }
+
+      // remove banned user from all groups
+      const responseRemoveUser = await protectedFetch(
+        `/deleteUser/${userToBeReported}`,
+        navigate,
+        {
+          method: "DELETE",
+        },
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -71,6 +86,18 @@ const Admin = () => {
           </h3>
         </div>
         <br></br>
+        {!data && (
+          <ListGroup>
+            {" "}
+            <ListGroup.Item variant="success" key="noReports">
+              {" "}
+              <div className="text-center">
+                {" "}
+                <h5>No Oustanding Reports</h5>{" "}
+              </div>{" "}
+            </ListGroup.Item>
+          </ListGroup>
+        )}
         <ListGroup>
           {data &&
             data.map((x) => (
@@ -115,7 +142,7 @@ const Admin = () => {
                     </Col>
                     <Col sm={2}>
                       <Button
-                        onClick={() => leaveClickEvent(x.userToBeReported)}
+                        onClick={() => banUserEvent(x.userToBeReported, x._id)}
                         variant="danger"
                       >
                         Ban User
