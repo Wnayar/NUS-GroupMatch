@@ -23,8 +23,11 @@ const SignUp = () => {
   async function checkUsername(value) {
     try {
       let error;
+      value = value.trim();
       if (!value) {
         error = "Required";
+      } else if (value.length > 22) {
+        error = "Username must be less than 22 characters";
       } else {
         let response = await fetch("http://localhost:5050/checkUsername", {
           method: "POST",
@@ -102,6 +105,13 @@ const SignUp = () => {
       setLoading(true);
       setserverError(false);
       setserverPending(false);
+
+      for (const prop in values) {
+        if (prop !== "password" && prop !== "confirmPassword") {
+          values[prop] = values[prop].trim();
+        }
+      }
+
       timeoutID = setTimeout(() => setserverPending(true), 5000);
       let response = await fetch("http://localhost:5050/signup", {
         method: "POST",
