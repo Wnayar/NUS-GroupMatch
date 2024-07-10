@@ -38,7 +38,7 @@ const UserUpdate = () => {
   };
 
   return (
-    <div className="container">
+    <div className="container" style={{ position: "relative", top: "50px" }}>
       <form onSubmit={handleSubmit}>
         <div className="row">
           <div className="col-1 pt-2">
