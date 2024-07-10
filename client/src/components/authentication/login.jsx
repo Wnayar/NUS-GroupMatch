@@ -12,16 +12,19 @@ import Alert from "react-bootstrap/Alert";
 const Login = () => {
   const [validated, setValidated] = useState(false);
   const [display, setDisplay] = useState(false);
-  const [displayError, setDisplayError] = useState(false);
+  const [serverError, setserverError] = useState(false);
+  const [serverPending, setserverPending] = useState(false);
   const auth = useAuth();
   const [isLoading, setLoading] = useState(false);
 
+  let timeoutID;
   async function handleSubmit(e) {
     const form = e.currentTarget;
     e.preventDefault();
+    setserverError(false);
     setDisplay(false);
-    setDisplayError(false);
     setLoading(true);
+    setserverPending(false);
 
     if (form.checkValidity() === false) {
       e.stopPropagation();
@@ -29,6 +32,7 @@ const Login = () => {
       setLoading(false);
       return;
     }
+    timeoutID = setTimeout(() => setserverPending(true), 3000);
     setValidated(true);
     const formData = new FormData(e.target);
     const formDataObj = Object.fromEntries(formData.entries());
@@ -36,10 +40,14 @@ const Login = () => {
     const invalid = await auth.loginAction(formDataObj);
     if (invalid) {
       setValidated(false);
+      clearTimeout(timeoutID);
+      setserverPending(false);
       setDisplay(true);
       setLoading(false);
     } else {
-      setDisplayError(true);
+      clearTimeout(timeoutID);
+      setserverPending(false);
+      setserverError(true);
       setValidated(false);
       setLoading(false);
     }
@@ -52,12 +60,25 @@ const Login = () => {
           <Col xs="0" lg="3" />
           <Col xs="12" lg="5">
             <Alert
-              show={displayError}
+              show={serverError}
               variant="warning"
-              onClose={() => setDisplayError(false)}
+              onClose={() => setserverError(false)}
               dismissible
             >
               Something went Wrong! Please try again later.
+            </Alert>
+          </Col>
+        </Row>
+        <Row>
+          <Col xs="0" lg="3" />
+          <Col xs="12" lg="5">
+            <Alert
+              show={serverPending}
+              variant="info"
+              onClose={() => setserverPending(false)}
+              dismissible
+            >
+              Server starting up...Please Wait...
             </Alert>
           </Col>
         </Row>

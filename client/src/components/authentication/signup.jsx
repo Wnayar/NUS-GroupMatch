@@ -17,6 +17,8 @@ const SignUp = () => {
   const [savedPassword, setsavedPassword] = useState("");
   const [isLoading, setLoading] = useState(false);
   const [serverError, setserverError] = useState(false);
+  const [serverPending, setserverPending] = useState(false);
+  const [validateEveryKey, setvalidateEveryKey] = useState(false);
 
   async function checkUsername(value) {
     try {
@@ -94,10 +96,13 @@ const SignUp = () => {
     return error;
   }
 
+  let timeoutID;
   async function handleSubmit(values) {
     try {
       setLoading(true);
       setserverError(false);
+      setserverPending(false);
+      timeoutID = setTimeout(() => setserverPending(true), 5000);
       let response = await fetch("http://localhost:5050/signup", {
         method: "POST",
         headers: {
@@ -107,6 +112,8 @@ const SignUp = () => {
       });
       response = await response.json();
       if (response.success) {
+        clearTimeout(timeoutID);
+        setserverPending(false);
         const credentials = {
           email: values.email,
           password: values.password,
@@ -117,7 +124,9 @@ const SignUp = () => {
       }
     } catch (err) {
       console.error(err.message);
+      clearTimeout(timeoutID);
       setLoading(false);
+      setserverPending(false);
       setserverError(true);
     }
   }
@@ -126,7 +135,7 @@ const SignUp = () => {
     <Container>
       <Col>
         <Formik
-          validateOnChange={false}
+          validateOnChange={validateEveryKey}
           onSubmit={handleSubmit}
           initialValues={{
             username: "",
@@ -155,6 +164,19 @@ const SignUp = () => {
               </Row>
               <Row>
                 <Col xs="0" lg="3" />
+                <Col xs="12" lg="5">
+                  <Alert
+                    show={serverPending}
+                    variant="info"
+                    onClose={() => setserverPending(false)}
+                    dismissible
+                  >
+                    Server starting up...Please Wait...
+                  </Alert>
+                </Col>
+              </Row>
+              <Row>
+                <Col xs="0" lg="3" />
                 <Form.Group
                   as={Col}
                   lg="3"
@@ -173,6 +195,7 @@ const SignUp = () => {
                     isValid={touched.username && !errors.username}
                     value={values.username}
                     onChange={handleChange}
+                    onClick={() => setvalidateEveryKey(true)}
                   />
                   <Form.Control.Feedback type="invalid">
                     {errors.username}
@@ -196,6 +219,7 @@ const SignUp = () => {
                       disabled={isLoading}
                       value={values.telegramHandle}
                       onChange={handleChange}
+                      onClick={() => setvalidateEveryKey(false)}
                     />
                   </InputGroup>
                 </Form.Group>
@@ -210,6 +234,7 @@ const SignUp = () => {
                     disabled={isLoading}
                     value={values.course}
                     onChange={handleChange}
+                    onClick={() => setvalidateEveryKey(false)}
                   />
                 </Form.Group>
                 <Form.Group as={Col} xs="3" lg="1" controlId="yearInput">
@@ -220,6 +245,7 @@ const SignUp = () => {
                       value={values.year}
                       disabled={isLoading}
                       onChange={handleChange}
+                      onClick={() => setvalidateEveryKey(false)}
                     >
                       <option value="1">1</option>
                       <option value="2">2</option>
@@ -250,6 +276,7 @@ const SignUp = () => {
                     isValid={touched.email && !errors.email}
                     value={values.email}
                     onChange={handleChange}
+                    onClick={() => setvalidateEveryKey(false)}
                   />
                   <Form.Control.Feedback type="invalid">
                     {errors.email}
@@ -269,6 +296,7 @@ const SignUp = () => {
                     isInvalid={touched.password && errors.password}
                     isValid={touched.password && !errors.password}
                     value={values.password}
+                    onClick={() => setvalidateEveryKey(false)}
                     onChange={handleChange}
                   />
                   <Form.Control.Feedback type="invalid">
@@ -297,6 +325,7 @@ const SignUp = () => {
                     isValid={touched.confirmPassword && !errors.confirmPassword}
                     value={values.confirmPassword}
                     onChange={handleChange}
+                    onClick={() => setvalidateEveryKey(false)}
                   />
                   <Form.Control.Feedback type="invalid">
                     {errors.confirmPassword}
