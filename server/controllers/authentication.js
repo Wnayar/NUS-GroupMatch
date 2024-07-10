@@ -2,11 +2,22 @@ import UserCredential from "../schemas/userCredentialsSchema.js";
 import UserProfile from "../schemas/userProfileSchema.js";
 import { sessionizeUser } from "./helperFunctions.js";
 import { SESS_NAME } from "../sessionconfig.js";
+import Ban from "../schemas/userBanSchema.js";
 
 export async function login(req, res) {
   try {
     const { email, password } = req.body;
     const user = await UserCredential.findOne({ email });
+
+    //check if user is banned
+    const bannedUser = { email: req.body.email };
+    const duplicate = await Ban.findOne(bannedUser);
+    if (duplicate) {
+      res.send({
+        message: "You account associated to this emails has been banned",
+      });
+      return;
+    }
 
     if (user?.comparePasswords(password)) {
       const sessionUser = sessionizeUser(user);
@@ -26,6 +37,16 @@ export async function signUp(req, res) {
   try {
     const { username, email, password, telegramHandle, yearOfStudy, course } =
       req.body;
+
+    //check if user is banned
+    const bannedUser = { email: req.body.email };
+    const duplicate = await Ban.findOne(bannedUser);
+    if (duplicate) {
+      res.send({
+        message: "You account associated to this emails has been banned",
+      });
+      return;
+    }
 
     const newUserCredentials = new UserCredential({
       username,

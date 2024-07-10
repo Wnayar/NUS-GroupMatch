@@ -6,7 +6,17 @@ import {
   checkUsername,
   checkEmail,
 } from "../controllers/authentication.js";
-import { displayProfile, updateProfile } from "../controllers/userProfile.js";
+import {
+  reports,
+  banUser,
+  deleteReport,
+  deleteUser,
+} from "../controllers/admin.js";
+import {
+  displayProfile,
+  updateProfile,
+  reportUser,
+} from "../controllers/userProfile.js";
 import {
   createGroup,
   joinGroup,
@@ -36,6 +46,17 @@ router.post("/logout", logout);
 router.get("/user/:username", displayProfile);
 
 router.patch("/user/:username/update", updateProfile);
+
+router.post("/reportUser", reportUser);
+
+// Admin
+router.get("/reports", reports);
+
+router.post("/banUser", banUser);
+
+router.delete("/deleteReport/:reportId", deleteReport);
+
+router.delete("/deleteUser/:userName", deleteUser);
 
 // createGroup function (post)
 router.post("/createGroup", createGroup);

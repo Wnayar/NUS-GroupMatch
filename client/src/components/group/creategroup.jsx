@@ -7,11 +7,12 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useState } from "react";
 import { useEffect } from "react";
+import Alert from "react-bootstrap/Alert";
 
 const CreateGroup = () => {
   const navigate = useNavigate();
   const [subjectInput, setSubjectInput] = useState(null);
-  const [yearInput, setYearInput] = useState(null);
+  const [yearInput, setYearInput] = useState("2024-2025");
   const [semInput, setSemInput] = useState(null);
   const [tut, setTut] = useState(null);
 
@@ -62,6 +63,8 @@ const CreateGroup = () => {
           day: y.day,
           classNo: y.classNo,
           startTime: y.startTime,
+          endTime: y.endTime,
+          venue: y.venue,
         }))
         .sort(
           (z, k) =>
@@ -166,9 +169,19 @@ const CreateGroup = () => {
       <Container>
         <br></br>
         <br></br>
-        <Form onSubmit={handleSubmit}>
+        <br></br>
+        <div style={{ fontFamily: "Times New Roman" }}>
+          <h3>
+            <b>Create Group</b>
+          </h3>
+        </div>
+        <br></br>
+
+        <Form onSubmit={handleSubmit} className="needs-validation">
           <Form.Group className="mb-3" controlId="formBasicGroupName">
-            <Form.Label>Group Name</Form.Label>
+            <Form.Label>
+              <b>Group Name</b>
+            </Form.Label>
             <Form.Control
               type="text"
               name="groupName"
@@ -179,34 +192,35 @@ const CreateGroup = () => {
             </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3" controlId="formBasicSubject">
-            <Form.Label>Subject</Form.Label>
+            <Form.Label>
+              <b>Subject</b>
+            </Form.Label>
             <Form.Control
               type="text"
               name="subject"
-              placeholder="Subject"
+              placeholder="MA1521"
               onChange={handleSubjectInput}
             />
-            <Form.Text className="text-muted">
-              Ensure subject has no blank spaces.
-            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3" controlId="formBasicYear">
-            <Form.Label>Academic Year</Form.Label>
+            <Form.Label>
+              <b>Academic Year</b>
+            </Form.Label>
             <Form.Select
               aria-label="Default select example"
               name="year"
               onChange={handleYearInput}
             >
-              <option value="Select Year">Select Year</option>
               <option value="2024-2025">2024-2025</option>
-              <option value="2023-2024">2023-2024</option>
             </Form.Select>
             <Form.Text className="text-muted">
-              2024-2025 tutorial data will be available from 9th July 2024.
+              {/* 2024-2025 tutorial data will be available from 9th July 2024. */}
             </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3" controlId="formBasicSem">
-            <Form.Label>Semester</Form.Label>
+            <Form.Label>
+              <b>Semester</b>
+            </Form.Label>
             <Form.Select
               aria-label="Default select example"
               name="semester"
@@ -218,10 +232,11 @@ const CreateGroup = () => {
               <option value="3">3</option>
               <option value="4">4</option>
             </Form.Select>
-            <br></br>
           </Form.Group>
           <Form.Group className="mb-3" controlId="forormBasicTut">
-            <Form.Label>Tutorial/Lab/Lecture</Form.Label>
+            <Form.Label>
+              <b>Tutorial/Lab/Lecture</b>
+            </Form.Label>
             <Form.Select aria-label="Default select example" name="tut">
               <option value="Select class">Select class</option>
               <option value="Tut: N/A">N/A</option>
@@ -244,6 +259,11 @@ const CreateGroup = () => {
                       " " +
                       "-" +
                       " " +
+                      x.endTime +
+                      " | " +
+                      "Venue " +
+                      x.venue +
+                      " | " +
                       x.lessonType +
                       " " +
                       x.classNo
