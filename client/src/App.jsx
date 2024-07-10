@@ -10,6 +10,7 @@ import UserProfile from "./components/userProfile/userProfile.jsx";
 import UserUpdate from "./components/userProfile/userUpdate.jsx";
 import User from "./components/userProfile/user.jsx";
 import Admin from "./components/admin/admin.jsx";
+import OtherUserProfile from "./components/userProfile/otherUserProfile.jsx";
 
 const App = () => {
   return (
@@ -23,7 +24,8 @@ const App = () => {
             <Route path="/joingroup" element={<JoinGroup />} />
             <Route path="/creategroup" element={<CreateGroup />} />
             <Route path="/admin" element={<Admin />} />
-            <Route path="/user/:username" element={<User />}>
+            <Route path="/view/:username" element={<OtherUserProfile />} />
+            <Route path="/user/profile" element={<User />}>
               <Route index element={<UserProfile />} />
               <Route path="update" element={<UserUpdate />} />
             </Route>

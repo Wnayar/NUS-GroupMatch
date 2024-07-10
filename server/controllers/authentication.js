@@ -11,20 +11,15 @@ export async function login(req, res) {
 
     if (emailOrUsername.includes("@")) {
       result = await UserCredential.findOne({ email: emailOrUsername });
-      console.log("searched by email");
       if (!result) {
         result = await UserCredential.findOne({ username: emailOrUsername });
-        console.log("searched by username after email");
       }
     } else {
       result = await UserCredential.findOne({ username: emailOrUsername });
-      console.log("searched by username");
       if (!result) {
         result = await UserCredential.findOne({ email: emailOrUsername });
-        console.log("searched by email after username");
       }
     }
-    // const user = await UserCredential.findOne({ email });
 
     //check if user is banned
     const bannedUser = { email: result?.email };

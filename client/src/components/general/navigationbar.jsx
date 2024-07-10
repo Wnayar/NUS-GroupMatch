@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 
 const Navigationbar = () => {
   const auth = useAuth();
+
   return (
     <Navbar
       expand="lg"
@@ -64,7 +65,7 @@ const Navigationbar = () => {
             }
             id="basic-nav-dropdown"
           >
-            <NavDropdown.Item as={Link} to={`/user/${auth.username}`}>
+            <NavDropdown.Item as={Link} to={`/user/profile`}>
               Profile
             </NavDropdown.Item>
             <NavDropdown.Divider />

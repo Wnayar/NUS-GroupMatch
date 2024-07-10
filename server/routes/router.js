@@ -13,7 +13,8 @@ import {
   deleteUser,
 } from "../controllers/admin.js";
 import {
-  displayProfile,
+  displayOwnProfile,
+  displayOtherProfile,
   updateProfile,
   reportUser,
 } from "../controllers/userProfile.js";
@@ -43,9 +44,11 @@ router.post("/checkEmail", checkEmail);
 router.post("/logout", logout);
 
 // User Profile
-router.get("/user/:username", displayProfile);
+router.get("/view/:username", displayOtherProfile);
 
-router.patch("/user/:username/update", updateProfile);
+router.get("/user/profile", displayOwnProfile);
+
+router.patch("/user/profile/update", updateProfile);
 
 router.post("/reportUser", reportUser);
 

@@ -10,17 +10,13 @@ const UserUpdate = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
-      const response = await protectedFetch(
-        `/user/${user.username}/update`,
-        navigate,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(user),
+      const response = await protectedFetch(`/user/profile/update`, navigate, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify(user),
+      });
 
       if (response.success) {
         alert("Successfully Updated Details");

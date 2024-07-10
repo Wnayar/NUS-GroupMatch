@@ -190,7 +190,7 @@ const JoinGroup = () => {
                         >
                           {x.members.indexOf(y) + 1}.{" "}
                           <Link
-                            to={`/user/${y}`}
+                            to={`/view/${y}`}
                             style={{
                               textDecoration: "none",
                               color: "#BF40BF",

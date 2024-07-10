@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
-import "./userProfile.css";
-import Button from "react-bootstrap/Button";
-import Modal from "react-bootstrap/Modal";
-import Form from "react-bootstrap/Form";
 
 const UserProfile = () => {
-  // needed showVar to make it falsely to postive, so as to not show for a split secodn then disappear
-  const [showVar, setShowVar] = useState(false);
-  const params = useParams();
   const [user, setUser] = useState({
-    username: params.username,
+    username: "",
     bio: "",
     telegramHandle: "",
     yearOfStudy: "",
@@ -23,49 +16,8 @@ const UserProfile = () => {
   const location = useLocation();
   const [previousPage, setPreviousPage] = useState(location.state);
 
-  const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
-
-  async function handleReportSubmit(e) {
-    try {
-      e.preventDefault();
-      const formData = new FormData(e.target);
-      const formDataObj = Object.fromEntries(formData.entries());
-
-      // if reason field is blank
-      if (!formDataObj.reason) {
-        alert("Reason cannot be empty");
-        return;
-      }
-
-      // protected fetch to report a user
-      let response = await protectedFetch("/reportUser", navigate, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          userToBeReported: user.username,
-          reason: formDataObj.reason,
-        }),
-      });
-
-      if (response.success) {
-        alert(response.message);
-      } else {
-        throw response;
-      }
-
-      handleClose();
-    } catch (err) {
-      console.error(err.message);
-    }
-  }
-
   async function fetchData() {
-    const username = user.username;
-    const res = await protectedFetch(`/user/${username}`, navigate);
+    const res = await protectedFetch(`/user/profile`, navigate);
 
     if (res.message) {
       alert(res.message);
@@ -83,7 +35,6 @@ const UserProfile = () => {
           email: userFromServer.email,
           owner: true,
         }));
-        setShowVar(() => false);
       } else {
         setUser(() => ({
           username: userFromServer.username,
@@ -94,7 +45,6 @@ const UserProfile = () => {
           email: userFromServer.email,
           owner: false,
         }));
-        setShowVar(() => true);
       }
     }
   }
@@ -105,10 +55,10 @@ const UserProfile = () => {
     } catch (err) {
       console.error(err);
     }
-  }, [user.username]);
+  }, []);
 
   return (
-    <div className="container">
+    <div className="container" style={{ position: "relative", top: "50px" }}>
       <div className="row">
         <div className="col-1 pt-2">
           {(previousPage && (
@@ -145,6 +95,7 @@ const UserProfile = () => {
                   alt="Bootstrap"
                   width="20"
                   height="20"
+                  style={{ position: "relative", bottom: "10px" }}
                 />
               </Link>
             )}
@@ -185,41 +136,6 @@ const UserProfile = () => {
         </div>
         <div className="col-2"></div>
       </div>
-      <div className="row mt-5">
-        <div className="col-1"></div>
-        <div className="col-9">
-          {showVar && !user.owner && (
-            <Button variant="danger" onClick={handleShow}>
-              Report User
-            </Button>
-          )}
-        </div>
-      </div>
-      <Modal show={show} onHide={handleClose} backdrop="static">
-        <Modal.Header closeButton>
-          <Modal.Title>Report User</Modal.Title>
-        </Modal.Header>
-        <Form onSubmit={handleReportSubmit}>
-          <Modal.Body>
-            <Form.Group className="mb-3" controlId="reportUser">
-              <Form.Label>Report</Form.Label>
-              <Form.Control type="text" disabled value={user.username} />
-            </Form.Group>
-            <Form.Group className="mb-3" controlId="reportReason">
-              <Form.Label>Reason</Form.Label>
-              <Form.Control as="textarea" name="reason" rows={3} autoFocus />
-            </Form.Group>
-          </Modal.Body>
-          <Modal.Footer>
-            <Button variant="secondary" onClick={handleClose}>
-              Close
-            </Button>
-            <Button type="submit" variant="danger">
-              Report
-            </Button>
-          </Modal.Footer>
-        </Form>
-      </Modal>
     </div>
   );
 };
