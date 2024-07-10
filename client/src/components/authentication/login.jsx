@@ -91,7 +91,7 @@ const Login = () => {
               onClose={() => setDisplay(false)}
               dismissible
             >
-              Incorrect Email or Password!
+              Incorrect Credentials!
             </Alert>
           </Col>
         </Row>
