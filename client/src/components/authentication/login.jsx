@@ -98,18 +98,18 @@ const Login = () => {
         <Row className="mt-3">
           <Col xs="0" lg="3" />
           <Form.Group as={Col} lg="5" controlId="emailInput" className="mb-3">
-            <FloatingLabel controlId="emailLabel" label="Email address">
+            <FloatingLabel
+              controlId="emailLabel"
+              label="Email address or Username"
+            >
               <Form.Control
-                type="email"
-                name="email"
+                type="text"
+                name="emailOrUsername"
                 placeholder="name@example.com"
                 autoComplete="on"
                 disabled={isLoading}
                 required
               />
-              <Form.Control.Feedback type="invalid">
-                Please enter a valid Email address
-              </Form.Control.Feedback>
             </FloatingLabel>
           </Form.Group>
         </Row>

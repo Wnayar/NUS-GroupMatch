@@ -6,21 +6,38 @@ import Ban from "../schemas/userBanSchema.js";
 
 export async function login(req, res) {
   try {
-    const { email, password } = req.body;
-    const user = await UserCredential.findOne({ email });
+    const { emailOrUsername, password } = req.body;
+    let result;
+
+    if (emailOrUsername.includes("@")) {
+      result = await UserCredential.findOne({ email: emailOrUsername });
+      console.log("searched by email");
+      if (!result) {
+        result = await UserCredential.findOne({ username: emailOrUsername });
+        console.log("searched by username after email");
+      }
+    } else {
+      result = await UserCredential.findOne({ username: emailOrUsername });
+      console.log("searched by username");
+      if (!result) {
+        result = await UserCredential.findOne({ email: emailOrUsername });
+        console.log("searched by email after username");
+      }
+    }
+    // const user = await UserCredential.findOne({ email });
 
     //check if user is banned
-    const bannedUser = { email: req.body.email };
+    const bannedUser = { email: result?.email };
     const duplicate = await Ban.findOne(bannedUser);
     if (duplicate) {
       res.send({
-        message: "You account associated to this emails has been banned",
+        message: "Your account associated to this email has been banned",
       });
       return;
     }
 
-    if (user?.comparePasswords(password)) {
-      const sessionUser = sessionizeUser(user);
+    if (result?.comparePasswords(password)) {
+      const sessionUser = sessionizeUser(result);
       req.session.user = sessionUser;
 
       res.send(sessionUser);
@@ -43,7 +60,7 @@ export async function signUp(req, res) {
     const duplicate = await Ban.findOne(bannedUser);
     if (duplicate) {
       res.send({
-        message: "You account associated to this emails has been banned",
+        message: "Your account associated to this email has been banned",
       });
       return;
     }
