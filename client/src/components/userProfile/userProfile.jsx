@@ -63,42 +63,41 @@ const UserProfile = () => {
     }
   }
 
-  useEffect(() => {
-    async function fetchData() {
-      const username = user.username;
-      const res = await protectedFetch(`/user/${username}`, navigate);
+  async function fetchData() {
+    const username = user.username;
+    const res = await protectedFetch(`/user/${username}`, navigate);
 
-      if (res.message) {
-        alert(res.message);
-      } else if (res.errorMessage) {
-        throw new Error(res.errorMessage);
+    if (res.message) {
+      alert(res.message);
+    } else if (res.errorMessage) {
+      throw new Error(res.errorMessage);
+    } else {
+      const userFromServer = res.user;
+      if (userFromServer.username === res.viewer) {
+        setUser(() => ({
+          username: userFromServer.username,
+          bio: userFromServer.bio,
+          telegramHandle: userFromServer.telegramHandle,
+          yearOfStudy: userFromServer.yearOfStudy,
+          course: userFromServer.course,
+          email: userFromServer.email,
+          owner: true,
+        }));
+        setShowVar(() => false);
       } else {
-        const userFromServer = res.user;
-        if (userFromServer.username === res.viewer) {
-          setUser(() => ({
-            username: userFromServer.username,
-            bio: userFromServer.bio,
-            telegramHandle: userFromServer.telegramHandle,
-            yearOfStudy: userFromServer.yearOfStudy,
-            course: userFromServer.course,
-            email: userFromServer.email,
-            owner: true,
-          }));
-          setShowVar(() => false);
-        } else {
-          setUser(() => ({
-            username: userFromServer.username,
-            bio: userFromServer.bio,
-            telegramHandle: userFromServer.telegramHandle,
-            yearOfStudy: userFromServer.yearOfStudy,
-            course: userFromServer.course,
-            email: userFromServer.email,
-            owner: false,
-          }));
-          setShowVar(() => true);
-        }
+        setUser(() => ({
+          username: userFromServer.username,
+          bio: userFromServer.bio,
+          telegramHandle: userFromServer.telegramHandle,
+          yearOfStudy: userFromServer.yearOfStudy,
+          course: userFromServer.course,
+          email: userFromServer.email,
+          owner: false,
+        }));
+        setShowVar(() => true);
       }
     }
+  }
 
   useEffect(() => {
     try {
