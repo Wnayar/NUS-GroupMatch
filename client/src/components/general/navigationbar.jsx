@@ -13,7 +13,7 @@ const Navigationbar = () => {
       expand="lg"
       className="bg-body-tertiary"
       data-bs-theme="dark"
-      fixed="top"
+      sticky="top"
     >
       <Container>
         <Navbar.Brand as={Link} to={"/dashboard"}>

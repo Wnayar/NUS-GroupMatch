@@ -103,15 +103,15 @@ const CreateGroup = () => {
         return;
       }
       // if groupName contaisn empty spaces
-      if (formDataObj.groupName.indexOf(" ") >= 0) {
-        alert("No blank spaces allowed for group Names");
-        return;
-      }
+      // if (formDataObj.groupName.indexOf(" ") >= 0) {
+      //   alert("No blank spaces allowed for group Names");
+      //   return;
+      // }
       // if subject contains empty spaces
-      if (formDataObj.subject.indexOf(" ") >= 0) {
-        alert("No blank spaces allowed for subjects");
-        return;
-      }
+      // if (formDataObj.subject.indexOf(" ") >= 0) {
+      //   alert("No blank spaces allowed for subjects");
+      //   return;
+      // }
       // if year not selected
       if (formDataObj.year == "Select Year") {
         alert("Academic year cannot be empty");
@@ -168,8 +168,6 @@ const CreateGroup = () => {
       <Navigationbar />
       <Container>
         <br></br>
-        <br></br>
-        <br></br>
         <div style={{ fontFamily: "Times New Roman" }}>
           <h3>
             <b>Create Group</b>
@@ -177,7 +175,7 @@ const CreateGroup = () => {
         </div>
         <br></br>
 
-        <Form onSubmit={handleSubmit} className="needs-validation">
+        <Form onSubmit={handleSubmit}>
           <Form.Group className="mb-3" controlId="formBasicGroupName">
             <Form.Label>
               <b>Group Name</b>
@@ -188,7 +186,7 @@ const CreateGroup = () => {
               placeholder="Enter group name"
             />
             <Form.Text className="text-muted">
-              Ensure group name has no blank spaces.
+              {/* Ensure group name has no blank spaces. */}
             </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3" controlId="formBasicSubject">
@@ -229,8 +227,8 @@ const CreateGroup = () => {
               <option value="Select Semester">Select Semester</option>
               <option value="1">1</option>
               <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
+              <option value="3">Special Term 1</option>
+              <option value="4">Special Term 2</option>
             </Form.Select>
           </Form.Group>
           <Form.Group className="mb-3" controlId="forormBasicTut">

@@ -108,6 +108,14 @@ const OtherUserProfile = () => {
   return (
     <div className="container" style={{ position: "relative", top: "50px" }}>
       <div className="row">
+        <div className="col-1 pt-2">
+          <button
+            onClick={() => navigate(-1)}
+            style={{ border: "none", background: "transparent" }}
+          >
+            <img src="/arrow-left.svg" alt="Bootstrap" width="32" height="32" />
+          </button>
+        </div>
         <div className="col-11 pt-2">
           <h1>
             {user.username}
