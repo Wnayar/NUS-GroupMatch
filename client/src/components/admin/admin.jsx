@@ -10,17 +10,19 @@ import ListGroup from "react-bootstrap/ListGroup";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
+import { Oval } from "react-loading-icons";
 
 const Admin = () => {
   const [data, setData] = useState(null);
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
 
   // in the ban user event 1. post to db banned user  2. remove the banned user from all groups, so find all groups, if length is one delete else make user leave
   const banUserEvent = async (userToBeReported, reportId) => {
     try {
       // get email of user to be banned
       let responseUserEmail = await protectedFetch(
-        `/user/${userToBeReported}`,
+        `/view/${userToBeReported}`,
         navigate,
       );
       let userEmail = { email: responseUserEmail.user.email };
@@ -45,6 +47,9 @@ const Admin = () => {
       if (responseDeleteReport.success === true) {
         setData(data.filter((report) => report._id !== reportId));
       }
+      if (data.length == 0) {
+        setData(null);
+      }
 
       // remove banned user from all groups
       const responseRemoveUser = await protectedFetch(
@@ -66,6 +71,7 @@ const Admin = () => {
         if (jsonData._id !== null) {
           setData(jsonData);
         }
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -78,15 +84,18 @@ const Admin = () => {
       <Navigationbar />
       <Container>
         <br></br>
-        <br></br>
-        <br></br>
         <div style={{ fontFamily: "Times New Roman" }} className="text-center">
           <h3>
             <b>User Reports</b>
           </h3>
         </div>
         <br></br>
-        {!data && (
+        {loading && (
+          <div className="text-center">
+            <Oval stroke="	#2F4F4F" />
+          </div>
+        )}
+        {!data && !loading && (
           <ListGroup>
             {" "}
             <ListGroup.Item variant="success" key="noReports">
@@ -101,75 +110,80 @@ const Admin = () => {
         <ListGroup>
           {data &&
             data.map((x) => (
-              <ListGroup.Item variant="light" key={x._id}>
-                <br></br>
-                <h5>
-                  <Row>
-                    <h4>
+              <div key={x._id}>
+                <ListGroup.Item variant="light">
+                  <br></br>
+                  <h5>
+                    <Row>
+                      <h4>
+                        <div
+                          style={{
+                            fontFamily: "Times New Roman",
+                          }}
+                        >
+                          <b>
+                            <u>
+                              <span>User Reported:</span>
+                            </u>
+                          </b>{" "}
+                          <Link
+                            to={`/user/${x.userToBeReported}`}
+                            style={{
+                              textDecoration: "none",
+                              color: "#D2042D",
+                              fontFamily: "Times New Roman",
+                            }}
+                          >
+                            {x.userToBeReported}
+                          </Link>
+                        </div>
+                      </h4>
+                    </Row>
+                    <br></br>
+
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        <b>Reason:</b> {x.reason}
+                      </div>
+                    </Row>
+                    <Row>
+                      <Col sm={10}>
+                        <div></div>
+                      </Col>
+                      <Col sm={2}>
+                        <Button
+                          onClick={() =>
+                            banUserEvent(x.userToBeReported, x._id)
+                          }
+                          variant="danger"
+                        >
+                          Ban User
+                        </Button>
+                      </Col>
+                    </Row>
+                    <Row>
                       <div
                         style={{
                           fontFamily: "Times New Roman",
                         }}
                       >
-                        <b>
-                          <u>
-                            <span>User Reported:</span>
-                          </u>
-                        </b>{" "}
+                        Reported By:{" "}
                         <Link
-                          to={`/user/${x.userToBeReported}`}
+                          to={`/user/${x.userReporting}`}
                           style={{
                             textDecoration: "none",
-                            color: "#BF40BF",
+                            color: "#008080",
                             fontFamily: "Times New Roman",
                           }}
                         >
-                          {x.userToBeReported}
+                          {x.userReporting}
                         </Link>
                       </div>
-                    </h4>
-                  </Row>
-                  <br></br>
-
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      <b>Reason:</b> {x.reason}
-                    </div>
-                  </Row>
-                  <Row>
-                    <Col sm={10}>
-                      <div></div>
-                    </Col>
-                    <Col sm={2}>
-                      <Button
-                        onClick={() => banUserEvent(x.userToBeReported, x._id)}
-                        variant="danger"
-                      >
-                        Ban User
-                      </Button>
-                    </Col>
-                  </Row>
-                  <Row>
-                    <div
-                      style={{
-                        fontFamily: "Times New Roman",
-                      }}
-                    >
-                      Reported By:{" "}
-                      <Link
-                        to={`/user/${x.userReporting}`}
-                        style={{
-                          textDecoration: "none",
-                          color: "#BF40BF",
-                          fontFamily: "Times New Roman",
-                        }}
-                      >
-                        {x.userReporting}
-                      </Link>
-                    </div>
-                  </Row>
-                </h5>
-              </ListGroup.Item>
+                    </Row>
+                  </h5>
+                </ListGroup.Item>
+                <br></br>
+              </div>
             ))}
           <br></br>
         </ListGroup>

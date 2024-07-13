@@ -9,9 +9,11 @@ import ListGroup from "react-bootstrap/ListGroup";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
+import { Oval } from "react-loading-icons";
 
 const Dashboard = () => {
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const leaveClickEvent = async (groupName, numberOfMembers) => {
     if (numberOfMembers === 1) {
@@ -48,6 +50,7 @@ const Dashboard = () => {
         if (jsonData._id !== null) {
           setData(jsonData);
         }
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -60,84 +63,92 @@ const Dashboard = () => {
       <Navigationbar />
       <Container>
         <br></br>
-        <br></br>
-        <br></br>
         <div style={{ fontFamily: "Times New Roman" }} className="text-center">
           <h3>
             <b>My Groups</b>
           </h3>
         </div>
         <br></br>
+        {loading && (
+          <div className="text-center">
+            <Oval stroke="	#2F4F4F" />
+          </div>
+        )}
         <ListGroup>
           {data &&
             data.map((x) => (
-              <ListGroup.Item variant="light" key={x._id}>
-                <Row style={{ fontFamily: "Times New Roman" }}>
-                  <u>
-                    <h4>
-                      <b>
-                        {x.subject}
-                        {" - " + x.groupName}{" "}
-                      </b>
-                    </h4>{" "}
-                  </u>
-                </Row>
+              <div key={x._id}>
+                <ListGroup.Item variant="light">
+                  <Row
+                    style={{ color: "#008080", fontFamily: "Times New Roman" }}
+                  >
+                    <u>
+                      <h4>
+                        <b>
+                          {x.subject}
+                          {" - " + x.groupName}{" "}
+                        </b>
+                      </h4>{" "}
+                    </u>
+                  </Row>
 
-                <h5>
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      {x.year} Semester {x.sem}
-                    </div>
-                  </Row>
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      {x.tutDayTime}
-                    </div>
-                  </Row>
-                  <br></br>
-                  <Row>
-                    <div>
-                      {x.members.map((y) => (
-                        <div
-                          key={y}
-                          style={{
-                            color: "#BF40BF",
-                            fontFamily: "Times New Roman",
-                          }}
-                        >
-                          {x.members.indexOf(y) + 1}.{" "}
-                          <Link
-                            to={`/view/${y}`}
+                  <h5>
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        {x.year} Semester {x.sem}
+                      </div>
+                    </Row>
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        {x.tutDayTime}
+                      </div>
+                    </Row>
+                    <br></br>
+                    <Row>
+                      <div>
+                        {x.members.map((y) => (
+                          <div
+                            key={y}
                             style={{
-                              textDecoration: "none",
-                              color: "#BF40BF",
+                              color: "#008080",
                               fontFamily: "Times New Roman",
                             }}
                           >
-                            {y}
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </Row>
-                </h5>
+                            {x.members.indexOf(y) + 1}.{" "}
+                            <Link
+                              to={`/view/${y}`}
+                              style={{
+                                textDecoration: "none",
+                                color: "#008080",
+                                fontFamily: "Times New Roman",
+                              }}
+                            >
+                              {y}
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
+                    </Row>
+                  </h5>
 
-                <Row>
-                  <Col sm={10}>
-                    <div></div>
-                  </Col>
-                  <Col sm={2}>
-                    <Button
-                      onClick={() =>
-                        leaveClickEvent(x.groupName, x.members.length)
-                      }
-                      variant="danger"
-                    >
-                      Leave
-                    </Button>
-                  </Col>
-                </Row>
-              </ListGroup.Item>
+                  <Row>
+                    <Col sm={10}>
+                      <div></div>
+                    </Col>
+                    <Col sm={2}>
+                      <Button
+                        onClick={() =>
+                          leaveClickEvent(x.groupName, x.members.length)
+                        }
+                        variant="danger"
+                      >
+                        Leave
+                      </Button>
+                    </Col>
+                  </Row>
+                </ListGroup.Item>{" "}
+                <br></br>
+              </div>
             ))}
           <br></br>
         </ListGroup>

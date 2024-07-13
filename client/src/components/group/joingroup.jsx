@@ -110,8 +110,6 @@ const JoinGroup = () => {
       <Navigationbar />
       <Container>
         <br></br>
-        <br></br>
-        <br></br>
         <div style={{ fontFamily: "Times New Roman" }}>
           <h3>
             <b>Join Group</b>
@@ -150,74 +148,79 @@ const JoinGroup = () => {
             </Col>
           </Row>
         </Form>
-
+        <br></br>
         <ListGroup>
           {data &&
             data.map((x) => (
-              <ListGroup.Item variant="light" key={x._id}>
-                <Row style={{ fontFamily: "Times New Roman" }}>
-                  <u>
-                    <h4>
-                      <b>
-                        {x.subject}
-                        {" - " + x.groupName}
-                      </b>{" "}
-                    </h4>{" "}
-                  </u>
-                </Row>
-                <h5>
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      {x.year} Semester {x.sem}
-                    </div>
+              <div key={x._id}>
+                <ListGroup.Item variant="light" key={x._id}>
+                  <Row
+                    style={{ color: "#008080", fontFamily: "Times New Roman" }}
+                  >
+                    <u>
+                      <h4>
+                        <b>
+                          {x.subject}
+                          {" - " + x.groupName}
+                        </b>{" "}
+                      </h4>{" "}
+                    </u>
                   </Row>
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      {x.tutDayTime}
-                    </div>
-                  </Row>
-                  <br></br>
+                  <h5>
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        {x.year} Semester {x.sem}
+                      </div>
+                    </Row>
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        {x.tutDayTime}
+                      </div>
+                    </Row>
+                    <br></br>
 
-                  <Row>
-                    <div>
-                      {x.members.map((y) => (
-                        <div
-                          key={y}
-                          style={{
-                            color: "#BF40BF",
-                            fontFamily: "Times New Roman",
-                          }}
-                        >
-                          {x.members.indexOf(y) + 1}.{" "}
-                          <Link
-                            to={`/view/${y}`}
+                    <Row>
+                      <div>
+                        {x.members.map((y) => (
+                          <div
+                            key={y}
                             style={{
-                              textDecoration: "none",
-                              color: "#BF40BF",
+                              color: "#008080",
                               fontFamily: "Times New Roman",
                             }}
                           >
-                            {y}
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
+                            {x.members.indexOf(y) + 1}.{" "}
+                            <Link
+                              to={`/view/${y}`}
+                              style={{
+                                textDecoration: "none",
+                                color: "#008080",
+                                fontFamily: "Times New Roman",
+                              }}
+                            >
+                              {y}
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
+                    </Row>
+                  </h5>
+                  <Row>
+                    <Col sm={10}>
+                      <div></div>
+                    </Col>
+                    <Col sm={2}>
+                      <Button
+                        onClick={() => joinClickEvent(x.groupName)}
+                        variant="success"
+                      >
+                        Join
+                      </Button>
+                    </Col>
                   </Row>
-                </h5>
-                <Row>
-                  <Col sm={10}>
-                    <div></div>
-                  </Col>
-                  <Col sm={2}>
-                    <Button
-                      onClick={() => joinClickEvent(x.groupName)}
-                      variant="success"
-                    >
-                      Join
-                    </Button>
-                  </Col>
-                </Row>
-              </ListGroup.Item>
+                </ListGroup.Item>{" "}
+                <br></br>{" "}
+              </div>
             ))}
           <br></br>
         </ListGroup>

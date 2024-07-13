@@ -26,15 +26,15 @@ export async function createGroup(req, res) {
 
     // html fetch transforms blank space to %20 when parsing, which is troubelsome to deal with for get and del requests
     // showGroupsBySubject (get) is a get request which for simplicity neccesiates no spaces
-    if (newGroup.subject.indexOf(" ") >= 0) {
-      res.send({ message: "No blank spaces allowed for subjects" });
-      return;
-    }
+    // if (newGroup.subject.indexOf(" ") >= 0) {
+    //   res.send({ message: "No blank spaces allowed for subjects" });
+    //   return;
+    // }
     // deleteGroup (del) is a del request for simpclity dont allow blank spaces
-    if (newGroup.groupName.indexOf(" ") >= 0) {
-      res.send({ message: "No blank spaces allowed for group Names" });
-      return;
-    }
+    // if (newGroup.groupName.indexOf(" ") >= 0) {
+    //   res.send({ message: "No blank spaces allowed for group Names" });
+    //   return;
+    // }
 
     // if year not selected
     if (newGroup.year == "Select Year") {

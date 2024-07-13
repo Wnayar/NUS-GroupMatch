@@ -6,7 +6,11 @@ import Ban from "../schemas/userBanSchema.js";
 
 export async function login(req, res) {
   try {
-    const { emailOrUsername, password } = req.body;
+    // const { emailOrUsername, password } = req.body;
+    const emailOrUsername = req.body.email
+      ? req.body.email
+      : req.body.emailOrUsername;
+    const password = req.body.password;
     let result;
 
     if (emailOrUsername.includes("@")) {
