@@ -20,3 +20,4 @@ In terminal 2, change your directory into the client directory and run the comma
 
 Test
 Test again 
+Tester
