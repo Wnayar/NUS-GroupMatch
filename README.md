@@ -17,8 +17,3 @@ Pinged your deployment.
 You successfully connected to MongoDB!
 
 In terminal 2, change your directory into the client directory and run the command npm install. Then run the command npm run dev. Click on the localhost link generated in the terminal to launch the application in your browser. 
-
-Test
-Test again 
-Tester
-Testing
