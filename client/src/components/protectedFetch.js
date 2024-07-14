@@ -9,6 +9,7 @@ export default async function protectedFetch(url, navigate, options) {
   }
   let response = await fetch(serverUrl + url, options);
   response = await response.json();
+
   if (response.failedAuthentication) {
     navigate("/");
   } else if (response.authenticationError) {

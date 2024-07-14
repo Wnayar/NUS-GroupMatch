@@ -77,7 +77,7 @@ const Admin = () => {
       }
     };
     fetchData();
-  }, []);
+  }, [data]);
 
   return (
     <div>

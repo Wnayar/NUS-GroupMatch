@@ -4,9 +4,33 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import { Link } from "react-router-dom";
+import protectedFetch from "../protectedFetch";
+import { useEffect } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Navigationbar = () => {
   const auth = useAuth();
+  // remove auth and use express fetch call to see if admin
+  // add to the admin protected routes
+  const [data, setData] = useState(false);
+  const [profileName, setProfileName] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const jsonData = await protectedFetch("/admin", navigate);
+        if (jsonData.admin) {
+          setData(true);
+        }
+        setProfileName(jsonData.username);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    fetchData();
+  }, [data, profileName]);
 
   return (
     <Navbar
@@ -48,7 +72,7 @@ const Navigationbar = () => {
             <Nav.Link as={Link} to={"/creategroup"}>
               Create Group
             </Nav.Link>
-            {auth.username === import.meta.env.VITE_ADMIN_USER && (
+            {data && (
               <Nav.Link as={Link} to={"/admin"}>
                 Admin
               </Nav.Link>
@@ -66,7 +90,7 @@ const Navigationbar = () => {
             id="basic-nav-dropdown"
           >
             <NavDropdown.Item as={Link} to={`/user/profile`}>
-              Profile
+              Profile ({profileName})
             </NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={auth.logOut}>Log out</NavDropdown.Item>
