@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 import Container from "react-bootstrap/Container";
 import Navigationbar from "../general/navigationbar";
@@ -9,7 +9,6 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
-import { Link } from "react-router-dom";
 
 const JoinGroup = () => {
   const [type, setType] = useState("Select search criteria");
@@ -18,13 +17,13 @@ const JoinGroup = () => {
 
   const joinClickEvent = async (groupName) => {
     try {
-      const response = await protectedFetch(`/joinGroup`, navigate, {
+      const response = await protectedFetch("/joinGroup", navigate, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          groupName: groupName,
+          groupName
         }),
       });
       if (response.success === true) {
@@ -71,7 +70,7 @@ const JoinGroup = () => {
       }
 
       if (type === "Subject") {
-        let response = await protectedFetch(
+        const response = await protectedFetch(
           `/showGroupsBySubject/${formDataObj.searchInput}`,
           navigate,
         );
@@ -86,7 +85,7 @@ const JoinGroup = () => {
         return;
       }
       if (type === "Group Name") {
-        let response = await protectedFetch(
+        const response = await protectedFetch(
           `/showGroup/${formDataObj.searchInput}`,
           navigate,
         );

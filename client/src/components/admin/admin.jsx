@@ -1,6 +1,5 @@
 import React from "react";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,14 +20,14 @@ const Admin = () => {
   const banUserEvent = async (userToBeReported, reportId) => {
     try {
       // get email of user to be banned
-      let responseUserEmail = await protectedFetch(
+      const responseUserEmail = await protectedFetch(
         `/view/${userToBeReported}`,
         navigate,
       );
-      let userEmail = { email: responseUserEmail.user.email };
+      const userEmail = { email: responseUserEmail.user.email };
 
       // post email of banned users to database
-      let responseBan = await protectedFetch("/banUser", navigate, {
+      await protectedFetch("/banUser", navigate, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -47,18 +46,14 @@ const Admin = () => {
       if (responseDeleteReport.success === true) {
         setData(data.filter((report) => report._id !== reportId));
       }
-      if (data.length == 0) {
+      if (data.length === 0) {
         setData(null);
       }
 
       // remove banned user from all groups
-      const responseRemoveUser = await protectedFetch(
-        `/deleteUser/${userToBeReported}`,
-        navigate,
-        {
-          method: "DELETE",
-        },
-      );
+      await protectedFetch(`/deleteUser/${userToBeReported}`, navigate, {
+        method: "DELETE",
+      });
     } catch (error) {
       console.error(error);
     }
@@ -77,7 +72,7 @@ const Admin = () => {
       }
     };
     fetchData();
-  }, [data]);
+  }, []);
 
   return (
     <div>

@@ -1,5 +1,5 @@
 export default async function protectedFetch(url, navigate, options) {
-  const serverUrl = `http://localhost:5050`;
+  const serverUrl = "http://localhost:5050";
   if (options) {
     options.credentials = "include";
   } else {

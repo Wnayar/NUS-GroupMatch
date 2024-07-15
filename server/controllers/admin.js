@@ -6,7 +6,7 @@ import UserCredential from "../schemas/userCredentialsSchema.js";
 // get, shows all reports
 export async function reports(req, res) {
   try {
-    let result = await Report.find();
+    const result = await Report.find();
 
     if (result.length === 0) {
       res.send({ _id: null });
@@ -29,7 +29,7 @@ export async function banUser(req, res) {
       res.send({ message: "User Already Banned" });
       return;
     }
-    const result = await Ban.create(bannedUser);
+    await Ban.create(bannedUser);
 
     res
       .send({ success: true, message: "Successfully banned user" })
@@ -53,7 +53,7 @@ export async function deleteReport(req, res) {
       return;
     }
 
-    const result = await Report.findOneAndDelete(reportToDelete);
+    await Report.findOneAndDelete(reportToDelete);
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);
@@ -69,7 +69,7 @@ export async function deleteUser(req, res) {
       members: req.params.userName,
     };
 
-    let resultOneMemeber = await Group.find({
+    const resultOneMemeber = await Group.find({
       $and: [userToDelete, { members: { $size: 1 } }],
     });
 
@@ -80,7 +80,7 @@ export async function deleteUser(req, res) {
       );
     }
 
-    let resultMoreMembers = await Group.find(userToDelete);
+    const resultMoreMembers = await Group.find(userToDelete);
 
     // if more than one member in group make user leave group
     if (resultMoreMembers != null) {
@@ -94,7 +94,7 @@ export async function deleteUser(req, res) {
     }
 
     // delete user credentials
-    let resultOfRemoveUserCredentials = await UserCredential.findOneAndDelete({
+    await UserCredential.findOneAndDelete({
       username: req.params.userName,
     });
 

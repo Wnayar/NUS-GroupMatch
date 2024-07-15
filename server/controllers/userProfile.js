@@ -42,7 +42,7 @@ export async function updateProfile(req, res) {
         course: req.body.course,
       },
     };
-    const result = await UserProfile.updateOne({ username }, newDetails);
+    await UserProfile.updateOne({ username }, newDetails);
     res.send({ success: true });
   } catch (err) {
     console.log(err);
@@ -57,7 +57,7 @@ export async function reportUser(req, res) {
     const userReporting = req.session.user.username;
 
     const newReportOnUser = { userToBeReported, reason, userReporting };
-    const result = await Report.create(newReportOnUser);
+    await Report.create(newReportOnUser);
     res
       .send({
         success: true,

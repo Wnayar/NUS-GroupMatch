@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
 import { Link, useNavigate } from "react-router-dom";
@@ -28,13 +27,13 @@ const Dashboard = () => {
         setData(data.filter((group) => group.groupName !== groupName));
       }
     } else {
-      const response = await protectedFetch(`/leaveGroup`, navigate, {
+      const response = await protectedFetch("/leaveGroup", navigate, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          groupName: groupName,
+          groupName
         }),
       });
       if (response.success === true) {

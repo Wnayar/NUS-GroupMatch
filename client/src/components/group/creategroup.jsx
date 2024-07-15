@@ -5,9 +5,7 @@ import Footer from "../general/footer";
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
-import { useState } from "react";
-import { useEffect } from "react";
-import Alert from "react-bootstrap/Alert";
+import { useEffect, useState } from "react";
 
 const CreateGroup = () => {
   const navigate = useNavigate();
@@ -17,13 +15,13 @@ const CreateGroup = () => {
   const [tut, setTut] = useState(null);
 
   useEffect(() => {
-    if (subjectInput === null || subjectInput == "") {
+    if (subjectInput === null || subjectInput === "") {
       return;
     }
-    if (yearInput === null || yearInput == "") {
+    if (yearInput === null || yearInput === "") {
       return;
     }
-    if (semInput === null || semInput == "") {
+    if (semInput === null || semInput === "") {
       return;
     }
     handleClassNUSMods();
@@ -56,8 +54,8 @@ const CreateGroup = () => {
         saturday: 6,
         sunday: 7,
       };
-      let classNoStartTime = response.semesterData
-        .filter((x) => x.semester == semInput)[0]
+      const classNoStartTime = response.semesterData
+        .filter((x) => x.semester === semInput)[0]
         .timetable.map((y) => ({
           lessonType: y.lessonType,
           day: y.day,
@@ -113,37 +111,37 @@ const CreateGroup = () => {
       //   return;
       // }
       // if year not selected
-      if (formDataObj.year == "Select Year") {
+      if (formDataObj.year === "Select Year") {
         alert("Academic year cannot be empty");
         return;
       }
       // if user tried to send request with modified year outside of what was specified
-      if (formDataObj.year != "2024-2025" && formDataObj.year !== "2023-2024") {
+      if (formDataObj.year !== "2024-2025" && formDataObj.year !== "2023-2024") {
         alert("Invalid academic year");
         return;
       }
       // if semester not selected
-      if (formDataObj.semester == "Select Semester") {
+      if (formDataObj.semester === "Select Semester") {
         alert("Semester cannot be empty");
         return;
       }
       // if user tries to send request with modified semester outside what was specified
       if (
-        formDataObj.semester != 1 &&
-        formDataObj.semester != 2 &&
-        formDataObj.semester != 3 &&
-        formDataObj.semester != 4
+        formDataObj.semester !== 1 &&
+        formDataObj.semester !== 2 &&
+        formDataObj.semester !== 3 &&
+        formDataObj.semester !== 4
       ) {
         alert("Invalid semester");
         return;
       }
       // if class not selected
-      if (formDataObj.tut == "Select class") {
+      if (formDataObj.tut === "Select class") {
         alert("Class field cannot be empty");
         return;
       }
 
-      let response = await protectedFetch("/createGroup", navigate, {
+      const response = await protectedFetch("/createGroup", navigate, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

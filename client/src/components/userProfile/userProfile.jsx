@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 
 const UserProfile = () => {
@@ -17,7 +17,7 @@ const UserProfile = () => {
   const [previousPage, setPreviousPage] = useState(location.state);
 
   async function fetchData() {
-    const res = await protectedFetch(`/user/profile`, navigate);
+    const res = await protectedFetch("/user/profile", navigate);
 
     if (res.message) {
       alert(res.message);

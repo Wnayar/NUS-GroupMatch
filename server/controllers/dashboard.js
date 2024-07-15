@@ -37,17 +37,17 @@ export async function createGroup(req, res) {
     // }
 
     // if year not selected
-    if (newGroup.year == "Select Year") {
+    if (newGroup.year === "Select Year") {
       res.send({ message: "Academic year cannot be empty" });
       return;
     }
     // if user tried to send request with modified year outside of what was specified
-    if (newGroup.year != "2024-2025" && newGroup.year !== "2023-2024") {
+    if (newGroup.year !== "2024-2025" && newGroup.year !== "2023-2024") {
       res.send({ message: "Invalid academic year" });
       return;
     }
     // if semester not selected
-    if (newGroup.semester == "Select Semester") {
+    if (newGroup.semester === "Select Semester") {
       res.send({ message: "Semester cannot be empty" });
       return;
     }
@@ -58,7 +58,6 @@ export async function createGroup(req, res) {
       res.send({ message: "Group Name already exists" });
       return;
     }
-    const result = await Group.create(newGroup);
 
     res
       .send({ success: true, message: "Successfully created group" })
@@ -100,7 +99,7 @@ export async function showMyGroups(req, res) {
     const userSearch = { members: req.session.user.username };
 
     const query = userSearch;
-    let result = await Group.find(query);
+    const result = await Group.find(query);
 
     if (result.length === 0) {
       res.send({ _id: null });
@@ -130,8 +129,7 @@ export async function showGroupsBySubject(req, res) {
       return;
     }
 
-    const query = subjectSearch;
-    let result = await Group.find({
+    const result = await Group.find({
       subject: { $regex: req.params.subject.toUpperCase() },
     });
     if (result.length === 0) {
@@ -164,8 +162,7 @@ export async function showGroup(req, res) {
       return;
     }
 
-    const query = groupSearch;
-    let result = await Group.find({
+    const result = await Group.find({
       groupName: { $regex: req.params.groupName, $options: "i" },
     });
     if (result.length === 0) {
@@ -227,7 +224,7 @@ export async function deleteGroup(req, res) {
       });
       return;
     }
-    const result = await Group.findOneAndDelete(query);
+    await Group.findOneAndDelete(query);
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);

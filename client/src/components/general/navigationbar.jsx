@@ -3,11 +3,9 @@ import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
-import { Link } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
-import { useEffect } from "react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 const Navigationbar = () => {
   const auth = useAuth();
@@ -89,7 +87,7 @@ const Navigationbar = () => {
             }
             id="basic-nav-dropdown"
           >
-            <NavDropdown.Item as={Link} to={`/user/profile`}>
+            <NavDropdown.Item as={Link} to={"/user/profile"}>
               Profile ({profileName})
             </NavDropdown.Item>
             <NavDropdown.Divider />

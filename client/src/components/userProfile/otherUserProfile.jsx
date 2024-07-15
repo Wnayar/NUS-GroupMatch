@@ -38,7 +38,7 @@ const OtherUserProfile = () => {
       }
 
       // protected fetch to report a user
-      let response = await protectedFetch("/reportUser", navigate, {
+      const response = await protectedFetch("/reportUser", navigate, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
