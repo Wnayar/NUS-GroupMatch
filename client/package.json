@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest",
     "coverage": "vitest run --coverage",
-    "count": "cloc --exclude-dir=node_modules,public --exclude-list-file=.eslintrc.cjs,package-lock.json,package.json,vite.config.js ."
+    "count": "cloc --exclude-dir=node_modules,public,.eslintrc.cjs,package-lock.json,package.json,vite.config.js ."
   },
   "dependencies": {
     "bootstrap": "^5.3.3",
