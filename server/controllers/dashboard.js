@@ -24,18 +24,6 @@ export async function createGroup(req, res) {
       return;
     }
 
-    // html fetch transforms blank space to %20 when parsing, which is troubelsome to deal with for get and del requests
-    // showGroupsBySubject (get) is a get request which for simplicity neccesiates no spaces
-    // if (newGroup.subject.indexOf(" ") >= 0) {
-    //   res.send({ message: "No blank spaces allowed for subjects" });
-    //   return;
-    // }
-    // deleteGroup (del) is a del request for simpclity dont allow blank spaces
-    // if (newGroup.groupName.indexOf(" ") >= 0) {
-    //   res.send({ message: "No blank spaces allowed for group Names" });
-    //   return;
-    // }
-
     // if year not selected
     if (newGroup.year === "Select Year") {
       res.send({ message: "Academic year cannot be empty" });
@@ -179,7 +167,6 @@ export async function showGroup(req, res) {
 }
 
 // leaveGroup function -individual- (patch)
-// secure backend by makign sure more than 1 i.e 2, onyl front end secured now
 export async function leaveGroup(req, res) {
   try {
     const leaveMember = { members: req.session.user.username };
@@ -194,6 +181,13 @@ export async function leaveGroup(req, res) {
     result = await Group.findOne({ $and: [query, leaveMember] });
     if (result === null) {
       res.send({ success: "Failed, You are not a part of this group" });
+      return;
+    }
+    if (result.members.length <= 1) {
+      res.send({
+        success:
+          "Failed, can only leave group if there is at least one other method, instead should delete group if last member",
+      });
       return;
     }
     result = await Group.updateOne(query, { $pull: leaveMember });

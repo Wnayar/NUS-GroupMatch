@@ -23,7 +23,7 @@ const JoinGroup = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          groupName
+          groupName,
         }),
       });
       if (response.success === true) {
@@ -43,7 +43,6 @@ const JoinGroup = () => {
       e.preventDefault();
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
-      // console.log(JSON.stringify(formDataObj));
 
       // if no type set for search criteria
       if (type === "Select search criteria") {

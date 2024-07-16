@@ -87,7 +87,6 @@ const CreateGroup = () => {
       e.preventDefault();
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
-      // console.log(JSON.stringify(formDataObj));
 
       // field checking to optimize performance, reduce backend api calls
       // if groupName empty
@@ -100,23 +99,17 @@ const CreateGroup = () => {
         alert("Subject cannot be empty");
         return;
       }
-      // if groupName contaisn empty spaces
-      // if (formDataObj.groupName.indexOf(" ") >= 0) {
-      //   alert("No blank spaces allowed for group Names");
-      //   return;
-      // }
-      // if subject contains empty spaces
-      // if (formDataObj.subject.indexOf(" ") >= 0) {
-      //   alert("No blank spaces allowed for subjects");
-      //   return;
-      // }
+
       // if year not selected
       if (formDataObj.year === "Select Year") {
         alert("Academic year cannot be empty");
         return;
       }
       // if user tried to send request with modified year outside of what was specified
-      if (formDataObj.year !== "2024-2025" && formDataObj.year !== "2023-2024") {
+      if (
+        formDataObj.year !== "2024-2025" &&
+        formDataObj.year !== "2023-2024"
+      ) {
         alert("Invalid academic year");
         return;
       }

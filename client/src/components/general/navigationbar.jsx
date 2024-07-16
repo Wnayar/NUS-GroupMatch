@@ -9,8 +9,6 @@ import { useNavigate, Link } from "react-router-dom";
 
 const Navigationbar = () => {
   const auth = useAuth();
-  // remove auth and use express fetch call to see if admin
-  // add to the admin protected routes
   const [data, setData] = useState(false);
   const [profileName, setProfileName] = useState("");
   const navigate = useNavigate();
@@ -18,6 +16,7 @@ const Navigationbar = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // admin route is a placeholder to access middleware it returns before accessing the router
         const jsonData = await protectedFetch("/admin", navigate);
         if (jsonData.admin) {
           setData(true);
@@ -45,7 +44,6 @@ const Navigationbar = () => {
             height="30"
             className="d-inline-block align-top"
             alt="React Bootstrap logo"
-            // border-radius= "50%"
           />
         </Navbar.Brand>
         <Navbar.Brand as={Link} to={"/dashboard"}>

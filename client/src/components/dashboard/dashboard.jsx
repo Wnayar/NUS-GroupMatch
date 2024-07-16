@@ -33,7 +33,7 @@ const Dashboard = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          groupName
+          groupName,
         }),
       });
       if (response.success === true) {
