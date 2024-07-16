@@ -217,7 +217,7 @@ export async function deleteGroup(req, res) {
       res.send({ message: groupToDelete.groupName + " does not exist" });
       return;
     }
-    if (target.members.length != 1) {
+    if (target.members.length !== 1) {
       res.send({
         message:
           "Groups can only be deleted when there is one remaining member",

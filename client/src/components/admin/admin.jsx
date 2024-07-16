@@ -1,4 +1,3 @@
-import React from "react";
 import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
