@@ -1,2 +1,0 @@
-# to compare between git histories and current, git log first to get id
-cloc --git --diff 6d27ca0e46b770769cbf24835da78ceba1687d7d Head 
