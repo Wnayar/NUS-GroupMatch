@@ -19,6 +19,8 @@ const SignUp = () => {
   const [serverError, setserverError] = useState(false);
   const [serverPending, setserverPending] = useState(false);
   const [validateEveryKey, setvalidateEveryKey] = useState(false);
+  const [banned, setBanned] = useState(false);
+  const [bannedEmails, setBannedEmails] = useState([]);
 
   async function checkUsername(value) {
     try {
@@ -54,6 +56,10 @@ const SignUp = () => {
       let error;
       if (!value) {
         error = "Required";
+      } else if (!value.match(/^[\w-\.]+@([\w-]+\.)+[\w-]{1,4}$/g)) {
+        error = "Please enter a valid Email Address";
+      } else if (bannedEmails.includes(value)) {
+        error = "This email is banned!";
       } else {
         let response = await fetch("http://localhost:5050/checkEmail", {
           method: "POST",
@@ -102,6 +108,7 @@ const SignUp = () => {
   let timeoutID;
   async function handleSubmit(values) {
     try {
+      setBanned(false);
       setLoading(true);
       setserverError(false);
       setserverPending(false);
@@ -125,10 +132,16 @@ const SignUp = () => {
         clearTimeout(timeoutID);
         setserverPending(false);
         const credentials = {
-          email: values.email,
+          emailOrUsername: values.email,
           password: values.password,
         };
         auth.loginAction(credentials);
+      } else if (response.banned) {
+        clearTimeout(timeoutID);
+        setserverPending(false);
+        setLoading(false);
+        setBanned(true);
+        setBannedEmails([...bannedEmails, values.email]);
       } else {
         throw response;
       }
@@ -176,6 +189,19 @@ const SignUp = () => {
                 <Col xs="0" lg="3" />
                 <Col xs="12" lg="5">
                   <Alert
+                    show={banned}
+                    variant="danger"
+                    onClose={() => setBanned(false)}
+                    dismissible
+                  >
+                    This email has been banned.
+                  </Alert>
+                </Col>
+              </Row>
+              <Row>
+                <Col xs="0" lg="3" />
+                <Col xs="12" lg="5">
+                  <Alert
                     show={serverPending}
                     variant="info"
                     onClose={() => setserverPending(false)}
@@ -193,7 +219,7 @@ const SignUp = () => {
                   controlId="usernameInput"
                   className="mb-3"
                 >
-                  <Form.Label> *Username:</Form.Label>
+                  <Form.Label> Username</Form.Label>
 
                   <Form.Control
                     type="text"
@@ -220,7 +246,9 @@ const SignUp = () => {
                   controlId="telegramInput"
                   className="mb-3"
                 >
-                  <Form.Label> Telegram: </Form.Label>
+                  <Form.Label>
+                    Telegram <em className="text-muted"> (optional) </em>
+                  </Form.Label>
                   <InputGroup>
                     <InputGroup.Text> @ </InputGroup.Text>
                     <Form.Control
@@ -236,8 +264,10 @@ const SignUp = () => {
               </Row>
               <Row>
                 <Col xs="0" lg="3" />
-                <Form.Group as={Col} xs="9" lg="3" controlId="courseInput">
-                  <Form.Label> Course: </Form.Label>
+                <Form.Group as={Col} xs="8" lg="3" controlId="courseInput">
+                  <Form.Label>
+                    Course <em className="text-muted"> (optional) </em>
+                  </Form.Label>
                   <Form.Control
                     type="text"
                     name="course"
@@ -247,8 +277,10 @@ const SignUp = () => {
                     onClick={() => setvalidateEveryKey(false)}
                   />
                 </Form.Group>
-                <Form.Group as={Col} xs="3" lg="1" controlId="yearInput">
-                  <Form.Label> Year: </Form.Label>
+                <Form.Group as={Col} xs="4" lg="2" controlId="yearInput">
+                  <Form.Label>
+                    Year <em className="text-muted"> (optional) </em>
+                  </Form.Label>
                   <InputGroup>
                     <Form.Select
                       name="year"
@@ -274,7 +306,7 @@ const SignUp = () => {
                   controlId="emailInput"
                   className="mb-3"
                 >
-                  <Form.Label> *Email: </Form.Label>
+                  <Form.Label> Email </Form.Label>
                   <Form.Control
                     type="email"
                     name="email"
@@ -296,7 +328,7 @@ const SignUp = () => {
               <Row>
                 <Col xs="0" lg="3" />
                 <Form.Group as={Col} xs="5" lg="2" controlId="passwordInput">
-                  <Form.Label> *Password: </Form.Label>
+                  <Form.Label> Password </Form.Label>
                   <Form.Control
                     type="password"
                     name="password"
@@ -322,7 +354,7 @@ const SignUp = () => {
                   lg="2"
                   controlId="confirmPasswordInput"
                 >
-                  <Form.Label> *Confirm Password: </Form.Label>
+                  <Form.Label> Confirm Password </Form.Label>
                   <Form.Control
                     type="password"
                     name="confirmPassword"

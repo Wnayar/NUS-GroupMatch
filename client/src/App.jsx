@@ -25,10 +25,9 @@ const App = () => {
             <Route path="/creategroup" element={<CreateGroup />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/view/:username" element={<OtherUserProfile />} />
-            <Route path="/user/profile" element={<User />}>
-              <Route index element={<UserProfile />} />
-              <Route path="update" element={<UserUpdate />} />
-            </Route>
+            {/* <Route path="/user/profile" element={<User />}> */}
+            <Route path="/user/profile" element={<UserProfile />} />
+            {/* <Route path="update" element={<UserUpdate />} /> */}
           </Routes>
         </AuthProvider>
       </BrowserRouter>

@@ -1,6 +1,12 @@
 import mongoose from "mongoose";
 
 const UserProfileSchema = new mongoose.Schema({
+  profileIcon: {
+    type: String,
+  },
+  displayName: {
+    type: String,
+  },
   username: {
     type: String,
     required: true,

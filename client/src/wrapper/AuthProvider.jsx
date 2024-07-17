@@ -26,8 +26,10 @@ const AuthProvider = ({ children }) => {
       if (res.username) {
         setUsername(res.username);
         navigate("/dashboard");
+      } else if (res.banned) {
+        return { banned: true };
       } else if (res.invalid) {
-        return true;
+        return { invalid: true };
       } else {
         throw new Error(res.errorMessage);
       }

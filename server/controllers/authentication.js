@@ -9,6 +9,15 @@ export async function login(req, res) {
     const { emailOrUsername, password } = req.body;
     let result;
 
+    const bannedUser = { email: emailOrUsername };
+    const duplicate = await Ban.findOne(bannedUser);
+    if (duplicate) {
+      res.send({
+        banned: true,
+      });
+      return;
+    }
+
     if (emailOrUsername.includes("@")) {
       result = await UserCredential.findOne({ email: emailOrUsername });
       if (!result) {
@@ -19,16 +28,6 @@ export async function login(req, res) {
       if (!result) {
         result = await UserCredential.findOne({ email: emailOrUsername });
       }
-    }
-
-    //check if user is banned
-    const bannedUser = { email: result?.email };
-    const duplicate = await Ban.findOne(bannedUser);
-    if (duplicate) {
-      res.send({
-        message: "Your account associated to this email has been banned",
-      });
-      return;
     }
 
     if (result?.comparePasswords(password)) {
@@ -54,9 +53,7 @@ export async function signUp(req, res) {
     const bannedUser = { email: req.body.email };
     const duplicate = await Ban.findOne(bannedUser);
     if (duplicate) {
-      res.send({
-        message: "Your account associated to this email has been banned",
-      });
+      res.send({ banned: true });
       return;
     }
 
@@ -68,6 +65,8 @@ export async function signUp(req, res) {
     await newUserCredentials.save();
 
     const newUserProfile = new UserProfile({
+      profileIcon: "businessman.png",
+      displayName: "",
       username,
       email,
       telegramHandle,
