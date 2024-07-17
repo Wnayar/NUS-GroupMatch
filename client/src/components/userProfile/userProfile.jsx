@@ -230,7 +230,7 @@ const ProfileUpdateForm = (props) => {
     >
       {({ handleSubmit, handleChange, values, touched, errors }) => (
         <Form onSubmit={handleSubmit} noValidate>
-          <Modal show={props.show} onHide={handleClose} centered>
+          <Modal show={props.show} onHide={handleClose}>
             <Modal.Header closeButton>
               <Modal.Title>Edit Profile</Modal.Title>
             </Modal.Header>
