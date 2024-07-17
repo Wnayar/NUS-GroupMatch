@@ -62,7 +62,11 @@ const UserProfile = () => {
   }, [navigate, user]);
 
   return (
-    <Container style={{ position: "relative", top: "56px" }} fluid>
+    <Container
+      className="pt-5"
+      style={{ position: "relative", top: "56px" }}
+      fluid
+    >
       <Navigationbar />
       {show && (
         <ProfileUpdateForm
@@ -72,50 +76,40 @@ const UserProfile = () => {
           show={show}
         />
       )}
-      <Row className="mt-2">
-        <Col xs="0" lg="3"></Col>
-        <Col xs="4" lg="1" className="d-flex justify-content-center">
-          <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
-        </Col>
-        <Col className="ps-1 align-self-end" lg="4" xs="6">
-          <Row className="fs-1 fw-semibold">
-            {user.displayName || user.username}
+      <Row className="justify-content-center mt-5">
+        <Col lg="4" xs="11" className="bg-white rounded pt-5">
+          <Row className="justify-content-center">
+            <Col lg="2" xs="4">
+              <div>
+                <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
+              </div>
+            </Col>
           </Row>
           <Row>
-            <div className="text-muted"> @{user.username}</div>
+            <Col
+              title={user.displayName || user.username}
+              className="fs-2 fw-semibold d-flex justify-content-center overflow-hidden"
+            >
+              {user.displayName || user.username}
+            </Col>
           </Row>
           <Row>
-            <CourseAndYear course={user.course} year={user.year} />
+            <Col className="d-flex justify-content-center">
+              <div className="text-muted"> @{user.username}</div>
+            </Col>
           </Row>
-        </Col>
-      </Row>
-      <Row className="mt-3">
-        <Col xs="1" lg="4"></Col>
-
-        <Col className="mt-lg-0 mt-4 order-4 order-lg-1" lg="4" xs="10">
-          <Row className="bg-white rounded d-flex justify-content-center fw-medium pb-5">
-            About
-          </Row>
-          <Row className="bg-white rounded h-100">
-            <div className="d-flex justify-content-center">
-              {user.bio || <em>Introduce Yourself Here!</em>}
-            </div>
+          <Row className="mt-1">
+            <Col className="d-flex justify-content-center">
+              <CourseAndYear course={user.course} year={user.year} />
+            </Col>
           </Row>
           <Row className="mt-4">
-            <Button onClick={handleShow} variant="outline-secondary">
-              Edit Profile
-            </Button>
+            <Col className="fw-medium d-flex justify-content-center">
+              Contact
+            </Col>
           </Row>
-        </Col>
-
-        <Col
-          className="bg-white rounded mt-3 mt-lg-0 order-1 order-lg-3 h-25"
-          lg="2"
-          xs="10"
-        >
-          <Row className="d-flex justify-content-center fw-medium">Contact</Row>
           <Row className="mt-2">
-            <div>
+            <Col className="d-flex justify-content-center">
               <img
                 src="/envelope-fill.svg"
                 alt="Bootstrap"
@@ -124,10 +118,10 @@ const UserProfile = () => {
                 className="me-2 mb-1"
               />
               {user.email}
-            </div>
+            </Col>
           </Row>
           <Row className="mt-2">
-            <div>
+            <Col className="d-flex justify-content-center">
               <img
                 src="/telegram.svg"
                 alt="Bootstrap"
@@ -138,27 +132,25 @@ const UserProfile = () => {
               {(user.telegramHandle && "@" + user.telegramHandle) || (
                 <em> -Not Specified-</em>
               )}
-            </div>
+            </Col>
+          </Row>
+          <Row className="mt-4">
+            <Col className="fw-medium d-flex justify-content-center">About</Col>
+          </Row>
+          <Row className="mt-3">
+            <Col className="d-flex justify-content-center">
+              {user.bio || <em>Introduce Yourself Here!</em>}
+            </Col>
+          </Row>
+          <Row className="mt-5">
+            <Col className="d-flex justify-content-center pb-4">
+              <Button onClick={handleShow} variant="outline-secondary">
+                Edit Profile
+              </Button>
+            </Col>
           </Row>
         </Col>
-        <Col xs="1" lg="1" className="order-2 order-lg-2"></Col>
-        <Col xs="1" lg="0" className="order-3"></Col>
       </Row>
-
-      <h1>
-        {user.owner && (
-          <Link to="update" state={user}>
-            <img
-              id="updateProfileIcon"
-              src="/pencil-fill.svg"
-              alt="Bootstrap"
-              width="20"
-              height="20"
-              style={{ position: "relative", bottom: "10px" }}
-            />
-          </Link>
-        )}
-      </h1>
     </Container>
   );
 };
@@ -177,7 +169,6 @@ const ProfileUpdateForm = (props) => {
           values[prop] = values[prop].trim();
         }
       }
-      console.log(values);
       setUser(values);
       const response = await protectedFetch(`/user/profile/update`, navigate, {
         method: "PATCH",
@@ -186,6 +177,10 @@ const ProfileUpdateForm = (props) => {
         },
         body: JSON.stringify(values),
       });
+
+      if (response.success) {
+        handleClose();
+      }
     } catch (err) {
       console.error(err);
     }
@@ -272,6 +267,7 @@ const ProfileUpdateForm = (props) => {
                 </Form.Label>
                 <Col lg="10">
                   <Form.Control
+                    as="textarea"
                     type="text"
                     name="bio"
                     value={values.bio}
@@ -382,16 +378,21 @@ const CourseAndYear = (props) => {
   const course = props.course;
   const year = props.year;
 
-  if (course && year !== "0") {
+  if (course && year !== 0) {
     return (
-      <div className="text-muted">
-        {course} &#8226;
+      <div title={course} className="text-muted" id="courseText">
+        <span>{course} </span>
+        <span> &#8226;</span>
         <em> Year </em> {year}
       </div>
     );
-  } else if (course || year !== "0") {
+  } else if (course || year !== 0) {
     if (course) {
-      return <div className="text-muted">{course}</div>;
+      return (
+        <div title={course} className="text-muted">
+          {course}
+        </div>
+      );
     } else {
       return (
         <div className="text-muted">

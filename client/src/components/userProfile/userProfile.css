@@ -4,6 +4,9 @@
   background-color: red;
 }
 
+#courseText {
+  text-align: center
+}
 body{
-  background-color: whitesmoke;
+  background-color: whitesmoke
 }

@@ -9,8 +9,20 @@ import ListGroup from "react-bootstrap/ListGroup";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
+import UserModal from "../userProfile/userModal.jsx";
 
 const Dashboard = () => {
+  const [show, setShow] = useState(false);
+  const [username, setUsername] = useState("");
+
+  function handleShow(e) {
+    const username = e.currentTarget.id;
+    setUsername(username);
+    setShow(true);
+  }
+
+  const handleClose = () => setShow(false);
+
   const [data, setData] = useState(null);
   const navigate = useNavigate();
   const leaveClickEvent = async (groupName, numberOfMembers) => {
@@ -68,6 +80,13 @@ const Dashboard = () => {
           </h3>
         </div>
         <br></br>
+        {show && (
+          <UserModal
+            username={username}
+            show={show}
+            handleClose={handleClose}
+          />
+        )}
         <ListGroup>
           {data &&
             data.map((x) => (
@@ -106,8 +125,10 @@ const Dashboard = () => {
                           }}
                         >
                           {x.members.indexOf(y) + 1}.{" "}
-                          <Link
-                            to={`/view/${y}`}
+                          <span
+                            role="button"
+                            onClick={handleShow}
+                            id={y}
                             style={{
                               textDecoration: "none",
                               color: "#BF40BF",
@@ -115,7 +136,7 @@ const Dashboard = () => {
                             }}
                           >
                             {y}
-                          </Link>
+                          </span>
                         </div>
                       ))}
                     </div>
