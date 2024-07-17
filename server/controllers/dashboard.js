@@ -46,6 +46,7 @@ export async function createGroup(req, res) {
       res.send({ message: "Group Name already exists" });
       return;
     }
+    await Group.create(newGroup);
 
     res
       .send({ success: true, message: "Successfully created group" })
@@ -112,7 +113,9 @@ export async function showGroupsBySubject(req, res) {
     }
 
     // prepend speical symbols with escape sequence \ to allow for search
-    const query = req.params.subject.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const query = req.params.subject
+      .toUpperCase()
+      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     console.log(query);
 
     const result = await Group.find({
@@ -143,7 +146,7 @@ export async function showGroup(req, res) {
     }
 
     // prepend speical symbols with escape sequence \ to allows for search
-    const query = req.params.groupName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const query = req.params.groupName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
     const result = await Group.find({
       groupName: { $regex: query, $options: "i" },
