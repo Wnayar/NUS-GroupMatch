@@ -49,14 +49,6 @@ export async function signUp(req, res) {
     const { username, email, password, telegramHandle, yearOfStudy, course } =
       req.body;
 
-    //check if user is banned
-    const bannedUser = { email: req.body.email };
-    const duplicate = await Ban.findOne(bannedUser);
-    if (duplicate) {
-      res.send({ banned: true });
-      return;
-    }
-
     const newUserCredentials = new UserCredential({
       username,
       email,
@@ -109,6 +101,12 @@ export async function checkEmail(req, res) {
     if (result !== null) {
       res.status(400).send({ emailTaken: true });
     } else {
+      const bannedUser = { email: req.body.email };
+      const duplicate = await Ban.findOne(bannedUser);
+      if (duplicate) {
+        res.send({ banned: true });
+        return;
+      }
       res.status(200).send({ emailTaken: false });
     }
   } catch (err) {

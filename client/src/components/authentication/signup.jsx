@@ -19,8 +19,6 @@ const SignUp = () => {
   const [serverError, setserverError] = useState(false);
   const [serverPending, setserverPending] = useState(false);
   const [validateEveryKey, setvalidateEveryKey] = useState(false);
-  const [banned, setBanned] = useState(false);
-  const [bannedEmails, setBannedEmails] = useState([]);
 
   async function checkUsername(value) {
     try {
@@ -58,8 +56,6 @@ const SignUp = () => {
         error = "Required";
       } else if (!value.match(/^[\w-\.]+@([\w-]+\.)+[\w-]{1,4}$/g)) {
         error = "Please enter a valid Email Address";
-      } else if (bannedEmails.includes(value)) {
-        error = "This email is banned!";
       } else {
         let response = await fetch("http://localhost:5050/checkEmail", {
           method: "POST",
@@ -69,7 +65,11 @@ const SignUp = () => {
           body: JSON.stringify({ email: value }),
         });
         response = await response.json();
-        if (response.emailTaken) {
+
+        if (response.banned) {
+          setserverError(false);
+          error = "This Email is banned";
+        } else if (response.emailTaken) {
           setserverError(false);
           error = "Email already exists!";
         }
@@ -108,7 +108,6 @@ const SignUp = () => {
   let timeoutID;
   async function handleSubmit(values) {
     try {
-      setBanned(false);
       setLoading(true);
       setserverError(false);
       setserverPending(false);
@@ -140,8 +139,6 @@ const SignUp = () => {
         clearTimeout(timeoutID);
         setserverPending(false);
         setLoading(false);
-        setBanned(true);
-        setBannedEmails([...bannedEmails, values.email]);
       } else {
         throw response;
       }
@@ -185,19 +182,7 @@ const SignUp = () => {
                   </Alert>
                 </Col>
               </Row>
-              <Row>
-                <Col xs="0" lg="3" />
-                <Col xs="12" lg="5">
-                  <Alert
-                    show={banned}
-                    variant="danger"
-                    onClose={() => setBanned(false)}
-                    dismissible
-                  >
-                    This email has been banned.
-                  </Alert>
-                </Col>
-              </Row>
+
               <Row>
                 <Col xs="0" lg="3" />
                 <Col xs="12" lg="5">

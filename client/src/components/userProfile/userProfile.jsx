@@ -172,6 +172,12 @@ const ProfileUpdateForm = (props) => {
 
   async function handleSubmit(values) {
     try {
+      for (const prop in values) {
+        if (prop !== "bio" && prop !== "year") {
+          values[prop] = values[prop].trim();
+        }
+      }
+      console.log(values);
       setUser(values);
       const response = await protectedFetch(`/user/profile/update`, navigate, {
         method: "PATCH",
@@ -182,6 +188,34 @@ const ProfileUpdateForm = (props) => {
       });
     } catch (err) {
       console.error(err);
+    }
+  }
+
+  async function checkEmail(value) {
+    try {
+      let error;
+      if (!value) {
+        error = "Required";
+      } else if (!value.match(/^[\w-\.]+@([\w-]+\.)+[\w-]{1,4}$/g)) {
+        error = "Please enter a valid Email Address";
+      } else if (value !== user.email) {
+        let response = await fetch("http://localhost:5050/checkEmail", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email: value }),
+        });
+        response = await response.json();
+        if (response.banned) {
+          error = "This Email is banned";
+        } else if (response.emailTaken) {
+          error = "Email already exists!";
+        }
+      }
+      return error;
+    } catch (err) {
+      console.error(err.message);
     }
   }
 
@@ -317,6 +351,9 @@ const ProfileUpdateForm = (props) => {
                     type="email"
                     name="email"
                     as={Field}
+                    validate={checkEmail}
+                    isInvalid={touched.email && errors.email}
+                    isValid={touched.email && !errors.email}
                     value={values.email}
                     onChange={handleChange}
                   />
