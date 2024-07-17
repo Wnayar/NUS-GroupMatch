@@ -124,7 +124,7 @@ const Dashboard = () => {
                             fontFamily: "Times New Roman",
                           }}
                         >
-                          {x.members.indexOf(y) + 1}.{" "}
+                          {x.members.indexOf(y) + 1}.
                           <span
                             role="button"
                             onClick={handleShow}

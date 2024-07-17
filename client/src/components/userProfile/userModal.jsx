@@ -6,13 +6,56 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Modal from "react-bootstrap/Modal";
+import Form from "react-bootstrap/Form";
+import Button from "react-bootstrap/Button";
+import { useAuth } from "../../wrapper/AuthProvider";
 import "./userModal.css";
 
 const UserModal = (props) => {
   const handleClose = props.handleClose;
   const navigate = useNavigate();
   const [user, setUser] = useState("");
+  const auth = useAuth();
 
+  const [showReport, setShowReport] = useState(false);
+  const handleCloseReport = () => setShowReport(false);
+  const handleShowReport = () => setShowReport(true);
+
+  async function handleReportSubmit(e) {
+    try {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const formDataObj = Object.fromEntries(formData.entries());
+
+      // if reason field is blank
+      if (!formDataObj.reason) {
+        alert("Reason cannot be empty");
+        return;
+      }
+
+      // protected fetch to report a user
+      let response = await protectedFetch("/reportUser", navigate, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userToBeReported: user.username,
+          reason: formDataObj.reason,
+        }),
+      });
+
+      if (response.success) {
+        alert(response.message);
+      } else {
+        throw response;
+      }
+      handleClose();
+      handleCloseReport();
+    } catch (err) {
+      console.error(err.message);
+    }
+  }
   async function fetchData() {
     const res = await protectedFetch(`/view/${props.username}`, navigate);
 
@@ -44,12 +87,42 @@ const UserModal = (props) => {
   }, [navigate, user]);
 
   return (
-    <Modal size="sm" show={props.show} onHide={handleClose} centered>
+    <Modal size="sm" show={props.show} onHide={handleClose}>
       <Modal.Header closeButton>
         <Modal.Title>{props.username}</Modal.Title>
       </Modal.Header>
       <Modal.Body id="modalBody">
         <Container>
+          <Modal show={showReport} onHide={handleCloseReport} backdrop="static">
+            <Modal.Header closeButton>
+              <Modal.Title>Report User</Modal.Title>
+            </Modal.Header>
+            <Form onSubmit={handleReportSubmit}>
+              <Modal.Body>
+                <Form.Group className="mb-3" controlId="reportUser">
+                  <Form.Label>Report</Form.Label>
+                  <Form.Control type="text" disabled value={user.username} />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="reportReason">
+                  <Form.Label>Reason</Form.Label>
+                  <Form.Control
+                    as="textarea"
+                    name="reason"
+                    rows={3}
+                    autoFocus
+                  />
+                </Form.Group>
+              </Modal.Body>
+              <Modal.Footer>
+                <Button variant="secondary" onClick={handleCloseReport}>
+                  Close
+                </Button>
+                <Button type="submit" variant="danger">
+                  Report
+                </Button>
+              </Modal.Footer>
+            </Form>
+          </Modal>
           <Row>
             <Col xs="4" lg="5" className="d-flex justify-content-center">
               <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
@@ -109,7 +182,13 @@ const UserModal = (props) => {
           <About bio={user.bio} />
         </Container>
       </Modal.Body>
-      <Modal.Footer> </Modal.Footer>
+      <Modal.Footer>
+        {auth.username !== user.username && (
+          <Button variant="danger" onClick={handleShowReport}>
+            Report User
+          </Button>
+        )}
+      </Modal.Footer>
     </Modal>
   );
 };
