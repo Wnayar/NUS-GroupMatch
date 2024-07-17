@@ -111,14 +111,12 @@ export async function showGroupsBySubject(req, res) {
       return;
     }
 
-    // if searchInput has a space in it
-    if (subjectSearch.subject.indexOf(" ") >= 0) {
-      res.send({ message: "Please remove any blank spaces from search input" });
-      return;
-    }
+    // prepend speical symbols with escape sequence \ to allow for search
+    const query = req.params.subject.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    console.log(query);
 
     const result = await Group.find({
-      subject: { $regex: req.params.subject.toUpperCase() },
+      subject: { $regex: query },
     });
     if (result.length === 0) {
       res.send({
@@ -144,15 +142,13 @@ export async function showGroup(req, res) {
       return;
     }
 
-    // if searchInput has a space in it
-    if (groupSearch.groupName.indexOf(" ") >= 0) {
-      res.send({ message: "Please remove any blank spaces from search input" });
-      return;
-    }
+    // prepend speical symbols with escape sequence \ to allows for search
+    const query = req.params.groupName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
     const result = await Group.find({
-      groupName: { $regex: req.params.groupName, $options: "i" },
+      groupName: { $regex: query, $options: "i" },
     });
+
     if (result.length === 0) {
       res.send({
         message: "There is no group named: " + groupSearch.groupName,
