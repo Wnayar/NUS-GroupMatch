@@ -62,96 +62,96 @@ const UserProfile = () => {
   }, [navigate, user]);
 
   return (
-    <Container
-      className="pt-5"
-      style={{ position: "relative", top: "56px" }}
-      fluid
-    >
+    <div>
       <Navigationbar />
-      {show && (
-        <ProfileUpdateForm
-          user={user}
-          setUser={setUser}
-          handleClose={handleClose}
-          show={show}
-        />
-      )}
-      <Row className="justify-content-center mt-5">
-        <Col lg="4" xs="11" className="bg-white rounded pt-5">
-          <Row className="justify-content-center">
-            <Col lg="2" xs="4">
-              <div>
-                <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
-              </div>
-            </Col>
-          </Row>
-          <Row>
-            <Col
-              title={user.displayName || user.username}
-              className="fs-2 fw-semibold d-flex justify-content-center overflow-hidden"
-            >
-              {user.displayName || user.username}
-            </Col>
-          </Row>
-          <Row>
-            <Col className="d-flex justify-content-center">
-              <div className="text-muted"> @{user.username}</div>
-            </Col>
-          </Row>
-          <Row className="mt-1">
-            <Col className="d-flex justify-content-center">
-              <CourseAndYear course={user.course} year={user.year} />
-            </Col>
-          </Row>
-          <Row className="mt-4">
-            <Col className="fw-medium d-flex justify-content-center">
-              Contact
-            </Col>
-          </Row>
-          <Row className="mt-2">
-            <Col className="d-flex justify-content-center">
-              <img
-                src="/envelope-fill.svg"
-                alt="Bootstrap"
-                width="25"
-                height="25"
-                className="me-2 mb-1"
-              />
-              {user.email}
-            </Col>
-          </Row>
-          <Row className="mt-2">
-            <Col className="d-flex justify-content-center">
-              <img
-                src="/telegram.svg"
-                alt="Bootstrap"
-                width="25"
-                height="25"
-                className="me-2 mb-1"
-              />
-              {(user.telegramHandle && "@" + user.telegramHandle) || (
-                <em> -Not Specified-</em>
-              )}
-            </Col>
-          </Row>
-          <Row className="mt-4">
-            <Col className="fw-medium d-flex justify-content-center">About</Col>
-          </Row>
-          <Row className="mt-3">
-            <Col className="d-flex justify-content-center">
-              {user.bio || <em>Introduce Yourself Here!</em>}
-            </Col>
-          </Row>
-          <Row className="mt-5">
-            <Col className="d-flex justify-content-center pb-4">
-              <Button onClick={handleShow} variant="outline-secondary">
-                Edit Profile
-              </Button>
-            </Col>
-          </Row>
-        </Col>
-      </Row>
-    </Container>
+      <Container fluid>
+        {show && (
+          <ProfileUpdateForm
+            user={user}
+            setUser={setUser}
+            handleClose={handleClose}
+            show={show}
+          />
+        )}
+        <Row className="justify-content-center mt-5">
+          <Col lg="4" xs="11" className="bg-white rounded pt-5">
+            <Row className="justify-content-center">
+              <Col lg="2" xs="4">
+                <div>
+                  <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
+                </div>
+              </Col>
+            </Row>
+            <Row>
+              <Col
+                title={user.displayName || user.username}
+                className="fs-2 fw-semibold d-flex justify-content-center overflow-hidden"
+              >
+                {user.displayName || user.username}
+              </Col>
+            </Row>
+            <Row>
+              <Col className="d-flex justify-content-center">
+                <div className="text-muted"> @{user.username}</div>
+              </Col>
+            </Row>
+            <Row className="mt-1">
+              <Col className="d-flex justify-content-center">
+                <CourseAndYear course={user.course} year={user.year} />
+              </Col>
+            </Row>
+            <Row className="mt-4">
+              <Col className="fw-medium d-flex justify-content-center">
+                Contact
+              </Col>
+            </Row>
+            <Row className="mt-2">
+              <Col className="d-flex justify-content-center">
+                <img
+                  src="/envelope-fill.svg"
+                  alt="Bootstrap"
+                  width="25"
+                  height="25"
+                  className="me-2 mb-1"
+                />
+                {user.email}
+              </Col>
+            </Row>
+            <Row className="mt-2">
+              <Col className="d-flex justify-content-center">
+                <img
+                  src="/telegram.svg"
+                  alt="Bootstrap"
+                  width="25"
+                  height="25"
+                  className="me-2 mb-1"
+                />
+                {(user.telegramHandle && "@" + user.telegramHandle) || (
+                  <em> -Not Specified-</em>
+                )}
+              </Col>
+            </Row>
+            <Row className="mt-4">
+              <Col className="fw-medium d-flex justify-content-center">
+                About
+              </Col>
+            </Row>
+            <Row className="mt-3">
+              <Col className="d-flex justify-content-center">
+                {user.bio || <em>Introduce Yourself Here!</em>}
+              </Col>
+            </Row>
+            <Row className="mt-5">
+              <Col className="d-flex justify-content-center pb-4">
+                <Button onClick={handleShow} variant="outline-secondary">
+                  Edit Profile
+                </Button>
+              </Col>
+            </Row>
+          </Col>
+        </Row>
+      </Container>
+    </div>
   );
 };
 
