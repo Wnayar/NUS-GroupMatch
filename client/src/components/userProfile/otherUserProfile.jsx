@@ -4,8 +4,13 @@ import protectedFetch from "../protectedFetch";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
+import Alert from "react-bootstrap/Alert";
 
 const OtherUserProfile = () => {
+  const [validated, setValidated] = useState(false);
+  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+
   // needed showVar to make it falsely to postive, so as to not show for a split secodn then disappear
   const [showVar, setShowVar] = useState(false);
   const params = useParams();
@@ -22,18 +27,45 @@ const OtherUserProfile = () => {
   const location = useLocation();
 
   const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
+  const handleClose = () => {
+    setShow(false);
+    setShowAlertModal(false);
+    setValidated(false);
+  };
+  const handleShow = () => {
+    setShow(true);
+    setShowAlert(false);
+  };
 
   async function handleReportSubmit(e) {
     try {
       e.preventDefault();
+      setShowAlert(false);
+      const form = e.currentTarget;
+
+      if (form.checkValidity() === false) {
+        e.stopPropagation();
+        setValidated(true);
+        return;
+      }
+
+      setValidated(true);
+
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
 
       // if reason field is blank
       if (!formDataObj.reason) {
-        alert("Reason cannot be empty");
+        setShowAlertModal("Reason cannot be empty");
+        // alert("Reason cannot be empty");
+        setValidated(false);
+        return;
+      }
+      // if reason field contains only spaces
+      if (formDataObj.reason.trim() == "") {
+        setShowAlertModal("Reason cannot be blank spaces");
+        // alert("Reason cannot be blank spaces");
+        setValidated(false);
         return;
       }
 
@@ -50,7 +82,8 @@ const OtherUserProfile = () => {
       });
 
       if (response.success) {
-        alert(response.message);
+        setShowAlert(response.message);
+        // alert(response.message);
       } else {
         throw response;
       }
@@ -92,7 +125,12 @@ const OtherUserProfile = () => {
           email: userFromServer.email,
           owner: false,
         }));
-        setShowVar(() => true);
+        // hide report button if viewing admin account
+        if (userFromServer.username === import.meta.env.VITE_ADMIN_USER) {
+          setShowVar(() => false);
+        } else {
+          setShowVar(() => true);
+        }
       }
     }
   }
@@ -103,10 +141,19 @@ const OtherUserProfile = () => {
     } catch (err) {
       console.error(err);
     }
-  }, [user.username]);
+  }, [user.username, showAlertModal, showAlert]);
 
   return (
     <div className="container" style={{ position: "relative", top: "50px" }}>
+      {showAlert && (
+        <Alert variant="success" dismissible>
+          <Alert.Heading>{showAlert}</Alert.Heading>
+          <p>
+            Report submitted: Thank you for helping to improve the NUS
+            GroupMatch community.
+          </p>
+        </Alert>
+      )}
       <div className="row">
         <div className="col-1 pt-2">
           <button
@@ -179,18 +226,33 @@ const OtherUserProfile = () => {
         </div>
       </div>
       <Modal show={show} onHide={handleClose} backdrop="static">
+        {showAlertModal && (
+          <Alert variant="danger">
+            <Alert.Heading>{showAlertModal}</Alert.Heading>
+            <p>Please ensure you have a valid reason.</p>
+          </Alert>
+        )}
         <Modal.Header closeButton>
-          <Modal.Title>Report User</Modal.Title>
+          <Modal.Title>Report</Modal.Title>
         </Modal.Header>
-        <Form onSubmit={handleReportSubmit}>
+        <Form onSubmit={handleReportSubmit} noValidate validated={validated}>
           <Modal.Body>
             <Form.Group className="mb-3" controlId="reportUser">
-              <Form.Label>Report</Form.Label>
+              <Form.Label>Report User:</Form.Label>
               <Form.Control type="text" disabled value={user.username} />
             </Form.Group>
             <Form.Group className="mb-3" controlId="reportReason">
-              <Form.Label>Reason</Form.Label>
-              <Form.Control as="textarea" name="reason" rows={3} autoFocus />
+              <Form.Label>Reason:</Form.Label>
+              <Form.Control
+                as="textarea"
+                name="reason"
+                rows={3}
+                autoFocus
+                required
+              />
+              <Form.Control.Feedback type="invalid">
+                Please provide a reason
+              </Form.Control.Feedback>
             </Form.Group>
           </Modal.Body>
           <Modal.Footer>

@@ -53,8 +53,28 @@ export async function updateProfile(req, res) {
 export async function reportUser(req, res) {
   try {
     const userToBeReported = req.body.userToBeReported;
-    const reason = req.body.reason;
+    const reason = req.body.reason.trimStart();
     const userReporting = req.session.user.username;
+
+    // validate that user cannot report themselves
+    if (userToBeReported === userReporting) {
+      res
+        .send({
+          success: true,
+          message: "Unable to report youself",
+        })
+        .status(400);
+    }
+
+    // validate that admin cannot be reported
+    if (userToBeReported === process.env.ADMIN_USER) {
+      res
+        .send({
+          success: true,
+          message: "Unable to report admins",
+        })
+        .status(400);
+    }
 
     const newReportOnUser = { userToBeReported, reason, userReporting };
     await Report.create(newReportOnUser);

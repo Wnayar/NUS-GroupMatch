@@ -34,6 +34,35 @@ const Admin = () => {
         body: JSON.stringify(userEmail),
       });
 
+      // delete all reports of reported user from database and update state of report list
+      // delete report from database & update state of report list
+      const responseDeleteAllLinkedReports = await protectedFetch(
+        `/deleteAllLinkedReports/${reportId}`,
+        navigate,
+        {
+          method: "DELETE",
+        },
+      );
+      if (responseDeleteAllLinkedReports.success === true) {
+        setData(
+          data.filter((report) => report.userToBeReported !== userToBeReported),
+        );
+      }
+      if (data.length === 0) {
+        setData(null);
+      }
+
+      // remove banned user from all groups
+      await protectedFetch(`/deleteUser/${userToBeReported}`, navigate, {
+        method: "DELETE",
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const ignoreReportEvent = async (reportId) => {
+    try {
       // delete report from database & update state of report list
       const responseDeleteReport = await protectedFetch(
         `/deleteReport/${reportId}`,
@@ -48,11 +77,6 @@ const Admin = () => {
       if (data.length === 0) {
         setData(null);
       }
-
-      // remove banned user from all groups
-      await protectedFetch(`/deleteUser/${userToBeReported}`, navigate, {
-        method: "DELETE",
-      });
     } catch (error) {
       console.error(error);
     }
@@ -141,7 +165,7 @@ const Admin = () => {
                       </div>
                     </Row>
                     <Row>
-                      <Col sm={10}>
+                      <Col sm={8}>
                         <div></div>
                       </Col>
                       <Col sm={2}>
@@ -152,6 +176,14 @@ const Admin = () => {
                           variant="danger"
                         >
                           Ban User
+                        </Button>
+                      </Col>
+                      <Col sm={2}>
+                        <Button
+                          onClick={() => ignoreReportEvent(x._id)}
+                          variant="warning"
+                        >
+                          Ignore Report
                         </Button>
                       </Col>
                     </Row>

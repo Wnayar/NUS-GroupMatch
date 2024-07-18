@@ -40,7 +40,7 @@ export async function banUser(req, res) {
   }
 }
 
-// del, report
+// del, report used for ignore report
 export async function deleteReport(req, res) {
   try {
     const reportToDelete = {
@@ -54,6 +54,28 @@ export async function deleteReport(req, res) {
     }
 
     await Report.findOneAndDelete(reportToDelete);
+    res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// del all reports associated to a user, used for ban user
+export async function deleteAllLinkedReports(req, res) {
+  try {
+    const reportToDelete = {
+      _id: req.params.reportId,
+    };
+
+    const target = await Report.findOne(reportToDelete);
+    if (target === null) {
+      res.send({ message: "report does not exist" });
+      return;
+    }
+
+    await Report.deleteMany({ userToBeReported: target.userToBeReported });
+
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);

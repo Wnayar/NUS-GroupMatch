@@ -4,8 +4,8 @@ import Group from "../schemas/groupSchema.js";
 export async function createGroup(req, res) {
   try {
     const newGroup = {
-      groupName: req.body.groupName,
-      subject: req.body.subject.toUpperCase(),
+      groupName: req.body.groupName.trimStart(),
+      subject: req.body.subject.toUpperCase().trimStart(),
       members: [req.session.user.username],
       year: req.body.year,
       sem: req.body.semester,

@@ -6,9 +6,11 @@ import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useEffect, useState } from "react";
+import Alert from "react-bootstrap/Alert";
 
 const CreateGroup = () => {
   const [validated, setValidated] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
 
   const navigate = useNavigate();
   const [subjectInput, setSubjectInput] = useState(null);
@@ -88,6 +90,7 @@ const CreateGroup = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
+      setShowAlert(false);
       const form = e.currentTarget;
 
       if (form.checkValidity() === false) {
@@ -100,6 +103,20 @@ const CreateGroup = () => {
 
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
+
+      // if reason field contains only spaces
+      if (formDataObj.groupName.trim() == "") {
+        setShowAlert("Group Name cannot be blank spaces");
+        setValidated(false);
+        return;
+      }
+
+      // if reason field contains only spaces
+      if (formDataObj.subject.trim() == "") {
+        setShowAlert("Subject cannot be blank spaces");
+        setValidated(false);
+        return;
+      }
 
       // field checking to optimize performance, reduce backend api calls
       // // if groupName empty
@@ -157,7 +174,8 @@ const CreateGroup = () => {
       if (response.success) {
         navigate("/dashboard");
       } else if (response.message) {
-        // alert(response.message);
+        setShowAlert(response.message);
+        setValidated(false);
       } else {
         throw response;
       }
@@ -170,6 +188,12 @@ const CreateGroup = () => {
     <div>
       <Navigationbar />
       <Container>
+        {showAlert && (
+          <Alert variant="warning" dismissible>
+            <Alert.Heading>Creating a group was unsuccessful</Alert.Heading>
+            <p>{showAlert}</p>
+          </Alert>
+        )}
         <br></br>
         <div style={{ fontFamily: "Times New Roman" }}>
           <h3>
