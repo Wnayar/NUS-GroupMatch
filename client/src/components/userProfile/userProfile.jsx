@@ -230,16 +230,16 @@ const ProfileUpdateForm = (props) => {
     >
       {({ handleSubmit, handleChange, values, touched, errors }) => (
         <Form onSubmit={handleSubmit} noValidate>
-          <Modal show={props.show} onHide={handleClose}>
+          <Modal backdrop="static" show={props.show} onHide={handleClose}>
             <Modal.Header closeButton>
               <Modal.Title>Edit Profile</Modal.Title>
             </Modal.Header>
             <Modal.Body>
               <Form.Group as={Row} className="mb-3">
-                <Form.Label column lg="4">
-                  Profile Icon:
+                <Form.Label column lg="3">
+                  Profile Icon
                 </Form.Label>
-                <Col lg="8">
+                <Col>
                   <Form.Control
                     type="text"
                     name="profileIcon"
@@ -249,10 +249,10 @@ const ProfileUpdateForm = (props) => {
                 </Col>
               </Form.Group>
               <Form.Group as={Row} className="mb-3">
-                <Form.Label column lg="4" xs="4">
-                  Display Name:
+                <Form.Label column lg="3" xs="4">
+                  Display Name
                 </Form.Label>
-                <Col lg="8">
+                <Col>
                   <Form.Control
                     type="text"
                     name="displayName"
@@ -263,7 +263,7 @@ const ProfileUpdateForm = (props) => {
               </Form.Group>
               <Form.Group as={Row} className="mb-3">
                 <Form.Label column lg="2" xs="3">
-                  About:
+                  About
                 </Form.Label>
                 <Col lg="10">
                   <Form.Control
@@ -278,22 +278,22 @@ const ProfileUpdateForm = (props) => {
               </Form.Group>
               <Form.Group as={Row} className="mb-3">
                 <Form.Label column lg="2" xs="3">
-                  Username:
+                  Username
                 </Form.Label>
-                <Col lg="10">
+                <div className="col-sm-auto">
                   <Form.Control
                     name="username"
                     readOnly
                     disabled
                     value={values.username}
                   />
-                </Col>
+                </div>
               </Form.Group>
               <Form.Group as={Row} controlId="telegramInput" className="mb-3">
                 <Form.Label column lg="2">
-                  Telegram: <em className="text-muted"> (optional) </em>
+                  Telegram <em className="text-muted"> (optional) </em>
                 </Form.Label>
-                <Col lg="10">
+                <Col lg="8">
                   <InputGroup>
                     <InputGroup.Text> @ </InputGroup.Text>
                     <Form.Control
@@ -322,7 +322,7 @@ const ProfileUpdateForm = (props) => {
                 <Form.Label column lg="2">
                   Year <em className="text-muted"> (optional) </em>
                 </Form.Label>
-                <Col lg="5">
+                <Col lg="3">
                   <InputGroup>
                     <Form.Select
                       name="year"
@@ -340,7 +340,7 @@ const ProfileUpdateForm = (props) => {
               </Form.Group>
               <Form.Group as={Row} controlId="emailInput" className="mb-3">
                 <Form.Label column lg="2">
-                  Email:
+                  Email
                 </Form.Label>
                 <Col>
                   <Form.Control
