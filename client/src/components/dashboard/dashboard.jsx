@@ -9,8 +9,20 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
 import { Oval } from "react-loading-icons";
+import UserModal from "../userProfile/userModal.jsx";
 
 const Dashboard = () => {
+  const [show, setShow] = useState(false);
+  const [username, setUsername] = useState("");
+
+  function handleShow(e) {
+    const username = e.currentTarget.id;
+    setUsername(username);
+    setShow(true);
+  }
+
+  const handleClose = () => setShow(false);
+
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -72,6 +84,12 @@ const Dashboard = () => {
           <div className="text-center">
             <Oval stroke="	#2F4F4F" />
           </div>
+        {show && (
+          <UserModal
+            username={username}
+            show={show}
+            handleClose={handleClose}
+          />
         )}
         <ListGroup>
           {data &&
@@ -91,44 +109,45 @@ const Dashboard = () => {
                     </u>
                   </Row>
 
-                  <h5>
-                    <Row>
-                      <div style={{ fontFamily: "Times New Roman" }}>
-                        {x.year} Semester {x.sem}
-                      </div>
-                    </Row>
-                    <Row>
-                      <div style={{ fontFamily: "Times New Roman" }}>
-                        {x.tutDayTime}
-                      </div>
-                    </Row>
-                    <br></br>
-                    <Row>
-                      <div>
-                        {x.members.map((y) => (
-                          <div
-                            key={y}
+                <h5>
+                  <Row>
+                    <div style={{ fontFamily: "Times New Roman" }}>
+                      {x.year} Semester {x.sem}
+                    </div>
+                  </Row>
+                  <Row>
+                    <div style={{ fontFamily: "Times New Roman" }}>
+                      {x.tutDayTime}
+                    </div>
+                  </Row>
+                  <br></br>
+                  <Row>
+                    <div>
+                      {x.members.map((y) => (
+                        <div
+                          key={y}
+                          style={{
+                            color: "#BF40BF",
+                            fontFamily: "Times New Roman",
+                          }}
+                        >
+                          {x.members.indexOf(y) + 1}.
+                          <span
+                            role="button"
+                            onClick={handleShow}
+                            id={y}
                             style={{
                               color: "#008080",
                               fontFamily: "Times New Roman",
                             }}
                           >
-                            {x.members.indexOf(y) + 1}.{" "}
-                            <Link
-                              to={`/view/${y}`}
-                              style={{
-                                textDecoration: "none",
-                                color: "#008080",
-                                fontFamily: "Times New Roman",
-                              }}
-                            >
-                              {y}
-                            </Link>
-                          </div>
-                        ))}
-                      </div>
-                    </Row>
-                  </h5>
+                            {y}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </Row>
+                </h5>
 
                   <Row>
                     <Col sm={10}>

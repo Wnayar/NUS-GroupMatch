@@ -14,6 +14,7 @@ const Login = () => {
   const [display, setDisplay] = useState(false);
   const [serverError, setserverError] = useState(false);
   const [serverPending, setserverPending] = useState(false);
+  const [banned, setBanned] = useState(false);
   const auth = useAuth();
   const [isLoading, setLoading] = useState(false);
 
@@ -25,6 +26,7 @@ const Login = () => {
     setDisplay(false);
     setLoading(true);
     setserverPending(false);
+    setBanned(false);
 
     if (form.checkValidity() === false) {
       e.stopPropagation();
@@ -37,13 +39,18 @@ const Login = () => {
     const formData = new FormData(e.target);
     const formDataObj = Object.fromEntries(formData.entries());
 
-    const invalid = await auth.loginAction(formDataObj);
-    if (invalid) {
+    const result = await auth.loginAction(formDataObj);
+    if (result.invalid) {
       setValidated(false);
       clearTimeout(timeoutID);
       setserverPending(false);
       setDisplay(true);
       setLoading(false);
+    } else if (result.banned) {
+      clearTimeout(timeoutID);
+      setserverPending(false);
+      setLoading(false);
+      setBanned(true);
     } else {
       clearTimeout(timeoutID);
       setserverPending(false);
@@ -79,6 +86,19 @@ const Login = () => {
               dismissible
             >
               Server starting up...Please Wait...
+            </Alert>
+          </Col>
+        </Row>
+        <Row>
+          <Col xs="0" lg="3" />
+          <Col xs="12" lg="5">
+            <Alert
+              show={banned}
+              variant="danger"
+              onClose={() => setBanned(false)}
+              dismissible
+            >
+              Your Email has been banned!
             </Alert>
           </Col>
         </Row>

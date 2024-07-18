@@ -1,3 +1,4 @@
+import UserCredential from "../schemas/userCredentialsSchema.js";
 import UserProfile from "../schemas/userProfileSchema.js";
 import Report from "../schemas/userReportSchema.js";
 
@@ -36,13 +37,26 @@ export async function updateProfile(req, res) {
     const username = req.body.username;
     const newDetails = {
       $set: {
+        profileIcon: req.body.profileIcon,
+        displayName: req.body.displayName,
         bio: req.body.bio,
         telegramHandle: req.body.telegramHandle,
-        yearOfStudy: req.body.yearOfStudy,
+        yearOfStudy: req.body.year,
         course: req.body.course,
+        email: req.body.email,
       },
     };
-    await UserProfile.updateOne({ username }, newDetails);
+
+    const newCredentials = {
+      $set: {
+        email: req.body.email,
+      },
+    };
+    const result = await UserProfile.updateOne({ username }, newDetails);
+    const credentialsResult = await UserCredential.updateOne(
+      { username },
+      newCredentials,
+    );
     res.send({ success: true });
   } catch (err) {
     console.log(err);
