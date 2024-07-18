@@ -9,7 +9,10 @@ const Footer = () => {
         <br></br>
       </div>
       <footer>
-        <p>&copy; 2024 NUS GroupMatch. All rights reserved.</p>
+        <p>
+          &copy; Icon made by Freepik from www.flaticon.com. 2024 NUS
+          GroupMatch. All rights reserved.
+        </p>
       </footer>
     </Container>
   );
