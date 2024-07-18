@@ -10,16 +10,25 @@ import Col from "react-bootstrap/Col";
 import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
 import { Oval } from "react-loading-icons";
+import UserModal from "../userProfile/userModal.jsx";
 
 const JoinGroup = () => {
   const [validated, setValidated] = useState(false);
 
   const [type, setType] = useState("Subject");
   const [data, setData] = useState(null);
+  const [show, setShow] = useState(false);
+  const [username, setUsername] = useState("");
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
 
+  function handleShow(e) {
+    const username = e.currentTarget.id;
+    setUsername(username);
+    setShow(true);
+  }
+  const handleClose = () => setShow(false);
   const joinClickEvent = async (groupName) => {
     try {
       const response = await protectedFetch("/joinGroup", navigate, {
@@ -182,6 +191,13 @@ const JoinGroup = () => {
           </h3>
         </div>
         <br></br>
+        {show && (
+          <UserModal
+            username={username}
+            show={show}
+            handleClose={handleClose}
+          />
+        )}
         <Form onSubmit={handleSubmit} noValidate validated={validated}>
           <Row className="align-items-center">
             <Col xs="auto" className="my-1">
@@ -288,9 +304,11 @@ const JoinGroup = () => {
                               fontFamily: "Times New Roman",
                             }}
                           >
-                            {x.members.indexOf(y) + 1}.{" "}
-                            <Link
-                              to={`/view/${y}`}
+                            {x.members.indexOf(y) + 1}.
+                            <span
+                              role="button"
+                              onClick={handleShow}
+                              id={y}
                               style={{
                                 textDecoration: "none",
                                 color: "#008080",
@@ -298,7 +316,7 @@ const JoinGroup = () => {
                               }}
                             >
                               {y}
-                            </Link>
+                            </span>
                           </div>
                         ))}
                       </div>
