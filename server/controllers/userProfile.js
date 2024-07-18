@@ -20,6 +20,7 @@ export async function displayOwnProfile(req, res) {
 export async function displayOtherProfile(req, res) {
   try {
     let username = req.params.username;
+
     const userProfile = await UserProfile.findOne({ username });
     if (userProfile) {
       res.send({ user: userProfile, viewer: req.session.user.username });

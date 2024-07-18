@@ -8,16 +8,15 @@ import Image from "react-bootstrap/Image";
 import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { useAuth } from "../../wrapper/AuthProvider";
 import "./userModal.css";
 
 const UserModal = (props) => {
   const handleClose = props.handleClose;
   const navigate = useNavigate();
   const [user, setUser] = useState("");
-  const auth = useAuth();
 
   const [showReport, setShowReport] = useState(false);
+  const [showReportButton, setShowReportButton] = useState(true);
   const handleCloseReport = () => setShowReport(false);
   const handleShowReport = () => setShowReport(true);
 
@@ -59,11 +58,11 @@ const UserModal = (props) => {
   async function fetchData() {
     const res = await protectedFetch(`/view/${props.username}`, navigate);
 
-    if (res.message) {
-      alert(res.message);
-    } else if (res.errorMessage) {
-      throw new Error(res.errorMessage);
-    } else if (!user.username) {
+    if (res.viewer === props.username) {
+      setShowReportButton(false);
+    }
+
+    if (!user.username) {
       const userFromServer = res.user;
       setUser({
         profileIcon: userFromServer.profileIcon,
@@ -75,6 +74,8 @@ const UserModal = (props) => {
         course: userFromServer.course,
         email: userFromServer.email,
       });
+    } else if (res.errorMessage) {
+      throw new Error(res.errorMessage);
     }
   }
 
@@ -183,7 +184,7 @@ const UserModal = (props) => {
         </Container>
       </Modal.Body>
       <Modal.Footer>
-        {auth.username !== user.username && (
+        {showReportButton && (
           <Button variant="danger" onClick={handleShowReport}>
             Report User
           </Button>
