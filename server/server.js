@@ -5,7 +5,10 @@ import mongoose from "mongoose";
 import MongoStore from "connect-mongo";
 import session from "express-session";
 import { SESS_NAME, SESS_SECRET, SESS_LIFETIME } from "./sessionconfig.js";
-import { protectRoutes } from "./controllers/helperFunctions.js";
+import {
+  protectRoutes,
+  adminProtectedRoutes,
+} from "./controllers/helperFunctions.js";
 
 const PORT = process.env.PORT || 5050;
 const app = express();
@@ -61,6 +64,9 @@ app.use((req, res, next) => {
 
 // authentication check middleware
 app.use(protectRoutes);
+
+// admin authentication middleware
+app.use(adminProtectedRoutes);
 
 app.use("/", router);
 

@@ -7,3 +7,6 @@ node_modules
 
 # Jest coverage reports
 coverage
+
+# Statictics file reports
+Stats_Reports

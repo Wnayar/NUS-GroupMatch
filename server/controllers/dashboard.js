@@ -4,8 +4,8 @@ import Group from "../schemas/groupSchema.js";
 export async function createGroup(req, res) {
   try {
     const newGroup = {
-      groupName: req.body.groupName,
-      subject: req.body.subject.toUpperCase(),
+      groupName: req.body.groupName.trimStart(),
+      subject: req.body.subject.toUpperCase().trimStart(),
       members: [req.session.user.username],
       year: req.body.year,
       sem: req.body.semester,
@@ -24,30 +24,18 @@ export async function createGroup(req, res) {
       return;
     }
 
-    // html fetch transforms blank space to %20 when parsing, which is troubelsome to deal with for get and del requests
-    // showGroupsBySubject (get) is a get request which for simplicity neccesiates no spaces
-    // if (newGroup.subject.indexOf(" ") >= 0) {
-    //   res.send({ message: "No blank spaces allowed for subjects" });
-    //   return;
-    // }
-    // deleteGroup (del) is a del request for simpclity dont allow blank spaces
-    // if (newGroup.groupName.indexOf(" ") >= 0) {
-    //   res.send({ message: "No blank spaces allowed for group Names" });
-    //   return;
-    // }
-
     // if year not selected
-    if (newGroup.year == "Select Year") {
+    if (newGroup.year === "Select Year") {
       res.send({ message: "Academic year cannot be empty" });
       return;
     }
     // if user tried to send request with modified year outside of what was specified
-    if (newGroup.year != "2024-2025" && newGroup.year !== "2023-2024") {
+    if (newGroup.year !== "2024-2025" && newGroup.year !== "2023-2024") {
       res.send({ message: "Invalid academic year" });
       return;
     }
     // if semester not selected
-    if (newGroup.semester == "Select Semester") {
+    if (newGroup.semester === "Select Semester") {
       res.send({ message: "Semester cannot be empty" });
       return;
     }
@@ -58,7 +46,7 @@ export async function createGroup(req, res) {
       res.send({ message: "Group Name already exists" });
       return;
     }
-    const result = await Group.create(newGroup);
+    await Group.create(newGroup);
 
     res
       .send({ success: true, message: "Successfully created group" })
@@ -100,7 +88,7 @@ export async function showMyGroups(req, res) {
     const userSearch = { members: req.session.user.username };
 
     const query = userSearch;
-    let result = await Group.find(query);
+    const result = await Group.find(query);
 
     if (result.length === 0) {
       res.send({ _id: null });
@@ -124,15 +112,14 @@ export async function showGroupsBySubject(req, res) {
       return;
     }
 
-    // if searchInput has a space in it
-    if (subjectSearch.subject.indexOf(" ") >= 0) {
-      res.send({ message: "Please remove any blank spaces from search input" });
-      return;
-    }
+    // prepend speical symbols with escape sequence \ to allow for search
+    const query = req.params.subject
+      .toUpperCase()
+      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    console.log(query);
 
-    const query = subjectSearch;
-    let result = await Group.find({
-      subject: { $regex: req.params.subject.toUpperCase() },
+    const result = await Group.find({
+      subject: { $regex: query },
     });
     if (result.length === 0) {
       res.send({
@@ -158,16 +145,13 @@ export async function showGroup(req, res) {
       return;
     }
 
-    // if searchInput has a space in it
-    if (groupSearch.groupName.indexOf(" ") >= 0) {
-      res.send({ message: "Please remove any blank spaces from search input" });
-      return;
-    }
+    // prepend speical symbols with escape sequence \ to allows for search
+    const query = req.params.groupName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-    const query = groupSearch;
-    let result = await Group.find({
-      groupName: { $regex: req.params.groupName, $options: "i" },
+    const result = await Group.find({
+      groupName: { $regex: query, $options: "i" },
     });
+
     if (result.length === 0) {
       res.send({
         message: "There is no group named: " + groupSearch.groupName,
@@ -182,7 +166,6 @@ export async function showGroup(req, res) {
 }
 
 // leaveGroup function -individual- (patch)
-// secure backend by makign sure more than 1 i.e 2, onyl front end secured now
 export async function leaveGroup(req, res) {
   try {
     const leaveMember = { members: req.session.user.username };
@@ -197,6 +180,13 @@ export async function leaveGroup(req, res) {
     result = await Group.findOne({ $and: [query, leaveMember] });
     if (result === null) {
       res.send({ success: "Failed, You are not a part of this group" });
+      return;
+    }
+    if (result.members.length <= 1) {
+      res.send({
+        success:
+          "Failed, can only leave group if there is at least one other method, instead should delete group if last member",
+      });
       return;
     }
     result = await Group.updateOne(query, { $pull: leaveMember });
@@ -220,14 +210,14 @@ export async function deleteGroup(req, res) {
       res.send({ message: groupToDelete.groupName + " does not exist" });
       return;
     }
-    if (target.members.length != 1) {
+    if (target.members.length !== 1) {
       res.send({
         message:
           "Groups can only be deleted when there is one remaining member",
       });
       return;
     }
-    const result = await Group.findOneAndDelete(query);
+    await Group.findOneAndDelete(query);
     res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);

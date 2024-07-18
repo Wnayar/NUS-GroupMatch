@@ -3,10 +3,31 @@ import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
-import { Link } from "react-router-dom";
+import protectedFetch from "../protectedFetch";
+import { useEffect, useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 const Navigationbar = () => {
   const auth = useAuth();
+  const [data, setData] = useState(false);
+  const [profileName, setProfileName] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // admin route is a placeholder to access middleware it returns before accessing the router
+        const jsonData = await protectedFetch("/admin", navigate);
+        if (jsonData.admin) {
+          setData(true);
+        }
+        setProfileName(jsonData.username);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    fetchData();
+  }, [data, profileName]);
 
   return (
     <Navbar
@@ -23,7 +44,6 @@ const Navigationbar = () => {
             height="30"
             className="d-inline-block align-top"
             alt="React Bootstrap logo"
-            // border-radius= "50%"
           />
         </Navbar.Brand>
         <Navbar.Brand as={Link} to={"/dashboard"}>
@@ -48,7 +68,7 @@ const Navigationbar = () => {
             <Nav.Link as={Link} to={"/creategroup"}>
               Create Group
             </Nav.Link>
-            {auth.username === import.meta.env.VITE_ADMIN_USER && (
+            {data && (
               <Nav.Link as={Link} to={"/admin"}>
                 Admin
               </Nav.Link>
@@ -65,8 +85,8 @@ const Navigationbar = () => {
             }
             id="basic-nav-dropdown"
           >
-            <NavDropdown.Item as={Link} to={`/user/profile`}>
-              Profile
+            <NavDropdown.Item as={Link} to={"/user/profile"}>
+              Profile ({profileName})
             </NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={auth.logOut}>Log out</NavDropdown.Item>

@@ -11,6 +11,7 @@ import {
   banUser,
   deleteReport,
   deleteUser,
+  deleteAllLinkedReports,
 } from "../controllers/admin.js";
 import {
   displayOwnProfile,
@@ -58,6 +59,8 @@ router.get("/reports", reports);
 router.post("/banUser", banUser);
 
 router.delete("/deleteReport/:reportId", deleteReport);
+
+router.delete("/deleteAllLinkedReports/:reportId", deleteReport);
 
 router.delete("/deleteUser/:userName", deleteUser);
 

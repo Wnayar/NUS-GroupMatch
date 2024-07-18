@@ -7,8 +7,8 @@ name = "javascript"
   plugins = ["react"]
   environment = [
     "nodejs",
-    "mongo",
-    "cypress",
     "jest",
-    "vitest"
+    "cypress",
+    "vitest",
+    "mongo"
   ]

@@ -5,25 +5,27 @@ import Footer from "../general/footer";
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Alert from "react-bootstrap/Alert";
 
 const CreateGroup = () => {
+  const [validated, setValidated] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+
   const navigate = useNavigate();
   const [subjectInput, setSubjectInput] = useState(null);
   const [yearInput, setYearInput] = useState("2024-2025");
-  const [semInput, setSemInput] = useState(null);
+  const [semInput, setSemInput] = useState("1");
   const [tut, setTut] = useState(null);
 
   useEffect(() => {
-    if (subjectInput === null || subjectInput == "") {
+    if (subjectInput === null || subjectInput === "") {
       return;
     }
-    if (yearInput === null || yearInput == "") {
+    if (yearInput === null || yearInput === "") {
       return;
     }
-    if (semInput === null || semInput == "") {
+    if (semInput === null || semInput === "") {
       return;
     }
     handleClassNUSMods();
@@ -56,7 +58,8 @@ const CreateGroup = () => {
         saturday: 6,
         sunday: 7,
       };
-      let classNoStartTime = response.semesterData
+      // care for using strict equality here === will be an error as comparign strign with num
+      const classNoStartTime = response.semesterData
         .filter((x) => x.semester == semInput)[0]
         .timetable.map((y) => ({
           lessonType: y.lessonType,
@@ -87,47 +90,63 @@ const CreateGroup = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
+      setShowAlert(false);
+      const form = e.currentTarget;
+
+      if (form.checkValidity() === false) {
+        e.stopPropagation();
+        setValidated(true);
+        return;
+      }
+
+      setValidated(true);
+
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
-      // console.log(JSON.stringify(formDataObj));
+
+      // if reason field contains only spaces
+      if (formDataObj.groupName.trim() == "") {
+        setShowAlert("Group Name cannot be blank spaces");
+        setValidated(false);
+        return;
+      }
+
+      // if reason field contains only spaces
+      if (formDataObj.subject.trim() == "") {
+        setShowAlert("Subject cannot be blank spaces");
+        setValidated(false);
+        return;
+      }
 
       // field checking to optimize performance, reduce backend api calls
-      // if groupName empty
-      if (!formDataObj.groupName) {
-        alert("GroupName cannot be empty");
-        return;
-      }
-      // if subject is empty
-      if (!formDataObj.subject) {
-        alert("Subject cannot be empty");
-        return;
-      }
-      // if groupName contaisn empty spaces
-      // if (formDataObj.groupName.indexOf(" ") >= 0) {
-      //   alert("No blank spaces allowed for group Names");
+      // // if groupName empty
+      // if (!formDataObj.groupName) {
+      //   alert("GroupName cannot be empty");
       //   return;
       // }
-      // if subject contains empty spaces
-      // if (formDataObj.subject.indexOf(" ") >= 0) {
-      //   alert("No blank spaces allowed for subjects");
+      // // if subject is empty
+      // if (!formDataObj.subject) {
+      //   alert("Subject cannot be empty");
       //   return;
       // }
-      // if year not selected
-      if (formDataObj.year == "Select Year") {
-        alert("Academic year cannot be empty");
-        return;
-      }
+
+      // // if year not selected
+      // if (formDataObj.year === "Select Year") {
+      //   alert("Academic year cannot be empty");
+      //   return;
+      // }
       // if user tried to send request with modified year outside of what was specified
-      if (formDataObj.year != "2024-2025" && formDataObj.year !== "2023-2024") {
+      if (formDataObj.year !== "2024-2025") {
         alert("Invalid academic year");
         return;
       }
-      // if semester not selected
-      if (formDataObj.semester == "Select Semester") {
-        alert("Semester cannot be empty");
-        return;
-      }
+      // // if semester not selected
+      // if (formDataObj.semester === "Select Semester") {
+      //   alert("Semester cannot be empty");
+      //   return;
+      // }
       // if user tries to send request with modified semester outside what was specified
+      // again here watch strict equality with string and num
       if (
         formDataObj.semester != 1 &&
         formDataObj.semester != 2 &&
@@ -137,24 +156,26 @@ const CreateGroup = () => {
         alert("Invalid semester");
         return;
       }
-      // if class not selected
-      if (formDataObj.tut == "Select class") {
-        alert("Class field cannot be empty");
-        return;
-      }
+      // // if class not selected
+      // if (formDataObj.tut === "Select class") {
+      //   alert("Class field cannot be empty");
+      //   return;
+      // }
 
-      let response = await protectedFetch("/createGroup", navigate, {
+      const response = await protectedFetch("/createGroup", navigate, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formDataObj),
       });
+      console.log(response.message);
 
       if (response.success) {
         navigate("/dashboard");
       } else if (response.message) {
-        alert(response.message);
+        setShowAlert(response.message);
+        setValidated(false);
       } else {
         throw response;
       }
@@ -167,6 +188,12 @@ const CreateGroup = () => {
     <div>
       <Navigationbar />
       <Container>
+        {showAlert && (
+          <Alert variant="warning" dismissible>
+            <Alert.Heading>Creating a group was unsuccessful</Alert.Heading>
+            <p>{showAlert}</p>
+          </Alert>
+        )}
         <br></br>
         <div style={{ fontFamily: "Times New Roman" }}>
           <h3>
@@ -175,7 +202,7 @@ const CreateGroup = () => {
         </div>
         <br></br>
 
-        <Form onSubmit={handleSubmit}>
+        <Form onSubmit={handleSubmit} noValidate validated={validated}>
           <Form.Group className="mb-3" controlId="formBasicGroupName">
             <Form.Label>
               <b>Group Name</b>
@@ -184,10 +211,11 @@ const CreateGroup = () => {
               type="text"
               name="groupName"
               placeholder="Enter group name"
+              required
             />
-            <Form.Text className="text-muted">
-              {/* Ensure group name has no blank spaces. */}
-            </Form.Text>
+            <Form.Control.Feedback type="invalid">
+              Please provide a group name
+            </Form.Control.Feedback>
           </Form.Group>
           <Form.Group className="mb-3" controlId="formBasicSubject">
             <Form.Label>
@@ -198,7 +226,11 @@ const CreateGroup = () => {
               name="subject"
               placeholder="MA1521"
               onChange={handleSubjectInput}
+              required
             />
+            <Form.Control.Feedback type="invalid">
+              Please provide a subject code
+            </Form.Control.Feedback>
           </Form.Group>
           <Form.Group className="mb-3" controlId="formBasicYear">
             <Form.Label>
@@ -224,7 +256,7 @@ const CreateGroup = () => {
               name="semester"
               onChange={handleSemesterInput}
             >
-              <option value="Select Semester">Select Semester</option>
+              {/* <option value="Select Semester">Select Semester</option> */}
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">Special Term 1</option>
@@ -236,7 +268,7 @@ const CreateGroup = () => {
               <b>Tutorial/Lab/Lecture</b>
             </Form.Label>
             <Form.Select aria-label="Default select example" name="tut">
-              <option value="Select class">Select class</option>
+              {/* <option value="Select class">Select class</option> */}
               <option value="Tut: N/A">N/A</option>
               {tut &&
                 tut.map((x) => (

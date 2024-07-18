@@ -1,6 +1,4 @@
-import React from "react";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
 import { Link, useNavigate } from "react-router-dom";
@@ -21,14 +19,14 @@ const Admin = () => {
   const banUserEvent = async (userToBeReported, reportId) => {
     try {
       // get email of user to be banned
-      let responseUserEmail = await protectedFetch(
+      const responseUserEmail = await protectedFetch(
         `/view/${userToBeReported}`,
         navigate,
       );
-      let userEmail = { email: responseUserEmail.user.email };
+      const userEmail = { email: responseUserEmail.user.email };
 
       // post email of banned users to database
-      let responseBan = await protectedFetch("/banUser", navigate, {
+      await protectedFetch("/banUser", navigate, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -36,6 +34,35 @@ const Admin = () => {
         body: JSON.stringify(userEmail),
       });
 
+      // delete all reports of reported user from database and update state of report list
+      // delete report from database & update state of report list
+      const responseDeleteAllLinkedReports = await protectedFetch(
+        `/deleteAllLinkedReports/${reportId}`,
+        navigate,
+        {
+          method: "DELETE",
+        },
+      );
+      if (responseDeleteAllLinkedReports.success === true) {
+        setData(
+          data.filter((report) => report.userToBeReported !== userToBeReported),
+        );
+      }
+      if (data.length === 0) {
+        setData(null);
+      }
+
+      // remove banned user from all groups
+      await protectedFetch(`/deleteUser/${userToBeReported}`, navigate, {
+        method: "DELETE",
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const ignoreReportEvent = async (reportId) => {
+    try {
       // delete report from database & update state of report list
       const responseDeleteReport = await protectedFetch(
         `/deleteReport/${reportId}`,
@@ -47,18 +74,9 @@ const Admin = () => {
       if (responseDeleteReport.success === true) {
         setData(data.filter((report) => report._id !== reportId));
       }
-      if (data.length == 0) {
+      if (data.length === 0) {
         setData(null);
       }
-
-      // remove banned user from all groups
-      const responseRemoveUser = await protectedFetch(
-        `/deleteUser/${userToBeReported}`,
-        navigate,
-        {
-          method: "DELETE",
-        },
-      );
     } catch (error) {
       console.error(error);
     }
@@ -147,7 +165,7 @@ const Admin = () => {
                       </div>
                     </Row>
                     <Row>
-                      <Col sm={10}>
+                      <Col sm={8}>
                         <div></div>
                       </Col>
                       <Col sm={2}>
@@ -158,6 +176,14 @@ const Admin = () => {
                           variant="danger"
                         >
                           Ban User
+                        </Button>
+                      </Col>
+                      <Col sm={2}>
+                        <Button
+                          onClick={() => ignoreReportEvent(x._id)}
+                          variant="warning"
+                        >
+                          Ignore Report
                         </Button>
                       </Col>
                     </Row>

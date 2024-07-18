@@ -10,7 +10,7 @@ const UserUpdate = () => {
   async function handleSubmit(e) {
     try {
       e.preventDefault();
-      const response = await protectedFetch(`/user/profile/update`, navigate, {
+      const response = await protectedFetch("/user/profile/update", navigate, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
