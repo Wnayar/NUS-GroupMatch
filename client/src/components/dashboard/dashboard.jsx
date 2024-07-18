@@ -84,6 +84,7 @@ const Dashboard = () => {
           <div className="text-center">
             <Oval stroke="	#2F4F4F" />
           </div>
+        )}
         {show && (
           <UserModal
             username={username}
@@ -109,45 +110,45 @@ const Dashboard = () => {
                     </u>
                   </Row>
 
-                <h5>
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      {x.year} Semester {x.sem}
-                    </div>
-                  </Row>
-                  <Row>
-                    <div style={{ fontFamily: "Times New Roman" }}>
-                      {x.tutDayTime}
-                    </div>
-                  </Row>
-                  <br></br>
-                  <Row>
-                    <div>
-                      {x.members.map((y) => (
-                        <div
-                          key={y}
-                          style={{
-                            color: "#BF40BF",
-                            fontFamily: "Times New Roman",
-                          }}
-                        >
-                          {x.members.indexOf(y) + 1}.
-                          <span
-                            role="button"
-                            onClick={handleShow}
-                            id={y}
+                  <h5>
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        {x.year} Semester {x.sem}
+                      </div>
+                    </Row>
+                    <Row>
+                      <div style={{ fontFamily: "Times New Roman" }}>
+                        {x.tutDayTime}
+                      </div>
+                    </Row>
+                    <br></br>
+                    <Row>
+                      <div>
+                        {x.members.map((y) => (
+                          <div
+                            key={y}
                             style={{
-                              color: "#008080",
+                              color: "#BF40BF",
                               fontFamily: "Times New Roman",
                             }}
                           >
-                            {y}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </Row>
-                </h5>
+                            {x.members.indexOf(y) + 1}.
+                            <span
+                              role="button"
+                              onClick={handleShow}
+                              id={y}
+                              style={{
+                                color: "#008080",
+                                fontFamily: "Times New Roman",
+                              }}
+                            >
+                              {y}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </Row>
+                  </h5>
 
                   <Row>
                     <Col sm={10}>
