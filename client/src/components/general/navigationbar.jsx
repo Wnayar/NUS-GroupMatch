@@ -39,6 +39,7 @@ const Navigationbar = () => {
       <Container>
         <Navbar.Brand as={Link} to={"/dashboard"}>
           <img
+            draggable="false"
             src="/logo.png"
             width="30"
             height="30"
@@ -77,6 +78,7 @@ const Navigationbar = () => {
           <NavDropdown
             title={
               <img
+                draggable="false"
                 src="/person-fill.svg"
                 alt="Bootstrap"
                 width="32"

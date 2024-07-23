@@ -2,6 +2,7 @@ import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import { useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
+import "./css/profileIcon.css";
 
 const ProfileIcon = (props) => {
   const user = props.user;
@@ -45,6 +46,8 @@ const ProfileIcon = (props) => {
   return (
     <Col>
       <Image
+        className="ProfileIcon"
+        draggable="false"
         role="button"
         id={props.icon}
         onClick={handleSubmit}

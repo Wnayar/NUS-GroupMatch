@@ -11,25 +11,26 @@ import "./css/userProfile.css";
 import Navigationbar from "../general/navigationbar";
 import ProfileUpdateForm from "./userUpdateForm";
 import Popover from "react-bootstrap/Popover";
-import ProfileIcon from "./profileIconUpdate";
+import ProfileIcon from "./profileIcon";
+import Footer from "../general/footer";
 
 const profileIconArr = [
-  "assistant.png",
   "astronaut.png",
   "businessman.png",
   "manager.png",
   "captain.png",
   "chef.png",
-  "concierge.png",
   "detective.png",
   "diver.png",
   "doctor.png",
+  "doctor-m.png",
   "engineer.png",
-  "firefighter.png",
-  "firefighter-f.png",
+  "gentleman.png",
   "nurse.png",
-  "policeman.png",
+  "scientist.png",
+  "journalist.png",
   "teacher.png",
+  "writer.png",
 ];
 
 const UserProfile = () => {
@@ -93,7 +94,7 @@ const UserProfile = () => {
   return (
     <div>
       <Navigationbar />
-      <Container fluid>
+      <Container draggable="false" fluid>
         {show && (
           <ProfileUpdateForm
             user={user}
@@ -105,7 +106,7 @@ const UserProfile = () => {
         <Row className="justify-content-center mt-5">
           <Col lg="4" xs="11" className="bg-white rounded pt-5">
             <Row className="justify-content-center">
-              <Col lg="2" xs="4">
+              <Col lg="2" xs="4" draggable="false">
                 <div>
                   <OverlayTrigger
                     rootClose
@@ -113,10 +114,14 @@ const UserProfile = () => {
                     overlay={
                       <Popover id="popover">
                         <Popover.Body>
-                          <Container fluid>
+                          <Container draggable="false" fluid>
                             {largerArr.map((subArr) => {
                               return (
-                                <Row className="mb-3" key={subArr[0]}>
+                                <Row
+                                  draggable="false"
+                                  className="mb-3"
+                                  key={subArr[0]}
+                                >
                                   {subArr.map((iconName) => {
                                     return (
                                       <ProfileIcon
@@ -137,6 +142,8 @@ const UserProfile = () => {
                     placement="bottom"
                   >
                     <Image
+                      id="profileIcon"
+                      title="Change Profile Icon"
                       role="button"
                       src={`/ProfileIcons/${user.profileIcon}`}
                       fluid
@@ -171,6 +178,7 @@ const UserProfile = () => {
             <Row className="mt-2">
               <Col className="d-flex justify-content-center">
                 <img
+                  draggable="false"
                   src="/envelope-fill.svg"
                   alt="Bootstrap"
                   width="25"
@@ -183,6 +191,7 @@ const UserProfile = () => {
             <Row className="mt-2">
               <Col className="d-flex justify-content-center">
                 <img
+                  draggable="false"
                   src="/telegram.svg"
                   alt="Bootstrap"
                   width="25"
@@ -214,6 +223,9 @@ const UserProfile = () => {
           </Col>
         </Row>
       </Container>
+      <div id="footer">
+        <Footer />
+      </div>
     </div>
   );
 };

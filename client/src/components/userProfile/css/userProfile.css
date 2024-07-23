@@ -5,7 +5,21 @@
 }
 
 #courseText {
-  text-align: center
+  text-align: center;
+}
+
+#footer {
+  position: absolute;
+  left: 10vw;
+  bottom: 0;
+}
+
+#profileIcon {
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
 }
 
 body{
