@@ -9,8 +9,20 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
 import { Oval } from "react-loading-icons";
+import UserModal from "../userProfile/userModal.jsx";
 
 const Admin = () => {
+  const [show, setShow] = useState(false);
+  const [username, setUsername] = useState("");
+
+  function handleShow(e) {
+    const username = e.currentTarget.id;
+    setUsername(username);
+    setShow(true);
+  }
+
+  const handleClose = () => setShow(false);
+
   const [data, setData] = useState(null);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
@@ -44,13 +56,22 @@ const Admin = () => {
         },
       );
       if (responseDeleteAllLinkedReports.success === true) {
-        setData(
-          data.filter((report) => report.userToBeReported !== userToBeReported),
+        const dataArrayReduced = data.filter(
+          (report) => report.userToBeReported !== userToBeReported,
         );
+        if (dataArrayReduced.length === 0) {
+          setData(null);
+        } else {
+          setData(
+            data.filter(
+              (report) => report.userToBeReported !== userToBeReported,
+            ),
+          );
+        }
       }
-      if (data.length === 0) {
-        setData(null);
-      }
+      // if (data.length === 0) {
+      //   setData(null);
+      // }
 
       // remove banned user from all groups
       await protectedFetch(`/deleteUser/${userToBeReported}`, navigate, {
@@ -72,11 +93,16 @@ const Admin = () => {
         },
       );
       if (responseDeleteReport.success === true) {
-        setData(data.filter((report) => report._id !== reportId));
+        const dataArray = data.filter((report) => report._id !== reportId);
+        if (dataArray.length === 0) {
+          setData(null);
+        } else {
+          setData(data.filter((report) => report._id !== reportId));
+        }
       }
-      if (data.length === 0) {
-        setData(null);
-      }
+      // if (data.length === 0) {
+      //   setData(null);
+      // }
     } catch (error) {
       console.error(error);
     }
@@ -86,7 +112,10 @@ const Admin = () => {
     const fetchData = async () => {
       try {
         const jsonData = await protectedFetch("/reports", navigate);
-        if (jsonData._id !== null) {
+        if (
+          jsonData._id !== null &&
+          JSON.stringify(jsonData) !== JSON.stringify(data)
+        ) {
           setData(jsonData);
         }
         setLoading(false);
@@ -95,7 +124,7 @@ const Admin = () => {
       }
     };
     fetchData();
-  }, []);
+  }, [data]);
 
   return (
     <div>
@@ -125,6 +154,13 @@ const Admin = () => {
             </ListGroup.Item>
           </ListGroup>
         )}
+        {show && (
+          <UserModal
+            username={username}
+            show={show}
+            handleClose={handleClose}
+          />
+        )}
         <ListGroup>
           {data &&
             data.map((x) => (
@@ -144,7 +180,7 @@ const Admin = () => {
                               <span>User Reported:</span>
                             </u>
                           </b>{" "}
-                          <Link
+                          {/* <Link
                             to={`/user/${x.userToBeReported}`}
                             style={{
                               textDecoration: "none",
@@ -153,7 +189,18 @@ const Admin = () => {
                             }}
                           >
                             {x.userToBeReported}
-                          </Link>
+                          </Link> */}
+                          <span
+                            role="button"
+                            onClick={handleShow}
+                            id={x.userToBeReported}
+                            style={{
+                              color: "#D2042D",
+                              fontFamily: "Times New Roman",
+                            }}
+                          >
+                            {x.userToBeReported}
+                          </span>
                         </div>
                       </h4>
                     </Row>
@@ -194,7 +241,7 @@ const Admin = () => {
                         }}
                       >
                         Reported By:{" "}
-                        <Link
+                        {/* <Link
                           to={`/user/${x.userReporting}`}
                           style={{
                             textDecoration: "none",
@@ -203,7 +250,18 @@ const Admin = () => {
                           }}
                         >
                           {x.userReporting}
-                        </Link>
+                        </Link> */}
+                        <span
+                          role="button"
+                          onClick={handleShow}
+                          id={x.userReporting}
+                          style={{
+                            color: "#008080",
+                            fontFamily: "Times New Roman",
+                          }}
+                        >
+                          {x.userReporting}
+                        </span>
                       </div>
                     </Row>
                   </h5>

@@ -59,17 +59,25 @@ const Navigationbar = () => {
           }}
         >
           <Nav className="me-auto">
-            <Nav.Link as={Link} to={"/dashboard"}>
+            <Nav.Link
+              as={Link}
+              to={"/dashboard"}
+              style={{ color: "#E8E8E8", textDecoration: "underline" }}
+            >
               My Groups
             </Nav.Link>
-            <Nav.Link as={Link} to={"/joingroup"}>
+            <Nav.Link as={Link} to={"/joingroup"} style={{ color: "#E8E8E8" }}>
               Join Group
             </Nav.Link>
-            <Nav.Link as={Link} to={"/creategroup"}>
+            <Nav.Link
+              as={Link}
+              to={"/creategroup"}
+              style={{ color: "#E8E8E8" }}
+            >
               Create Group
             </Nav.Link>
             {data && (
-              <Nav.Link as={Link} to={"/admin"}>
+              <Nav.Link as={Link} to={"/admin"} style={{ color: "#E8E8E8" }}>
                 Admin
               </Nav.Link>
             )}

@@ -128,11 +128,11 @@ const Dashboard = () => {
                           <div
                             key={y}
                             style={{
-                              color: "#BF40BF",
+                              color: "#008080",
                               fontFamily: "Times New Roman",
                             }}
                           >
-                            {x.members.indexOf(y) + 1}.
+                            {x.members.indexOf(y) + 1}.{" "}
                             <span
                               role="button"
                               onClick={handleShow}

@@ -11,9 +11,12 @@ import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
 import { Oval } from "react-loading-icons";
 import UserModal from "../userProfile/userModal.jsx";
+import Alert from "react-bootstrap/Alert";
 
 const JoinGroup = () => {
   const [validated, setValidated] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+  const [alertLoading, setAlertLoading] = useState(false);
 
   const [type, setType] = useState("Subject");
   const [data, setData] = useState(null);
@@ -31,6 +34,8 @@ const JoinGroup = () => {
   const handleClose = () => setShow(false);
   const joinClickEvent = async (groupName) => {
     try {
+      setShowAlert(false);
+      setAlertLoading(true);
       const response = await protectedFetch("/joinGroup", navigate, {
         method: "PATCH",
         headers: {
@@ -41,10 +46,17 @@ const JoinGroup = () => {
         }),
       });
       if (response.success === true) {
+        setAlertLoading(false);
+
         navigate("/dashboard");
       } else if (response.wrongInput) {
-        alert(response.wrongInput);
+        // alert(response.wrongInput);
+        setAlertLoading(false);
+
+        setShowAlert(response.wrongInput);
       } else {
+        setAlertLoading(false);
+
         throw response;
       }
     } catch (err) {
@@ -184,6 +196,17 @@ const JoinGroup = () => {
     <div>
       <Navigationbar />
       <Container>
+        {alertLoading && (
+          <div className="text-center">
+            <Oval stroke="	#2F4F4F" />
+          </div>
+        )}
+        {showAlert && (
+          <Alert variant="warning">
+            <Alert.Heading>Joining group was unsuccessful</Alert.Heading>
+            <p>{showAlert}</p>
+          </Alert>
+        )}
         <br></br>
         <div style={{ fontFamily: "Times New Roman" }}>
           <h3>

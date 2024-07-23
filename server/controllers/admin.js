@@ -2,6 +2,7 @@ import Report from "../schemas/userReportSchema.js";
 import Ban from "../schemas/userBanSchema.js";
 import Group from "../schemas/groupSchema.js";
 import UserCredential from "../schemas/userCredentialsSchema.js";
+import UserProfile from "../schemas/userProfileSchema.js";
 
 // get, shows all reports
 export async function reports(req, res) {
@@ -117,6 +118,11 @@ export async function deleteUser(req, res) {
 
     // delete user credentials
     await UserCredential.findOneAndDelete({
+      username: req.params.userName,
+    });
+
+    // delete user profile
+    await UserProfile.findOneAndDelete({
       username: req.params.userName,
     });
 

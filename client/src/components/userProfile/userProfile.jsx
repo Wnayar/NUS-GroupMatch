@@ -13,6 +13,7 @@ import * as formik from "formik";
 import { Field } from "formik";
 import "./userProfile.css";
 import Navigationbar from "../general/navigationbar";
+import Footer from "../general/footer";
 
 const UserProfile = () => {
   const [user, setUser] = useState({
@@ -151,6 +152,7 @@ const UserProfile = () => {
           </Col>
         </Row>
       </Container>
+      <Footer />
     </div>
   );
 };

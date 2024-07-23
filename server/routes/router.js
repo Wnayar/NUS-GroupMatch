@@ -60,7 +60,7 @@ router.post("/banUser", banUser);
 
 router.delete("/deleteReport/:reportId", deleteReport);
 
-router.delete("/deleteAllLinkedReports/:reportId", deleteReport);
+router.delete("/deleteAllLinkedReports/:reportId", deleteAllLinkedReports);
 
 router.delete("/deleteUser/:userName", deleteUser);
 

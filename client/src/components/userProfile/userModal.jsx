@@ -9,26 +9,63 @@ import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import "./userModal.css";
+import Alert from "react-bootstrap/Alert";
+import { Oval } from "react-loading-icons";
 
 const UserModal = (props) => {
   const handleClose = props.handleClose;
   const navigate = useNavigate();
   const [user, setUser] = useState("");
 
+  const [loading, setLoading] = useState(true);
+
   const [showReport, setShowReport] = useState(false);
-  const [showReportButton, setShowReportButton] = useState(true);
-  const handleCloseReport = () => setShowReport(false);
-  const handleShowReport = () => setShowReport(true);
+  const [showReportButton, setShowReportButton] = useState(false);
+  const handleCloseReport = () => {
+    setShowReport(false);
+    setShowAlertModal(false);
+    setValidated(false);
+  };
+  const handleShowReport = () => {
+    setShowReport(true);
+    setShowAlert(false);
+  };
+
+  const [validated, setValidated] = useState(false);
+  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
 
   async function handleReportSubmit(e) {
     try {
       e.preventDefault();
+      setShowAlert(false);
+
+      const form = e.currentTarget;
+
+      if (form.checkValidity() === false) {
+        e.stopPropagation();
+        setValidated(true);
+        return;
+      }
+
+      setValidated(true);
+
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
 
       // if reason field is blank
       if (!formDataObj.reason) {
-        alert("Reason cannot be empty");
+        setShowAlertModal("Reason cannot be empty");
+        // alert("Reason cannot be empty");
+        setValidated(false);
+        return;
+      }
+
+      // if reason field contains only spaces
+      if (formDataObj.reason.trim() == "") {
+        setShowAlertModal("Reason cannot be blank spaces");
+        // alert("Reason cannot be blank spaces");
+        setValidated(false);
         return;
       }
 
@@ -45,11 +82,12 @@ const UserModal = (props) => {
       });
 
       if (response.success) {
-        alert(response.message);
+        setShowAlert(response.message);
+        // alert(response.message);
       } else {
         throw response;
       }
-      handleClose();
+      // handleClose();
       handleCloseReport();
     } catch (err) {
       console.error(err.message);
@@ -60,6 +98,13 @@ const UserModal = (props) => {
 
     if (res.viewer === props.username) {
       setShowReportButton(false);
+    }
+
+    // hide report button if viewing admin account
+    else if (props.username === import.meta.env.VITE_ADMIN_USER) {
+      setShowReportButton(false);
+    } else {
+      setShowReportButton(true);
     }
 
     if (!user.username) {
@@ -74,6 +119,7 @@ const UserModal = (props) => {
         course: userFromServer.course,
         email: userFromServer.email,
       });
+      setLoading(false);
     } else if (res.errorMessage) {
       throw new Error(res.errorMessage);
     }
@@ -85,32 +131,57 @@ const UserModal = (props) => {
     } catch (err) {
       console.error(err);
     }
-  }, [navigate, user]);
+  }, [navigate, user, showAlertModal, showAlert]);
 
   return (
     <Modal size="sm" show={props.show} onHide={handleClose}>
       <Modal.Header closeButton>
         <Modal.Title>{props.username}</Modal.Title>
       </Modal.Header>
+      {loading && (
+        <div className="text-center">
+          <Oval stroke="	#2F4F4F" />
+        </div>
+      )}
+      {showAlert && (
+        <Alert variant="success">
+          <Alert.Heading>{showAlert}</Alert.Heading>
+          <p>
+            Report submitted: Thank you for helping to improve the NUS
+            GroupMatch community.
+          </p>
+        </Alert>
+      )}
       <Modal.Body id="modalBody">
         <Container>
           <Modal show={showReport} onHide={handleCloseReport} backdrop="static">
+            {showAlertModal && (
+              <Alert variant="danger">
+                <Alert.Heading>{showAlertModal}</Alert.Heading>
+                <p>Please ensure you have a valid reason.</p>
+              </Alert>
+            )}
             <Modal.Header closeButton>
               <Modal.Title>Report User</Modal.Title>
             </Modal.Header>
-            <Form onSubmit={handleReportSubmit}>
+            <Form
+              onSubmit={handleReportSubmit}
+              noValidate
+              validated={validated}
+            >
               <Modal.Body>
                 <Form.Group className="mb-3" controlId="reportUser">
-                  <Form.Label>Report</Form.Label>
+                  <Form.Label>Report User:</Form.Label>
                   <Form.Control type="text" disabled value={user.username} />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="reportReason">
-                  <Form.Label>Reason</Form.Label>
+                  <Form.Label>Reason:</Form.Label>
                   <Form.Control
                     as="textarea"
                     name="reason"
                     rows={3}
                     autoFocus
+                    required
                   />
                 </Form.Group>
               </Modal.Body>
@@ -124,6 +195,7 @@ const UserModal = (props) => {
               </Modal.Footer>
             </Form>
           </Modal>
+
           <Row>
             <Col xs="4" lg="5" className="d-flex justify-content-center">
               <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
