@@ -1,0 +1,31 @@
+#test {
+  border: solid white 2px;
+  border-radius: 10px;
+  background-color: red;
+}
+
+#courseText {
+  text-align: center
+}
+
+body{
+  background-color: whitesmoke
+}
+
+@media (width <= 520px) {
+  #popover {
+    max-width: 90%
+  }
+}
+
+@media (width > 1300px) {
+  #popover {
+    max-width: 20%
+  }
+}
+
+@media screen and (width < 1300px ) and (width > 480px) {
+  #popover {
+    max-width: 40%
+  }
+}

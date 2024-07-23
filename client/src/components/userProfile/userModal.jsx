@@ -8,7 +8,7 @@ import Image from "react-bootstrap/Image";
 import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import "./userModal.css";
+import "./css/userModal.css";
 
 const UserModal = (props) => {
   const handleClose = props.handleClose;
