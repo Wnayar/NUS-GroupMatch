@@ -8,6 +8,7 @@ import CreateGroup from "./components/group/creategroup.jsx";
 import "bootstrap/dist/css/bootstrap.min.css";
 import UserProfile from "./components/userProfile/userProfile.jsx";
 import Admin from "./components/admin/admin.jsx";
+import ChangePassword from "./components/authentication/changePassword.jsx";
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
             <Route path="/creategroup" element={<CreateGroup />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/user/profile" element={<UserProfile />} />
+            <Route path="/user/changepassword" element={<ChangePassword />} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>

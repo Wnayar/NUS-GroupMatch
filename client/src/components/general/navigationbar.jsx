@@ -91,6 +91,10 @@ const Navigationbar = () => {
               Profile ({profileName})
             </NavDropdown.Item>
             <NavDropdown.Divider />
+            <NavDropdown.Item as={Link} to={"/user/changepassword"}>
+              Change Password
+            </NavDropdown.Item>
+            <NavDropdown.Divider />
             <NavDropdown.Item onClick={auth.logOut}>Log out</NavDropdown.Item>
           </NavDropdown>
         </Navbar.Collapse>

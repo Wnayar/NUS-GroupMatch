@@ -3,6 +3,7 @@ import UserProfile from "../schemas/userProfileSchema.js";
 import { sessionizeUser } from "./helperFunctions.js";
 import { SESS_NAME } from "../sessionconfig.js";
 import Ban from "../schemas/userBanSchema.js";
+import bcrypt from "bcrypt";
 
 export async function login(req, res) {
   try {
@@ -116,6 +117,34 @@ export async function checkEmail(req, res) {
   } catch (err) {
     console.log(err);
     res.status(400).send(err);
+  }
+}
+
+export async function changePassword(req, res) {
+  try {
+    console.log(req.body);
+    const username = req.session.user.username;
+    const currPassword = req.body.currPassword;
+
+    let result = await UserCredential.findOne({ username });
+
+    if (result?.comparePasswords(currPassword)) {
+      console.log("resetting");
+      const salt = bcrypt.genSaltSync(10);
+      const newPassword = bcrypt.hashSync(req.body.newPassword, salt);
+      const newCredentials = {
+        $set: {
+          password: newPassword,
+        },
+      };
+      await UserCredential.updateOne({ username }, newCredentials);
+      res.send({ success: true });
+    } else {
+      res.status(401).send({ invalid: true });
+    }
+  } catch (err) {
+    console.log(err);
+    res.status(401).send({ errorMessage: err.message });
   }
 }
 
