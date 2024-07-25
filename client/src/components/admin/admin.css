@@ -1,0 +1,36 @@
+.header {
+    color:black;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.members {
+    color:#34568B;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.members:hover {
+    color:#1c2e4a;
+}
+
+.BanUserButton {
+    background-color:#BC243C !important;
+    border-color:#BC243C !important;
+}
+
+
+.BanUserButton:hover {
+    background-color: #961d2f !important;
+    border-color: #961d2f !important;
+}
+
+
+.IgnoreReportButton {
+    background-color:#34568B !important;
+    border-color:#34568B !important;
+}
+
+
+.IgnoreReportButton:hover {
+    background-color: #1c2e4a !important;
+    border-color: #1c2e4a !important;
+}

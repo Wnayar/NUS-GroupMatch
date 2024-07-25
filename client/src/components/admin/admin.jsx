@@ -1,3 +1,4 @@
+import "./admin.css";
 import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
@@ -10,8 +11,13 @@ import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
 import { Oval } from "react-loading-icons";
 import UserModal from "../userProfile/userModal.jsx";
+import Tab from 'react-bootstrap/Tab';
+import Tabs from 'react-bootstrap/Tabs';
+
 
 const Admin = () => {
+  const tab = "Admin";
+
   const [show, setShow] = useState(false);
   const [username, setUsername] = useState("");
 
@@ -128,31 +134,32 @@ const Admin = () => {
 
   return (
     <div>
-      <Navigationbar />
+      <Navigationbar  tab={tab}/>
       <Container>
         <br></br>
-        <div style={{ fontFamily: "Times New Roman" }} className="text-center">
+        {/* <div style={{ fontFamily: "Times New Roman" }} className="text-center">
           <h3>
             <b>User Reports</b>
           </h3>
-        </div>
+        </div> */}
+                <h4 className="header"><b>Admin</b></h4>
+                <div className="header"><h5>See how students are doing and handle reports!</h5></div>
         <br></br>
-        {loading && (
+
+            <Tabs
+      defaultActiveKey="overview"
+      id="uncontrolled-tab-example"
+      className="mb-3"
+    >
+      <Tab eventKey="overview" title="Overview">
+        stats
+      </Tab>
+      <Tab eventKey="userReports" title="User Reports">
+      <ListGroup>
+      {loading && (
           <div className="text-center">
             <Oval stroke="	#2F4F4F" />
           </div>
-        )}
-        {!data && !loading && (
-          <ListGroup>
-            {" "}
-            <ListGroup.Item variant="success" key="noReports">
-              {" "}
-              <div className="text-center">
-                {" "}
-                <h5>No Oustanding Reports</h5>{" "}
-              </div>{" "}
-            </ListGroup.Item>
-          </ListGroup>
         )}
         {show && (
           <UserModal
@@ -161,7 +168,20 @@ const Admin = () => {
             handleClose={handleClose}
           />
         )}
-        <ListGroup>
+      {!data && !loading && (
+          <ListGroup>
+          {" "}
+          <ListGroup.Item className="NoOutStandingReports" key="noGroups">
+            {" "}
+            <div className="text-center">
+              {" "}
+              <h5>No Outstanding Reports</h5>{" "}
+              
+
+            </div>
+          </ListGroup.Item>
+        </ListGroup>
+        )}
           {data &&
             data.map((x) => (
               <div key={x._id}>
@@ -194,10 +214,7 @@ const Admin = () => {
                             role="button"
                             onClick={handleShow}
                             id={x.userToBeReported}
-                            style={{
-                              color: "#D2042D",
-                              fontFamily: "Times New Roman",
-                            }}
+                            className="members"
                           >
                             {x.userToBeReported}
                           </span>
@@ -211,36 +228,14 @@ const Admin = () => {
                         <b>Reason:</b> {x.reason}
                       </div>
                     </Row>
-                    <Row>
-                      <Col sm={8}>
-                        <div></div>
-                      </Col>
-                      <Col sm={2}>
-                        <Button
-                          onClick={() =>
-                            banUserEvent(x.userToBeReported, x._id)
-                          }
-                          variant="danger"
-                        >
-                          Ban User
-                        </Button>
-                      </Col>
-                      <Col sm={2}>
-                        <Button
-                          onClick={() => ignoreReportEvent(x._id)}
-                          variant="warning"
-                        >
-                          Ignore Report
-                        </Button>
-                      </Col>
-                    </Row>
+   <br></br>
                     <Row>
                       <div
                         style={{
                           fontFamily: "Times New Roman",
                         }}
-                      >
-                        Reported By:{" "}
+                      ><b>
+                        Reported By:{" "}</b>
                         {/* <Link
                           to={`/user/${x.userReporting}`}
                           style={{
@@ -255,14 +250,34 @@ const Admin = () => {
                           role="button"
                           onClick={handleShow}
                           id={x.userReporting}
-                          style={{
-                            color: "#008080",
-                            fontFamily: "Times New Roman",
-                          }}
+                          className="members"
                         >
                           {x.userReporting}
                         </span>
                       </div>
+                    </Row>
+                    <Row>
+                      <Col xs={3} sm={5} md={7} lg={8}>
+                        <div></div>
+                      </Col>
+                      <Col xs={4} sm={3} md={2} lg={2}>
+                        <Button
+                          onClick={() =>
+                            banUserEvent(x.userToBeReported, x._id)
+                          }
+                          className="BanUserButton"
+                        >
+                          Ban User
+                        </Button>
+                      </Col>
+                      <Col xs={5} sm={4} md={3} lg={2}>
+                        <Button
+                          onClick={() => ignoreReportEvent(x._id)}
+                          className="IgnoreReportButton"
+                        >
+                          Ignore Report
+                        </Button>
+                      </Col>
                     </Row>
                   </h5>
                 </ListGroup.Item>
@@ -271,6 +286,15 @@ const Admin = () => {
             ))}
           <br></br>
         </ListGroup>
+      </Tab>
+      <Tab eventKey="feedback" title="Feedback">
+        this will be from feedback modal general feedback catgeory 
+      </Tab>
+      <Tab eventKey="bugs" title="Bugs">
+        this will 
+      </Tab>
+    </Tabs>
+
       </Container>
       <Footer />
     </div>

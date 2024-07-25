@@ -7,15 +7,42 @@ import protectedFetch from "../protectedFetch";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
-const Navigationbar = () => {
+const Navigationbar = (props) => {
+  const tab = props.tab;
+
   const auth = useAuth();
   const [data, setData] = useState(false);
   const [profileName, setProfileName] = useState("");
+
+  const unselectedTabDesign = { color: ""};
+  const [colorMyGroups, setColorMyGroups] = useState(unselectedTabDesign);
+  const [colorJoinGroup, setColorJoinGroup] = useState(unselectedTabDesign);
+  const [colorCreateGroup, setColorCreateGroup] = useState(unselectedTabDesign);
+  const [colorAdmin, setColorAdmin] = useState(unselectedTabDesign);
+  
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // show current tab on navigation bar 
+        const selectedTabDesign = { color: "#E8E8E8"};
+        switch(tab) {
+          case "My Groups":
+            setColorMyGroups(selectedTabDesign);
+            break;
+          case "Join Group":
+            setColorJoinGroup(selectedTabDesign);
+            break;
+          case "Create Group":
+            setColorCreateGroup(selectedTabDesign);
+            break;
+          case "Admin":
+            setColorAdmin(selectedTabDesign);
+            break;
+        }
+
+
         // admin route is a placeholder to access middleware it returns before accessing the router
         const jsonData = await protectedFetch("/admin", navigate);
         if (jsonData.admin) {
@@ -62,22 +89,23 @@ const Navigationbar = () => {
             <Nav.Link
               as={Link}
               to={"/dashboard"}
-              style={{ color: "#E8E8E8", textDecoration: "underline" }}
+              style= {colorMyGroups}
             >
               My Groups
             </Nav.Link>
-            <Nav.Link as={Link} to={"/joingroup"} style={{ color: "#E8E8E8" }}>
+            <Nav.Link as={Link} to={"/joingroup"} style={ colorJoinGroup }>
               Join Group
             </Nav.Link>
             <Nav.Link
               as={Link}
               to={"/creategroup"}
-              style={{ color: "#E8E8E8" }}
+              style={ colorCreateGroup }
             >
               Create Group
             </Nav.Link>
+
             {data && (
-              <Nav.Link as={Link} to={"/admin"} style={{ color: "#E8E8E8" }}>
+              <Nav.Link as={Link} to={"/admin"} style={colorAdmin }>
                 Admin
               </Nav.Link>
             )}

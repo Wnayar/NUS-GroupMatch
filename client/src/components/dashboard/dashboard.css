@@ -1,0 +1,53 @@
+.header {
+    color:black;
+    font-family: 'Times New Roman', Times, serif;
+
+}
+
+.generalTheme {
+    color:#34568B;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.members {
+    color:#34568B;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.members:hover {
+    color:#1c2e4a;
+}
+
+.leaveButton {
+    background-color:#BC243C !important;
+    border-color:#BC243C !important;
+}
+
+
+.leaveButton:hover {
+    background-color: #961d2f !important;
+    border-color: #961d2f !important;
+}
+
+.JoinAGroupRedirectButton {
+    background-color:#34568B !important;
+    border-color:#34568B !important;
+}
+
+
+.JoinAGroupRedirectButton:hover {
+    background-color: #1c2e4a !important;
+    border-color: #1c2e4a !important;
+}
+
+
+.CreateAGroupRedirectButton {
+    background-color:#34568B !important;
+    border-color:#34568B !important;
+}
+
+
+.CreateAGroupRedirectButton:hover {
+    background-color: #1c2e4a !important;
+    border-color: #1c2e4a !important;
+}

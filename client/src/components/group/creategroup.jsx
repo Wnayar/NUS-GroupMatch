@@ -1,3 +1,4 @@
+import "./creategroup.css";
 import { useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 import Navigationbar from "../general/navigationbar";
@@ -7,8 +8,11 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useEffect, useState } from "react";
 import Alert from "react-bootstrap/Alert";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
 
 const CreateGroup = () => {
+  const tab = "Create Group";
   const [validated, setValidated] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
 
@@ -186,7 +190,7 @@ const CreateGroup = () => {
 
   return (
     <div>
-      <Navigationbar />
+      <Navigationbar tab={tab}/>
       <Container>
         {showAlert && (
           <Alert variant="warning" dismissible>
@@ -195,14 +199,19 @@ const CreateGroup = () => {
           </Alert>
         )}
         <br></br>
-        <div style={{ fontFamily: "Times New Roman" }}>
+        <h4 className="header"><b>Create Group</b></h4>
+        <div className="header"><h5>Create your group and other students will join!</h5></div>
+        {/* <div style={{ fontFamily: "Times New Roman" }}>
           <h3>
             <b>Create Group</b>
           </h3>
-        </div>
+        </div> */}
         <br></br>
 
         <Form onSubmit={handleSubmit} noValidate validated={validated}>
+        <Row>
+        <Col lg={3}></Col>
+        <Col lg={6} >
           <Form.Group className="mb-3" controlId="formBasicGroupName">
             <Form.Label>
               <b>Group Name</b>
@@ -217,6 +226,12 @@ const CreateGroup = () => {
               Please provide a group name
             </Form.Control.Feedback>
           </Form.Group>
+          </Col>
+          <Col lg={3}></Col>
+          </Row>
+          <Row>
+        <Col lg={3}></Col>
+        <Col lg={6} >
           <Form.Group className="mb-3" controlId="formBasicSubject">
             <Form.Label>
               <b>Subject</b>
@@ -232,6 +247,12 @@ const CreateGroup = () => {
               Please provide a subject code
             </Form.Control.Feedback>
           </Form.Group>
+          </Col>
+          <Col lg={3}></Col>
+          </Row>
+          <Row>
+        <Col lg={3}></Col>
+        <Col lg={6} >
           <Form.Group className="mb-3" controlId="formBasicYear">
             <Form.Label>
               <b>Academic Year</b>
@@ -247,6 +268,12 @@ const CreateGroup = () => {
               {/* 2024-2025 tutorial data will be available from 9th July 2024. */}
             </Form.Text>
           </Form.Group>
+          </Col>
+          <Col lg={3}></Col>
+          </Row>
+          <Row>
+        <Col lg={3}></Col>
+        <Col lg={6} >
           <Form.Group className="mb-3" controlId="formBasicSem">
             <Form.Label>
               <b>Semester</b>
@@ -263,6 +290,12 @@ const CreateGroup = () => {
               <option value="4">Special Term 2</option>
             </Form.Select>
           </Form.Group>
+          </Col>
+          <Col lg={3}></Col>
+          </Row>
+          <Row>
+        <Col lg={3}></Col>
+        <Col lg={6} >
           <Form.Group className="mb-3" controlId="forormBasicTut">
             <Form.Label>
               <b>Tutorial/Lab/Lecture</b>
@@ -304,9 +337,12 @@ const CreateGroup = () => {
                 ))}
             </Form.Select>
             <Form.Text className="text-muted">
-              Class data only avaible for NUS subjects.
+              Class data is only available for NUS subjects.
             </Form.Text>
           </Form.Group>
+          </Col>
+          <Col lg={3}></Col>
+          </Row>
           <br></br>
           <div className="text-center">
             <Button type="submit" variant="success">

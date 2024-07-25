@@ -1,3 +1,5 @@
+import "./dashboard.css";
+
 import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
@@ -12,6 +14,8 @@ import { Oval } from "react-loading-icons";
 import UserModal from "../userProfile/userModal.jsx";
 
 const Dashboard = () => {
+  const tab = "My Groups";
+
   const [show, setShow] = useState(false);
   const [username, setUsername] = useState("");
 
@@ -27,6 +31,7 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const leaveClickEvent = async (groupName, numberOfMembers) => {
+    try{
     if (numberOfMembers === 1) {
       const response = await protectedFetch(
         `/deleteGroup/${groupName}`,
@@ -35,9 +40,15 @@ const Dashboard = () => {
           method: "DELETE",
         },
       );
-      if (response.success === true) {
-        setData(data.filter((group) => group.groupName !== groupName));
+      const dataArray = data.filter((group) => group.groupName !== groupName);
+      if (response.success === true && dataArray.length === 0) {
+        setData(null);
       }
+      else if (response.success === true) {
+        setData(data.filter((group) => group.groupName !== groupName));
+      } else {
+        throw response
+      }   
     } else {
       const response = await protectedFetch("/leaveGroup", navigate, {
         method: "PATCH",
@@ -48,9 +59,18 @@ const Dashboard = () => {
           groupName,
         }),
       });
-      if (response.success === true) {
-        setData(data.filter((group) => group.groupName !== groupName));
+      const dataArray = data.filter((group) => group.groupName !== groupName);
+      if (response.success === true && dataArray.length === 0) {
+        setData(null);
       }
+      else if (response.success === true) {
+        setData(data.filter((group) => group.groupName !== groupName));
+      } else {
+        throw response
+      }   
+    }
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -58,7 +78,8 @@ const Dashboard = () => {
     const fetchData = async () => {
       try {
         const jsonData = await protectedFetch("/showMyGroups", navigate);
-        if (jsonData._id !== null) {
+        if (jsonData._id !== null &&
+          JSON.stringify(jsonData) !== JSON.stringify(data)) {
           setData(jsonData);
         }
         setLoading(false);
@@ -67,24 +88,38 @@ const Dashboard = () => {
       }
     };
     fetchData();
-  }, []);
+  }, [data]);
 
   return (
     <div>
-      <Navigationbar />
+      <Navigationbar tab={tab}/>
       <Container>
+        
         <br></br>
-        <div style={{ fontFamily: "Times New Roman" }} className="text-center">
+        <h4 className="header"><b>My Groups</b></h4>
+        <div className="header"><h5>View your groups and contact your groupmates!</h5></div>
+        {/* <div style={{ fontFamily: "Times New Roman" }} className="text-center">
           <h3>
             <b>My Groups</b>
           </h3>
-        </div>
+        </div> */}
         <br></br>
         {loading && (
           <div className="text-center">
             <Oval stroke="	#2F4F4F" />
           </div>
         )}
+        {!data && !loading && ( <ListGroup>
+            {" "}
+            <ListGroup.Item className="NoGroupsFound" key="noGroups">
+              {" "}
+              <div className="text-center">
+                {" "}
+                <h5>You are not in a Group</h5>{" "}
+              </div>
+            </ListGroup.Item>
+            <br></br>
+          </ListGroup>)}
         {show && (
           <UserModal
             username={username}
@@ -98,7 +133,8 @@ const Dashboard = () => {
               <div key={x._id}>
                 <ListGroup.Item variant="light">
                   <Row
-                    style={{ color: "#008080", fontFamily: "Times New Roman" }}
+                    style={{ color: "#34568B", fontFamily: "Times New Roman" }}
+                    className="generalTheme"
                   >
                     <u>
                       <h4>
@@ -127,20 +163,25 @@ const Dashboard = () => {
                         {x.members.map((y) => (
                           <div
                             key={y}
-                            style={{
-                              color: "#008080",
-                              fontFamily: "Times New Roman",
-                            }}
+                            // style={{
+                            //   color: "#34568B",
+                            //   fontFamily: "Times New Roman",
+                            // }}
+                            className="generalTheme"
+                        
                           >
                             {x.members.indexOf(y) + 1}.{" "}
                             <span
                               role="button"
                               onClick={handleShow}
                               id={y}
-                              style={{
-                                color: "#008080",
-                                fontFamily: "Times New Roman",
-                              }}
+                       
+                              // style={{
+                              //   color: "#008080",
+                              //   fontFamily: "Times New Roman",
+                              // }}
+                              className="members"
+                    
                             >
                               {y}
                             </span>
@@ -151,15 +192,19 @@ const Dashboard = () => {
                   </h5>
 
                   <Row>
-                    <Col sm={10}>
+                    <Col xs={9} lg={10}>
                       <div></div>
                     </Col>
-                    <Col sm={2}>
+                    <Col xs={1} lg={2}>
                       <Button
                         onClick={() =>
                           leaveClickEvent(x.groupName, x.members.length)
                         }
-                        variant="danger"
+                        className="leaveButton"
+                        // style={ 
+                        //   { backgroundColor: "#FF1493",  
+                        //     borderColor: "#FF1493" }}
+                        // variant="danger"
                       >
                         Leave
                       </Button>
@@ -171,13 +216,19 @@ const Dashboard = () => {
             ))}
           <br></br>
         </ListGroup>
+     
         <div className="text-center">
-          <Link to="/joingroup">
-            <button type="button" className="btn btn-success">
-              Join Groups
-            </button>
-          </Link>
-        </div>
+            <Link to="/joingroup">
+                <Button type="button" className="JoinAGroupRedirectButton">
+                Join Groups
+                </Button>
+              </Link> &nbsp;&nbsp;&nbsp;&nbsp;
+                <Link to="/creategroup">
+                <Button type="button" className="CreateAGroupRedirectButton">
+                Create A Group
+                </Button>
+              </Link>
+            </div>
       </Container>
       <Footer />
     </div>

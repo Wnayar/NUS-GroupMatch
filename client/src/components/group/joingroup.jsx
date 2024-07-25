@@ -1,3 +1,5 @@
+import "./joingroup.css";
+import "../dashboard/dashboard.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
@@ -14,6 +16,7 @@ import UserModal from "../userProfile/userModal.jsx";
 import Alert from "react-bootstrap/Alert";
 
 const JoinGroup = () => {
+  const tab = "Join Group";
   const [validated, setValidated] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [alertLoading, setAlertLoading] = useState(false);
@@ -194,7 +197,7 @@ const JoinGroup = () => {
 
   return (
     <div>
-      <Navigationbar />
+      <Navigationbar tab={tab}/>
       <Container>
         {alertLoading && (
           <div className="text-center">
@@ -208,11 +211,13 @@ const JoinGroup = () => {
           </Alert>
         )}
         <br></br>
-        <div style={{ fontFamily: "Times New Roman" }}>
+        <h4 className="header"><b>Join Group</b></h4>
+        <div className="header"><h5>Search and join your desired groups!</h5></div>
+        {/* <div style={{ fontFamily: "Times New Roman" }}>
           <h3>
             <b>Join Group</b>
           </h3>
-        </div>
+        </div> */}
         <br></br>
         {show && (
           <UserModal
@@ -223,18 +228,20 @@ const JoinGroup = () => {
         )}
         <Form onSubmit={handleSubmit} noValidate validated={validated}>
           <Row className="align-items-center">
-            <Col xs="auto" className="my-1">
+            <Col lg={3}></Col>
+            <Col xs={4} lg={2} >
               <Form.Group as={Col} controlId="searchCriteria">
                 <Form.Select
                   value={type}
                   onChange={(e) => setType(e.currentTarget.value)}
+                  
                 >
                   <option value="Subject">Subject</option>
                   <option value="Group Name">Group Name</option>
                 </Form.Select>
               </Form.Group>
             </Col>
-            <Col xs="auto" className="my-1">
+            <Col xs={5} lg={3}>
               <Form.Group
                 as={Col}
                 controlId="searchInput"
@@ -251,13 +258,14 @@ const JoinGroup = () => {
                 </Form.Control.Feedback>
               </Form.Group>
             </Col>
-            <Col xs="auto" className="my-1">
+            <Col xs={1}>
               <Button type="submit" variant="success">
                 Search
               </Button>
             </Col>
+            <Col lg={3}></Col>
           </Row>
-        </Form>
+        </Form> 
         <br></br>
         <br></br>
         {loading && (
@@ -266,34 +274,37 @@ const JoinGroup = () => {
           </div>
         )}
         {!data && !loading && validated && (
+           <div className="text-center">
           <ListGroup>
             {" "}
-            <ListGroup.Item variant="primary" key="noGroups">
+            <ListGroup.Item className="NoGroupsFound" key="noGroups">
               {" "}
               <div className="text-center">
                 {" "}
                 <h5>No Groups Found</h5>{" "}
-              </div>{" "}
+                
+
+              </div>
             </ListGroup.Item>
-            <div className="text-center">
-              {" "}
-              <br></br>
-              <br></br>
-              <Link to="/creategroup">
-                <button type="button" className="btn btn-success">
-                  Create A Group
-                </button>
-              </Link>
-            </div>
           </ListGroup>
+          <br></br>
+         
+          <Link to="/creategroup">
+                  <Button type="button" className="CreateAGroupButton">
+                    Create A Group
+                  </Button>
+                </Link>
+                
+                </div>
         )}
-        <ListGroup>
+        <ListGroup> 
           {data &&
             data.map((x) => (
               <div key={x._id}>
                 <ListGroup.Item variant="light" key={x._id}>
                   <Row
-                    style={{ color: "#008080", fontFamily: "Times New Roman" }}
+                    // style={{ color: "#008080", fontFamily: "Times New Roman" }}
+                      className="generalTheme"
                   >
                     <u>
                       <h4>
@@ -322,21 +333,23 @@ const JoinGroup = () => {
                         {x.members.map((y) => (
                           <div
                             key={y}
-                            style={{
-                              color: "#008080",
-                              fontFamily: "Times New Roman",
-                            }}
+                            // style={{
+                            //   color: "#008080",
+                            //   fontFamily: "Times New Roman",
+                            // }}
+                            className="generalTheme"
                           >
-                            {x.members.indexOf(y) + 1}.
+                            {x.members.indexOf(y) + 1}.{" "}
                             <span
                               role="button"
                               onClick={handleShow}
                               id={y}
-                              style={{
-                                textDecoration: "none",
-                                color: "#008080",
-                                fontFamily: "Times New Roman",
-                              }}
+                              // style={{
+                              //   textDecoration: "none",
+                              //   color: "#008080",
+                              //   fontFamily: "Times New Roman",
+                              // }}
+                               className="members"
                             >
                               {y}
                             </span>
@@ -346,10 +359,10 @@ const JoinGroup = () => {
                     </Row>
                   </h5>
                   <Row>
-                    <Col sm={10}>
+                    <Col xs={9} lg={10}>
                       <div></div>
                     </Col>
-                    <Col sm={2}>
+                    <Col xs={1} lg={2}>
                       <Button
                         onClick={() => joinClickEvent(x.groupName)}
                         variant="success"
