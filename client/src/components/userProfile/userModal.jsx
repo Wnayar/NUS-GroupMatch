@@ -155,15 +155,15 @@ const UserModal = (props) => {
       <Modal.Body id="modalBody">
         <Container>
           <Modal show={showReport} onHide={handleCloseReport} backdrop="static">
+            <Modal.Header closeButton>
+              <Modal.Title>Report User</Modal.Title>
+            </Modal.Header>
             {showAlertModal && (
-              <Alert variant="danger">
+              <Alert variant="warning">
                 <Alert.Heading>{showAlertModal}</Alert.Heading>
                 <p>Please ensure you have a valid reason.</p>
               </Alert>
             )}
-            <Modal.Header closeButton>
-              <Modal.Title>Report User</Modal.Title>
-            </Modal.Header>
             <Form
               onSubmit={handleReportSubmit}
               noValidate

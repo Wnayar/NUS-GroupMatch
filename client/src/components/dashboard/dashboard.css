@@ -1,53 +1,48 @@
 .header {
-    color:black;
-    font-family: 'Times New Roman', Times, serif;
-
+  color: black;
+  font-family: "Times New Roman", Times, serif;
 }
 
 .generalTheme {
-    color:#34568B;
-    font-family: 'Times New Roman', Times, serif;
+  color: #34568b;
+  font-family: "Times New Roman", Times, serif;
 }
 
 .members {
-    color:#34568B;
-    font-family: 'Times New Roman', Times, serif;
+  color: #34568b;
+  font-family: "Times New Roman", Times, serif;
 }
 
 .members:hover {
-    color:#1c2e4a;
+  color: #1c2e4a;
 }
 
 .leaveButton {
-    background-color:#BC243C !important;
-    border-color:#BC243C !important;
+  background-color: #bc243c !important;
+  border-color: #bc243c !important;
 }
 
-
 .leaveButton:hover {
-    background-color: #961d2f !important;
-    border-color: #961d2f !important;
+  background-color: #961d2f !important;
+  border-color: #961d2f !important;
 }
 
 .JoinAGroupRedirectButton {
-    background-color:#34568B !important;
-    border-color:#34568B !important;
+  background-color: #34568b !important;
+  border-color: #34568b !important;
 }
-
 
 .JoinAGroupRedirectButton:hover {
-    background-color: #1c2e4a !important;
-    border-color: #1c2e4a !important;
+  background-color: #1c2e4a !important;
+  border-color: #1c2e4a !important;
 }
-
 
 .CreateAGroupRedirectButton {
-    background-color:#34568B !important;
-    border-color:#34568B !important;
+  background-color: #34568b !important;
+  border-color: #34568b !important;
 }
 
-
 .CreateAGroupRedirectButton:hover {
-    background-color: #1c2e4a !important;
-    border-color: #1c2e4a !important;
+  background-color: #1c2e4a !important;
+  border-color: #1c2e4a !important;
 }

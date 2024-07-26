@@ -14,20 +14,20 @@ const Navigationbar = (props) => {
   const [data, setData] = useState(false);
   const [profileName, setProfileName] = useState("");
 
-  const unselectedTabDesign = { color: ""};
+  const unselectedTabDesign = { color: "" };
   const [colorMyGroups, setColorMyGroups] = useState(unselectedTabDesign);
   const [colorJoinGroup, setColorJoinGroup] = useState(unselectedTabDesign);
   const [colorCreateGroup, setColorCreateGroup] = useState(unselectedTabDesign);
   const [colorAdmin, setColorAdmin] = useState(unselectedTabDesign);
-  
+
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // show current tab on navigation bar 
-        const selectedTabDesign = { color: "#E8E8E8"};
-        switch(tab) {
+        // show current tab on navigation bar
+        const selectedTabDesign = { color: "#E8E8E8" };
+        switch (tab) {
           case "My Groups":
             setColorMyGroups(selectedTabDesign);
             break;
@@ -41,7 +41,6 @@ const Navigationbar = (props) => {
             setColorAdmin(selectedTabDesign);
             break;
         }
-
 
         // admin route is a placeholder to access middleware it returns before accessing the router
         const jsonData = await protectedFetch("/admin", navigate);
@@ -86,26 +85,18 @@ const Navigationbar = (props) => {
           }}
         >
           <Nav className="me-auto">
-            <Nav.Link
-              as={Link}
-              to={"/dashboard"}
-              style= {colorMyGroups}
-            >
+            <Nav.Link as={Link} to={"/dashboard"} style={colorMyGroups}>
               My Groups
             </Nav.Link>
-            <Nav.Link as={Link} to={"/joingroup"} style={ colorJoinGroup }>
+            <Nav.Link as={Link} to={"/joingroup"} style={colorJoinGroup}>
               Join Group
             </Nav.Link>
-            <Nav.Link
-              as={Link}
-              to={"/creategroup"}
-              style={ colorCreateGroup }
-            >
+            <Nav.Link as={Link} to={"/creategroup"} style={colorCreateGroup}>
               Create Group
             </Nav.Link>
 
             {data && (
-              <Nav.Link as={Link} to={"/admin"} style={colorAdmin }>
+              <Nav.Link as={Link} to={"/admin"} style={colorAdmin}>
                 Admin
               </Nav.Link>
             )}

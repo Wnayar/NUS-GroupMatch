@@ -1,5 +1,4 @@
 import "./dashboard.css";
-
 import { useEffect, useState } from "react";
 import Navigationbar from "../general/navigationbar";
 import Footer from "../general/footer";
@@ -31,44 +30,42 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const leaveClickEvent = async (groupName, numberOfMembers) => {
-    try{
-    if (numberOfMembers === 1) {
-      const response = await protectedFetch(
-        `/deleteGroup/${groupName}`,
-        navigate,
-        {
-          method: "DELETE",
-        },
-      );
-      const dataArray = data.filter((group) => group.groupName !== groupName);
-      if (response.success === true && dataArray.length === 0) {
-        setData(null);
-      }
-      else if (response.success === true) {
-        setData(data.filter((group) => group.groupName !== groupName));
+    try {
+      if (numberOfMembers === 1) {
+        const response = await protectedFetch(
+          `/deleteGroup/${groupName}`,
+          navigate,
+          {
+            method: "DELETE",
+          },
+        );
+        const dataArray = data.filter((group) => group.groupName !== groupName);
+        if (response.success === true && dataArray.length === 0) {
+          setData(null);
+        } else if (response.success === true) {
+          setData(data.filter((group) => group.groupName !== groupName));
+        } else {
+          throw response;
+        }
       } else {
-        throw response
-      }   
-    } else {
-      const response = await protectedFetch("/leaveGroup", navigate, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          groupName,
-        }),
-      });
-      const dataArray = data.filter((group) => group.groupName !== groupName);
-      if (response.success === true && dataArray.length === 0) {
-        setData(null);
+        const response = await protectedFetch("/leaveGroup", navigate, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            groupName,
+          }),
+        });
+        const dataArray = data.filter((group) => group.groupName !== groupName);
+        if (response.success === true && dataArray.length === 0) {
+          setData(null);
+        } else if (response.success === true) {
+          setData(data.filter((group) => group.groupName !== groupName));
+        } else {
+          throw response;
+        }
       }
-      else if (response.success === true) {
-        setData(data.filter((group) => group.groupName !== groupName));
-      } else {
-        throw response
-      }   
-    }
     } catch (error) {
       console.error(error);
     }
@@ -78,8 +75,10 @@ const Dashboard = () => {
     const fetchData = async () => {
       try {
         const jsonData = await protectedFetch("/showMyGroups", navigate);
-        if (jsonData._id !== null &&
-          JSON.stringify(jsonData) !== JSON.stringify(data)) {
+        if (
+          jsonData._id !== null &&
+          JSON.stringify(jsonData) !== JSON.stringify(data)
+        ) {
           setData(jsonData);
         }
         setLoading(false);
@@ -92,12 +91,15 @@ const Dashboard = () => {
 
   return (
     <div>
-      <Navigationbar tab={tab}/>
+      <Navigationbar tab={tab} />
       <Container>
-        
         <br></br>
-        <h4 className="header"><b>My Groups</b></h4>
-        <div className="header"><h5>View your groups and contact your groupmates!</h5></div>
+        <h4 className="header">
+          <b>My Groups</b>
+        </h4>
+        <div className="header">
+          <h5>View your groups and contact your groupmates!</h5>
+        </div>
         {/* <div style={{ fontFamily: "Times New Roman" }} className="text-center">
           <h3>
             <b>My Groups</b>
@@ -109,7 +111,8 @@ const Dashboard = () => {
             <Oval stroke="	#2F4F4F" />
           </div>
         )}
-        {!data && !loading && ( <ListGroup>
+        {!data && !loading && (
+          <ListGroup>
             {" "}
             <ListGroup.Item className="NoGroupsFound" key="noGroups">
               {" "}
@@ -119,7 +122,8 @@ const Dashboard = () => {
               </div>
             </ListGroup.Item>
             <br></br>
-          </ListGroup>)}
+          </ListGroup>
+        )}
         {show && (
           <UserModal
             username={username}
@@ -168,20 +172,17 @@ const Dashboard = () => {
                             //   fontFamily: "Times New Roman",
                             // }}
                             className="generalTheme"
-                        
                           >
                             {x.members.indexOf(y) + 1}.{" "}
                             <span
                               role="button"
                               onClick={handleShow}
                               id={y}
-                       
                               // style={{
                               //   color: "#008080",
                               //   fontFamily: "Times New Roman",
                               // }}
                               className="members"
-                    
                             >
                               {y}
                             </span>
@@ -201,8 +202,8 @@ const Dashboard = () => {
                           leaveClickEvent(x.groupName, x.members.length)
                         }
                         className="leaveButton"
-                        // style={ 
-                        //   { backgroundColor: "#FF1493",  
+                        // style={
+                        //   { backgroundColor: "#FF1493",
                         //     borderColor: "#FF1493" }}
                         // variant="danger"
                       >
@@ -216,19 +217,20 @@ const Dashboard = () => {
             ))}
           <br></br>
         </ListGroup>
-     
+
         <div className="text-center">
-            <Link to="/joingroup">
-                <Button type="button" className="JoinAGroupRedirectButton">
-                Join Groups
-                </Button>
-              </Link> &nbsp;&nbsp;&nbsp;&nbsp;
-                <Link to="/creategroup">
-                <Button type="button" className="CreateAGroupRedirectButton">
-                Create A Group
-                </Button>
-              </Link>
-            </div>
+          <Link to="/joingroup">
+            <Button type="button" className="JoinAGroupRedirectButton">
+              Join Groups
+            </Button>
+          </Link>{" "}
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <Link to="/creategroup">
+            <Button type="button" className="CreateAGroupRedirectButton">
+              Create A Group
+            </Button>
+          </Link>
+        </div>
       </Container>
       <Footer />
     </div>

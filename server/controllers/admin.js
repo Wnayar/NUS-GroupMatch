@@ -3,11 +3,45 @@ import Ban from "../schemas/userBanSchema.js";
 import Group from "../schemas/groupSchema.js";
 import UserCredential from "../schemas/userCredentialsSchema.js";
 import UserProfile from "../schemas/userProfileSchema.js";
+import Bug from "../schemas/BugsFoundSchema.js";
+import GeneralImprovement from "../schemas/GeneralImprovementsSchema.js";
 
 // get, shows all reports
 export async function reports(req, res) {
   try {
     const result = await Report.find();
+
+    if (result.length === 0) {
+      res.send({ _id: null });
+      return;
+    }
+    res.send(result).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// get, show all generalImprovements feedback
+export async function generalImprovements(req, res) {
+  try {
+    const result = await GeneralImprovement.find();
+
+    if (result.length === 0) {
+      res.send({ _id: null });
+      return;
+    }
+    res.send(result).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// get, show all bugs feedback
+export async function bugs(req, res) {
+  try {
+    const result = await Bug.find();
 
     if (result.length === 0) {
       res.send({ _id: null });
@@ -35,6 +69,48 @@ export async function banUser(req, res) {
     res
       .send({ success: true, message: "Successfully banned user" })
       .status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// del, remove generalImprovement feedback by dismiss
+export async function deleteGeneralImprovement(req, res) {
+  try {
+    const reportToDelete = {
+      _id: req.params.reportId,
+    };
+
+    const target = await GeneralImprovement.findOne(reportToDelete);
+    if (target === null) {
+      res.send({ message: "report does not exist" });
+      return;
+    }
+
+    await GeneralImprovement.findOneAndDelete(reportToDelete);
+    res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// del, remove bug feedback by dismiss
+export async function deleteBug(req, res) {
+  try {
+    const reportToDelete = {
+      _id: req.params.reportId,
+    };
+
+    const target = await Bug.findOne(reportToDelete);
+    if (target === null) {
+      res.send({ message: "report does not exist" });
+      return;
+    }
+
+    await Bug.findOneAndDelete(reportToDelete);
+    res.send({ success: true }).status(200);
   } catch (err) {
     console.log(err);
     res.status(500).send({ errorMessage: err });

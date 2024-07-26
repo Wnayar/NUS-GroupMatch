@@ -53,7 +53,6 @@ const JoinGroup = () => {
 
         navigate("/dashboard");
       } else if (response.wrongInput) {
-        // alert(response.wrongInput);
         setAlertLoading(false);
 
         setShowAlert(response.wrongInput);
@@ -93,7 +92,6 @@ const JoinGroup = () => {
         if (!response.message) {
           setData(response);
         } else if (response.message) {
-          // alert(response.message);
           setData(null);
         } else {
           throw response;
@@ -109,7 +107,6 @@ const JoinGroup = () => {
         if (!response.message) {
           setData(response);
         } else if (response.message) {
-          // alert(response.message);
           setData(null);
         } else {
           throw response;
@@ -130,74 +127,9 @@ const JoinGroup = () => {
     }
   }
 
-  // async function handleSubmit(e) {
-  //   try {
-  //     e.preventDefault();
-  //     const formData = new FormData(e.target);
-  //     const formDataObj = Object.fromEntries(formData.entries());
-
-  //     // if no type set for search criteria
-  //     if (type === "Select search criteria") {
-  //       alert("Please select a search criteria");
-  //       return;
-  //     }
-
-  //     // if no searchInput
-  //     if (!formDataObj.searchInput) {
-  //       alert("Please fill in the search field");
-  //       return;
-  //     }
-
-  //     // if user attempts to alter shown settings in crhome elements developer tab
-  //     if (type !== "Subject" && type !== "Group Name") {
-  //       alert("Please select a valid search criteria");
-  //       return;
-  //     }
-
-  //     // if searchInput has a space in it
-  //     if (formDataObj.searchInput.indexOf(" ") >= 0) {
-  //       alert("Please remove any blank spaces from search input");
-  //       return;
-  //     }
-
-  //     if (type === "Subject") {
-  //       const response = await protectedFetch(
-  //         `/showGroupsBySubject/${formDataObj.searchInput}`,
-  //         navigate,
-  //       );
-  //       if (!response.message) {
-  //         setData(response);
-  //       } else if (response.message) {
-  //         alert(response.message);
-  //         setData(null);
-  //       } else {
-  //         throw response;
-  //       }
-  //       return;
-  //     }
-  //     if (type === "Group Name") {
-  //       const response = await protectedFetch(
-  //         `/showGroup/${formDataObj.searchInput}`,
-  //         navigate,
-  //       );
-  //       if (!response.message) {
-  //         setData(response);
-  //       } else if (response.message) {
-  //         alert(response.message);
-  //         setData(null);
-  //       } else {
-  //         throw response;
-  //       }
-  //       return;
-  //     }
-  //   } catch (err) {
-  //     console.error(err.message);
-  //   }
-  // }
-
   return (
     <div>
-      <Navigationbar tab={tab}/>
+      <Navigationbar tab={tab} />
       <Container>
         {alertLoading && (
           <div className="text-center">
@@ -211,13 +143,12 @@ const JoinGroup = () => {
           </Alert>
         )}
         <br></br>
-        <h4 className="header"><b>Join Group</b></h4>
-        <div className="header"><h5>Search and join your desired groups!</h5></div>
-        {/* <div style={{ fontFamily: "Times New Roman" }}>
-          <h3>
-            <b>Join Group</b>
-          </h3>
-        </div> */}
+        <h4 className="header">
+          <b>Join Group</b>
+        </h4>
+        <div className="header">
+          <h5>Search and join your desired groups!</h5>
+        </div>
         <br></br>
         {show && (
           <UserModal
@@ -229,12 +160,11 @@ const JoinGroup = () => {
         <Form onSubmit={handleSubmit} noValidate validated={validated}>
           <Row className="align-items-center">
             <Col lg={3}></Col>
-            <Col xs={4} lg={2} >
+            <Col xs={4} lg={2}>
               <Form.Group as={Col} controlId="searchCriteria">
                 <Form.Select
                   value={type}
                   onChange={(e) => setType(e.currentTarget.value)}
-                  
                 >
                   <option value="Subject">Subject</option>
                   <option value="Group Name">Group Name</option>
@@ -265,7 +195,7 @@ const JoinGroup = () => {
             </Col>
             <Col lg={3}></Col>
           </Row>
-        </Form> 
+        </Form>
         <br></br>
         <br></br>
         {loading && (
@@ -274,38 +204,32 @@ const JoinGroup = () => {
           </div>
         )}
         {!data && !loading && validated && (
-           <div className="text-center">
-          <ListGroup>
-            {" "}
-            <ListGroup.Item className="NoGroupsFound" key="noGroups">
+          <div className="text-center">
+            <ListGroup>
               {" "}
-              <div className="text-center">
+              <ListGroup.Item className="NoGroupsFound" key="noGroups">
                 {" "}
-                <h5>No Groups Found</h5>{" "}
-                
-
-              </div>
-            </ListGroup.Item>
-          </ListGroup>
-          <br></br>
-         
-          <Link to="/creategroup">
-                  <Button type="button" className="CreateAGroupButton">
-                    Create A Group
-                  </Button>
-                </Link>
-                
+                <div className="text-center">
+                  {" "}
+                  <h5>No Groups Found</h5>{" "}
                 </div>
+              </ListGroup.Item>
+            </ListGroup>
+            <br></br>
+
+            <Link to="/creategroup">
+              <Button type="button" className="CreateAGroupButton">
+                Create A Group
+              </Button>
+            </Link>
+          </div>
         )}
-        <ListGroup> 
+        <ListGroup>
           {data &&
             data.map((x) => (
               <div key={x._id}>
                 <ListGroup.Item variant="light" key={x._id}>
-                  <Row
-                    // style={{ color: "#008080", fontFamily: "Times New Roman" }}
-                      className="generalTheme"
-                  >
+                  <Row className="generalTheme">
                     <u>
                       <h4>
                         <b>
@@ -331,25 +255,13 @@ const JoinGroup = () => {
                     <Row>
                       <div>
                         {x.members.map((y) => (
-                          <div
-                            key={y}
-                            // style={{
-                            //   color: "#008080",
-                            //   fontFamily: "Times New Roman",
-                            // }}
-                            className="generalTheme"
-                          >
+                          <div key={y} className="generalTheme">
                             {x.members.indexOf(y) + 1}.{" "}
                             <span
                               role="button"
                               onClick={handleShow}
                               id={y}
-                              // style={{
-                              //   textDecoration: "none",
-                              //   color: "#008080",
-                              //   fontFamily: "Times New Roman",
-                              // }}
-                               className="members"
+                              className="members"
                             >
                               {y}
                             </span>

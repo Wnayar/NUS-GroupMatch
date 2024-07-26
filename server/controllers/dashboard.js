@@ -1,87 +1,5 @@
 import Group from "../schemas/groupSchema.js";
 
-// createGroup function (post)
-export async function createGroup(req, res) {
-  try {
-    const newGroup = {
-      groupName: req.body.groupName.trimStart(),
-      subject: req.body.subject.toUpperCase().trimStart(),
-      members: [req.session.user.username],
-      year: req.body.year,
-      sem: req.body.semester,
-      tutDayTime: req.body.tut,
-    };
-
-    // if groupName empty
-    if (!newGroup.groupName) {
-      res.send({ message: "GroupName cannot be empty" });
-      return;
-    }
-
-    // if subject is empty
-    if (!newGroup.subject) {
-      res.send({ message: "Subject cannot be empty" });
-      return;
-    }
-
-    // if year not selected
-    if (newGroup.year === "Select Year") {
-      res.send({ message: "Academic year cannot be empty" });
-      return;
-    }
-    // if user tried to send request with modified year outside of what was specified
-    if (newGroup.year !== "2024-2025" && newGroup.year !== "2023-2024") {
-      res.send({ message: "Invalid academic year" });
-      return;
-    }
-    // if semester not selected
-    if (newGroup.semester === "Select Semester") {
-      res.send({ message: "Semester cannot be empty" });
-      return;
-    }
-
-    const query = { groupName: newGroup.groupName };
-    const duplicate = await Group.findOne(query);
-    if (duplicate) {
-      res.send({ message: "Group Name already exists" });
-      return;
-    }
-    await Group.create(newGroup);
-
-    res
-      .send({ success: true, message: "Successfully created group" })
-      .status(200);
-  } catch (err) {
-    console.log(err);
-    res.status(500).send({ errorMessage: err });
-  }
-}
-
-// joinGroup function (patch)
-export async function joinGroup(req, res) {
-  try {
-    const newMember = { members: req.session.user.username };
-    const groupToJoin = { groupName: req.body.groupName };
-
-    const query = groupToJoin;
-    let result = await Group.findOne(query);
-    if (result === null) {
-      res.send({ wrongInput: "Group does not exist" });
-      return;
-    }
-    result = await Group.findOne({ $and: [query, newMember] });
-    if (result) {
-      res.send({ wrongInput: "You have already joined this group" });
-      return;
-    }
-    result = await Group.updateOne(query, { $push: newMember });
-    res.send({ success: true }).status(200);
-  } catch (err) {
-    console.log(err);
-    res.status(500).send({ errorMessage: err });
-  }
-}
-
 // showMyGroups function (get)
 export async function showMyGroups(req, res) {
   try {
@@ -191,6 +109,88 @@ export async function leaveGroup(req, res) {
     }
     result = await Group.updateOne(query, { $pull: leaveMember });
     res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// joinGroup function (patch)
+export async function joinGroup(req, res) {
+  try {
+    const newMember = { members: req.session.user.username };
+    const groupToJoin = { groupName: req.body.groupName };
+
+    const query = groupToJoin;
+    let result = await Group.findOne(query);
+    if (result === null) {
+      res.send({ wrongInput: "Group does not exist" });
+      return;
+    }
+    result = await Group.findOne({ $and: [query, newMember] });
+    if (result) {
+      res.send({ wrongInput: "You have already joined this group" });
+      return;
+    }
+    result = await Group.updateOne(query, { $push: newMember });
+    res.send({ success: true }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
+
+// createGroup function (post)
+export async function createGroup(req, res) {
+  try {
+    const newGroup = {
+      groupName: req.body.groupName.trimStart(),
+      subject: req.body.subject.toUpperCase().trimStart(),
+      members: [req.session.user.username],
+      year: req.body.year,
+      sem: req.body.semester,
+      tutDayTime: req.body.tut,
+    };
+
+    // if groupName empty
+    if (!newGroup.groupName) {
+      res.send({ message: "GroupName cannot be empty" });
+      return;
+    }
+
+    // if subject is empty
+    if (!newGroup.subject) {
+      res.send({ message: "Subject cannot be empty" });
+      return;
+    }
+
+    // if year not selected
+    if (newGroup.year === "Select Year") {
+      res.send({ message: "Academic year cannot be empty" });
+      return;
+    }
+    // if user tried to send request with modified year outside of what was specified
+    if (newGroup.year !== "2024-2025" && newGroup.year !== "2023-2024") {
+      res.send({ message: "Invalid academic year" });
+      return;
+    }
+    // if semester not selected
+    if (newGroup.semester === "Select Semester") {
+      res.send({ message: "Semester cannot be empty" });
+      return;
+    }
+
+    const query = { groupName: newGroup.groupName };
+    const duplicate = await Group.findOne(query);
+    if (duplicate) {
+      res.send({ message: "Group Name already exists" });
+      return;
+    }
+    await Group.create(newGroup);
+
+    res
+      .send({ success: true, message: "Successfully created group" })
+      .status(200);
   } catch (err) {
     console.log(err);
     res.status(500).send({ errorMessage: err });

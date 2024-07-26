@@ -1,9 +1,9 @@
 .feedBack:hover {
-    text-decoration: underline;
-    color: rgb(33, 33, 187);
-    cursor:pointer;
+  text-decoration: underline;
+  color: rgb(33, 33, 187);
+  cursor: pointer;
 }
 
 .divider {
-    color: grey;
+  color: grey;
 }

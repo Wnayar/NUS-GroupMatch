@@ -108,49 +108,26 @@ const CreateGroup = () => {
       const formData = new FormData(e.target);
       const formDataObj = Object.fromEntries(formData.entries());
 
-      // if reason field contains only spaces
+      // if groupname field contains only spaces
       if (formDataObj.groupName.trim() == "") {
         setShowAlert("Group Name cannot be blank spaces");
         setValidated(false);
         return;
       }
 
-      // if reason field contains only spaces
+      // if subject field contains only spaces
       if (formDataObj.subject.trim() == "") {
         setShowAlert("Subject cannot be blank spaces");
         setValidated(false);
         return;
       }
 
-      // field checking to optimize performance, reduce backend api calls
-      // // if groupName empty
-      // if (!formDataObj.groupName) {
-      //   alert("GroupName cannot be empty");
-      //   return;
-      // }
-      // // if subject is empty
-      // if (!formDataObj.subject) {
-      //   alert("Subject cannot be empty");
-      //   return;
-      // }
-
-      // // if year not selected
-      // if (formDataObj.year === "Select Year") {
-      //   alert("Academic year cannot be empty");
-      //   return;
-      // }
       // if user tried to send request with modified year outside of what was specified
       if (formDataObj.year !== "2024-2025") {
         alert("Invalid academic year");
         return;
       }
-      // // if semester not selected
-      // if (formDataObj.semester === "Select Semester") {
-      //   alert("Semester cannot be empty");
-      //   return;
-      // }
-      // if user tries to send request with modified semester outside what was specified
-      // again here watch strict equality with string and num
+
       if (
         formDataObj.semester != 1 &&
         formDataObj.semester != 2 &&
@@ -160,11 +137,6 @@ const CreateGroup = () => {
         alert("Invalid semester");
         return;
       }
-      // // if class not selected
-      // if (formDataObj.tut === "Select class") {
-      //   alert("Class field cannot be empty");
-      //   return;
-      // }
 
       const response = await protectedFetch("/createGroup", navigate, {
         method: "POST",
@@ -190,7 +162,7 @@ const CreateGroup = () => {
 
   return (
     <div>
-      <Navigationbar tab={tab}/>
+      <Navigationbar tab={tab} />
       <Container>
         {showAlert && (
           <Alert variant="warning" dismissible>
@@ -199,149 +171,144 @@ const CreateGroup = () => {
           </Alert>
         )}
         <br></br>
-        <h4 className="header"><b>Create Group</b></h4>
-        <div className="header"><h5>Create your group and other students will join!</h5></div>
-        {/* <div style={{ fontFamily: "Times New Roman" }}>
-          <h3>
-            <b>Create Group</b>
-          </h3>
-        </div> */}
+        <h4 className="header">
+          <b>Create Group</b>
+        </h4>
+        <div className="header">
+          <h5>Create your group and other students will join!</h5>
+        </div>
         <br></br>
 
         <Form onSubmit={handleSubmit} noValidate validated={validated}>
-        <Row>
-        <Col lg={3}></Col>
-        <Col lg={6} >
-          <Form.Group className="mb-3" controlId="formBasicGroupName">
-            <Form.Label>
-              <b>Group Name</b>
-            </Form.Label>
-            <Form.Control
-              type="text"
-              name="groupName"
-              placeholder="Enter group name"
-              required
-            />
-            <Form.Control.Feedback type="invalid">
-              Please provide a group name
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-          <Col lg={3}></Col>
+          <Row>
+            <Col lg={3}></Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="formBasicGroupName">
+                <Form.Label>
+                  <b>Group Name</b>
+                </Form.Label>
+                <Form.Control
+                  type="text"
+                  name="groupName"
+                  placeholder="Enter group name"
+                  required
+                />
+                <Form.Control.Feedback type="invalid">
+                  Please provide a group name
+                </Form.Control.Feedback>
+              </Form.Group>
+            </Col>
+            <Col lg={3}></Col>
           </Row>
           <Row>
-        <Col lg={3}></Col>
-        <Col lg={6} >
-          <Form.Group className="mb-3" controlId="formBasicSubject">
-            <Form.Label>
-              <b>Subject</b>
-            </Form.Label>
-            <Form.Control
-              type="text"
-              name="subject"
-              placeholder="MA1521"
-              onChange={handleSubjectInput}
-              required
-            />
-            <Form.Control.Feedback type="invalid">
-              Please provide a subject code
-            </Form.Control.Feedback>
-          </Form.Group>
-          </Col>
-          <Col lg={3}></Col>
+            <Col lg={3}></Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="formBasicSubject">
+                <Form.Label>
+                  <b>Subject</b>
+                </Form.Label>
+                <Form.Control
+                  type="text"
+                  name="subject"
+                  placeholder="MA1521"
+                  onChange={handleSubjectInput}
+                  required
+                />
+                <Form.Control.Feedback type="invalid">
+                  Please provide a subject code
+                </Form.Control.Feedback>
+              </Form.Group>
+            </Col>
+            <Col lg={3}></Col>
           </Row>
           <Row>
-        <Col lg={3}></Col>
-        <Col lg={6} >
-          <Form.Group className="mb-3" controlId="formBasicYear">
-            <Form.Label>
-              <b>Academic Year</b>
-            </Form.Label>
-            <Form.Select
-              aria-label="Default select example"
-              name="year"
-              onChange={handleYearInput}
-            >
-              <option value="2024-2025">2024-2025</option>
-            </Form.Select>
-            <Form.Text className="text-muted">
-              {/* 2024-2025 tutorial data will be available from 9th July 2024. */}
-            </Form.Text>
-          </Form.Group>
-          </Col>
-          <Col lg={3}></Col>
+            <Col lg={3}></Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="formBasicYear">
+                <Form.Label>
+                  <b>Academic Year</b>
+                </Form.Label>
+                <Form.Select
+                  aria-label="Default select example"
+                  name="year"
+                  onChange={handleYearInput}
+                >
+                  <option value="2024-2025">2024-2025</option>
+                </Form.Select>
+                <Form.Text className="text-muted"></Form.Text>
+              </Form.Group>
+            </Col>
+            <Col lg={3}></Col>
           </Row>
           <Row>
-        <Col lg={3}></Col>
-        <Col lg={6} >
-          <Form.Group className="mb-3" controlId="formBasicSem">
-            <Form.Label>
-              <b>Semester</b>
-            </Form.Label>
-            <Form.Select
-              aria-label="Default select example"
-              name="semester"
-              onChange={handleSemesterInput}
-            >
-              {/* <option value="Select Semester">Select Semester</option> */}
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">Special Term 1</option>
-              <option value="4">Special Term 2</option>
-            </Form.Select>
-          </Form.Group>
-          </Col>
-          <Col lg={3}></Col>
+            <Col lg={3}></Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="formBasicSem">
+                <Form.Label>
+                  <b>Semester</b>
+                </Form.Label>
+                <Form.Select
+                  aria-label="Default select example"
+                  name="semester"
+                  onChange={handleSemesterInput}
+                >
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">Special Term 1</option>
+                  <option value="4">Special Term 2</option>
+                </Form.Select>
+              </Form.Group>
+            </Col>
+            <Col lg={3}></Col>
           </Row>
           <Row>
-        <Col lg={3}></Col>
-        <Col lg={6} >
-          <Form.Group className="mb-3" controlId="forormBasicTut">
-            <Form.Label>
-              <b>Tutorial/Lab/Lecture</b>
-            </Form.Label>
-            <Form.Select aria-label="Default select example" name="tut">
-              {/* <option value="Select class">Select class</option> */}
-              <option value="Tut: N/A">N/A</option>
-              {tut &&
-                tut.map((x) => (
-                  <option
-                    key={
-                      x.lessonType +
-                      " " +
-                      x.day +
-                      " " +
-                      x.classNo +
-                      " " +
-                      x.startTime
-                    }
-                    value={
-                      x.day +
-                      " " +
-                      x.startTime +
-                      " " +
-                      "-" +
-                      " " +
-                      x.endTime +
-                      " | " +
-                      "Venue " +
-                      x.venue +
-                      " | " +
-                      x.lessonType +
-                      " " +
-                      x.classNo
-                    }
-                  >
-                    {x.lessonType} {x.day} {x.classNo} {x.startTime}
-                  </option>
-                ))}
-            </Form.Select>
-            <Form.Text className="text-muted">
-              Class data is only available for NUS subjects.
-            </Form.Text>
-          </Form.Group>
-          </Col>
-          <Col lg={3}></Col>
+            <Col lg={3}></Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="forormBasicTut">
+                <Form.Label>
+                  <b>Tutorial/Lab/Lecture</b>
+                </Form.Label>
+                <Form.Select aria-label="Default select example" name="tut">
+                  <option value="Tut: N/A">N/A</option>
+                  {tut &&
+                    tut.map((x) => (
+                      <option
+                        key={
+                          x.lessonType +
+                          " " +
+                          x.day +
+                          " " +
+                          x.classNo +
+                          " " +
+                          x.startTime
+                        }
+                        value={
+                          x.day +
+                          " " +
+                          x.startTime +
+                          " " +
+                          "-" +
+                          " " +
+                          x.endTime +
+                          " | " +
+                          "Venue " +
+                          x.venue +
+                          " | " +
+                          x.lessonType +
+                          " " +
+                          x.classNo
+                        }
+                      >
+                        {x.lessonType} {x.day} {x.classNo} {x.startTime}
+                      </option>
+                    ))}
+                </Form.Select>
+                <Form.Text className="text-muted">
+                  Class data is only available for NUS subjects.
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col lg={3}></Col>
           </Row>
           <br></br>
           <div className="text-center">

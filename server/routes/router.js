@@ -12,6 +12,10 @@ import {
   deleteReport,
   deleteUser,
   deleteAllLinkedReports,
+  generalImprovements,
+  deleteGeneralImprovement,
+  bugs,
+  deleteBug,
 } from "../controllers/admin.js";
 import {
   displayOwnProfile,
@@ -28,6 +32,7 @@ import {
   leaveGroup,
   deleteGroup,
 } from "../controllers/dashboard.js";
+import { feedback } from "../controllers/userFeedback.js";
 
 const router = express.Router();
 
@@ -53,8 +58,15 @@ router.patch("/user/profile/update", updateProfile);
 
 router.post("/reportUser", reportUser);
 
+// Feedback
+router.post("/feedback", feedback);
+
 // Admin
 router.get("/reports", reports);
+
+router.get("/bugs", bugs);
+
+router.get("/generalImprovements", generalImprovements);
 
 router.post("/banUser", banUser);
 
@@ -64,25 +76,23 @@ router.delete("/deleteAllLinkedReports/:reportId", deleteAllLinkedReports);
 
 router.delete("/deleteUser/:userName", deleteUser);
 
-// createGroup function (post)
-router.post("/createGroup", createGroup);
+router.delete("/deleteGeneralImprovement/:reportId", deleteGeneralImprovement);
 
-// joinGroup function (patch)
-router.patch("/joinGroup", joinGroup);
+router.delete("/deleteBug/:reportId", deleteBug);
 
-// showMyGroups function (get)
+// Groups
 router.get("/showMyGroups", showMyGroups);
 
-// showMyGroups function (get)
 router.get("/showGroup/:groupName", showGroup);
 
-// showGroupsBySubject (get)
 router.get("/showGroupsBySubject/:subject", showGroupsBySubject);
 
-// leaveGroup function -individual- (patch)
+router.patch("/joinGroup", joinGroup);
+
 router.patch("/leaveGroup", leaveGroup);
 
-// deleteGroup function -global- if members array has one person left then delete instead of leave(delete)
+router.post("/createGroup", createGroup);
+
 router.delete("/deleteGroup/:groupName", deleteGroup);
 
 export default router;
