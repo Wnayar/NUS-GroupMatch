@@ -146,15 +146,17 @@ const Footer = () => {
       </div>
       <footer>
         <p>
-          &copy; 2024 NUS GroupMatch &nbsp;
-          <span className="divider">|</span> &nbsp;
-          <span className="feedBack" onClick={handleShow}>
-            Feedback
-          </span>
+          {" "}
+          <small>
+            &copy; 2024 NUS GroupMatch &nbsp;
+            <span className="divider">|</span> &nbsp;
+            <span>Icons made by Freepik from www.flaticon.com</span>
+            &nbsp; <span className="divider">|</span> &nbsp;
+            <span className="feedBack" onClick={handleShow}>
+              Feedback
+            </span>
+          </small>
         </p>
-        <small>
-          <p>Acknowledgement - Icons made by Freepik from www.flaticon.com</p>
-        </small>
       </footer>
     </Container>
   );

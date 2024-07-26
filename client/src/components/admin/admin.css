@@ -3,6 +3,11 @@
   font-family: "Times New Roman", Times, serif;
 }
 
+.generalHeader {
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+}
+
 .members {
   color: #34568b;
   font-family: "Times New Roman", Times, serif;
@@ -35,4 +40,9 @@
 .dark {
   color: black;
   font-family: "Times New Roman", Times, serif;
+}
+
+#footer {
+  position: absolute;
+  bottom: 0;
 }

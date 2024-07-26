@@ -88,12 +88,12 @@ const Bugs = () => {
         )}
         {!data && !loading && (
           <ListGroup>
-            {" "}
             <ListGroup.Item className="NoOutStandingBugs" key="noGroups">
-              {" "}
               <div className="text-center">
-                {" "}
-                <h5>No Outstanding Bugs</h5>{" "}
+                <h4>
+                  {" "}
+                  <b className="generalHeader">No Outstanding Bugs</b>
+                </h4>
               </div>
             </ListGroup.Item>
           </ListGroup>

@@ -90,21 +90,16 @@ const Dashboard = () => {
   }, [data]);
 
   return (
-    <div>
+    <div className="wrapper">
       <Navigationbar tab={tab} />
       <Container>
         <br></br>
-        <h4 className="header">
+        <h4 className="generalHeader">
           <b>My Groups</b>
         </h4>
-        <div className="header">
+        <div className="generalHeader">
           <h5>View your groups and contact your groupmates!</h5>
         </div>
-        {/* <div style={{ fontFamily: "Times New Roman" }} className="text-center">
-          <h3>
-            <b>My Groups</b>
-          </h3>
-        </div> */}
         <br></br>
         {loading && (
           <div className="text-center">
@@ -118,7 +113,9 @@ const Dashboard = () => {
               {" "}
               <div className="text-center">
                 {" "}
-                <h5>You are not in a Group</h5>{" "}
+                <h4 className="generalHeader">
+                  <b>You are not in a Group</b>
+                </h4>{" "}
               </div>
             </ListGroup.Item>
             <br></br>
@@ -130,7 +127,8 @@ const Dashboard = () => {
             show={show}
             handleClose={handleClose}
           />
-        )}
+        )}{" "}
+        <br></br>
         <ListGroup>
           {data &&
             data.map((x) => (
@@ -215,9 +213,7 @@ const Dashboard = () => {
                 <br></br>
               </div>
             ))}
-          <br></br>
         </ListGroup>
-
         <div className="text-center">
           <Link to="/joingroup">
             <Button type="button" className="JoinAGroupRedirectButton">
@@ -232,7 +228,9 @@ const Dashboard = () => {
           </Link>
         </div>
       </Container>
-      <Footer />
+      <div id="footers">
+        <Footer />
+      </div>
     </div>
   );
 };

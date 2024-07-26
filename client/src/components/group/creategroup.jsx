@@ -191,6 +191,7 @@ const CreateGroup = () => {
                   type="text"
                   name="groupName"
                   placeholder="Enter group name"
+                  autoFocus
                   required
                 />
                 <Form.Control.Feedback type="invalid">
@@ -205,7 +206,7 @@ const CreateGroup = () => {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="formBasicSubject">
                 <Form.Label>
-                  <b>Subject</b>
+                  <b>Subject Code</b>
                 </Form.Label>
                 <Form.Control
                   type="text"

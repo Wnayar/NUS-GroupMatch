@@ -88,12 +88,12 @@ const Feedback = () => {
         )}
         {!data && !loading && (
           <ListGroup>
-            {" "}
             <ListGroup.Item className="NoOutStandingFeedback" key="noGroups">
-              {" "}
               <div className="text-center">
-                {" "}
-                <h5>No Outstanding Feedback</h5>{" "}
+                <h4>
+                  {" "}
+                  <b className="generalHeader">No Outstanding Feedback</b>
+                </h4>
               </div>
             </ListGroup.Item>
           </ListGroup>

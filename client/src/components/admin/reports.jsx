@@ -139,12 +139,12 @@ const Reports = () => {
         )}
         {!data && !loading && (
           <ListGroup>
-            {" "}
             <ListGroup.Item className="NoOutStandingReports" key="noGroups">
-              {" "}
               <div className="text-center">
-                {" "}
-                <h5>No Outstanding Reports</h5>{" "}
+                <h4>
+                  {" "}
+                  <b className="generalHeader">No Outstanding Reports</b>
+                </h4>
               </div>
             </ListGroup.Item>
           </ListGroup>

@@ -143,10 +143,10 @@ const JoinGroup = () => {
           </Alert>
         )}
         <br></br>
-        <h4 className="header">
+        <h4 className="generalHeader">
           <b>Join Group</b>
         </h4>
-        <div className="header">
+        <div className="generalHeader">
           <h5>Search and join your desired groups!</h5>
         </div>
         <br></br>
@@ -165,8 +165,9 @@ const JoinGroup = () => {
                 <Form.Select
                   value={type}
                   onChange={(e) => setType(e.currentTarget.value)}
+                  autoFocus
                 >
-                  <option value="Subject">Subject</option>
+                  <option value="Subject">Subject Code</option>
                   <option value="Group Name">Group Name</option>
                 </Form.Select>
               </Form.Group>
@@ -211,7 +212,9 @@ const JoinGroup = () => {
                 {" "}
                 <div className="text-center">
                   {" "}
-                  <h5>No Groups Found</h5>{" "}
+                  <h4 className="generalHeader">
+                    <b>No Groups Found</b>
+                  </h4>{" "}
                 </div>
               </ListGroup.Item>
             </ListGroup>

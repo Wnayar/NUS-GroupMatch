@@ -9,10 +9,14 @@ const AdminFooter = () => {
         <br></br>
       </div>
       <footer>
-        <p>&copy; 2024 NUS GroupMatch</p>
-        <small>
-          <p>Acknowledgement - Icons made by Freepik from www.flaticon.com</p>
-        </small>
+        <p>
+          {" "}
+          <small>
+            &copy; 2024 NUS GroupMatch &nbsp;
+            <span className="divider">|</span> &nbsp;
+            <span>Icons made by Freepik from www.flaticon.com</span>
+          </small>
+        </p>
       </footer>
     </Container>
   );
