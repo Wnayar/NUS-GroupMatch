@@ -8,7 +8,6 @@ import Image from "react-bootstrap/Image";
 import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import "./userModal.css";
 import Alert from "react-bootstrap/Alert";
 import { Oval } from "react-loading-icons";
 import "./css/userModal.css";
