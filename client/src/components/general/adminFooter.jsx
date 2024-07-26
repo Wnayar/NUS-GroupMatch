@@ -9,7 +9,10 @@ const AdminFooter = () => {
         <br></br>
       </div>
       <footer>
-        <p>&copy; 2024 NUS GroupMatch. All rights reserved.</p>
+        <p>
+          &copy; 2024 NUS GroupMatch. Icon made by Freepik from
+          www.flaticon.com. All rights reserved.
+        </p>
       </footer>
     </Container>
   );

@@ -144,8 +144,9 @@ const Footer = () => {
       </div>
       <footer>
         <p>
-          &copy; 2024 NUS GroupMatch &nbsp; <span className="divider">|</span>{" "}
-          &nbsp;{" "}
+          &copy; 2024 NUS GroupMatch &nbsp; <span className="divider">|</span>
+          &nbsp; Icon made by Freepik from www.flaticon.com &nbsp;
+          <span className="divider">|</span> &nbsp;
           <span className="feedBack" onClick={handleShow}>
             Feedback
           </span>
