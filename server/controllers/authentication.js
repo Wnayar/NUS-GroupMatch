@@ -122,14 +122,16 @@ export async function checkEmail(req, res) {
 
 export async function changePassword(req, res) {
   try {
-    console.log(req.body);
     const username = req.session.user.username;
     const currPassword = req.body.currPassword;
 
     let result = await UserCredential.findOne({ username });
 
     if (result?.comparePasswords(currPassword)) {
-      console.log("resetting");
+      if (currPassword === req.body.newPassword) {
+        res.send({ samePassword: true });
+        return;
+      }
       const salt = bcrypt.genSaltSync(10);
       const newPassword = bcrypt.hashSync(req.body.newPassword, salt);
       const newCredentials = {

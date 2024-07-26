@@ -67,13 +67,22 @@ const ChangePassword = () => {
       if (response.invalid) {
         setLoading(false);
         setFieldError("currPassword", "Wrong Password");
-      } else {
+      } else if (response.samePassword) {
+        setLoading(false);
+        setFieldError(
+          "newPassword",
+          "New password is the same as old password",
+        );
+        setFieldError("confirmPassword", " ");
+      } else if (response.success) {
         setSuccess(true);
         resetForm();
         setLoading(false);
+      } else {
+        throw new Error(response.errorMessage);
       }
     } catch (err) {
-      console.error(err.message);
+      console.error(err);
     }
   }
 
