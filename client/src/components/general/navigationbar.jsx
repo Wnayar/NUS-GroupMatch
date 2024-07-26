@@ -65,6 +65,7 @@ const Navigationbar = (props) => {
       <Container>
         <Navbar.Brand as={Link} to={"/dashboard"}>
           <img
+            draggable="false"
             src="/logo.png"
             width="30"
             height="30"
@@ -104,6 +105,7 @@ const Navigationbar = (props) => {
           <NavDropdown
             title={
               <img
+                draggable="false"
                 src="/person-fill.svg"
                 alt="Bootstrap"
                 width="32"
@@ -114,6 +116,10 @@ const Navigationbar = (props) => {
           >
             <NavDropdown.Item as={Link} to={"/user/profile"}>
               Profile ({profileName})
+            </NavDropdown.Item>
+            <NavDropdown.Divider />
+            <NavDropdown.Item as={Link} to={"/user/changepassword"}>
+              Change Password
             </NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item onClick={auth.logOut}>Log out</NavDropdown.Item>

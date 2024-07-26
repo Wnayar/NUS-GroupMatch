@@ -86,7 +86,7 @@ const SignUp = () => {
     if (!value) {
       error = "Required";
     } else if (value.length < 8) {
-      error = "Password must be at least 8 characters";
+      error = "Password must be at least 8 characters long";
     } else {
       setsavedPassword(value);
     }

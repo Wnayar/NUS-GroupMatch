@@ -11,6 +11,7 @@ import Button from "react-bootstrap/Button";
 import "./userModal.css";
 import Alert from "react-bootstrap/Alert";
 import { Oval } from "react-loading-icons";
+import "./css/userModal.css";
 
 const UserModal = (props) => {
   const handleClose = props.handleClose;

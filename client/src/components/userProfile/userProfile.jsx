@@ -1,19 +1,37 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Button from "react-bootstrap/Button";
-import Modal from "react-bootstrap/Modal";
-import Form from "react-bootstrap/Form";
-import InputGroup from "react-bootstrap/InputGroup";
-import * as formik from "formik";
-import { Field } from "formik";
-import "./userProfile.css";
+import OverlayTrigger from "react-bootstrap/OverlayTrigger";
+import "./css/userProfile.css";
 import Navigationbar from "../general/navigationbar";
+import ProfileUpdateForm from "./userUpdateForm";
+import Popover from "react-bootstrap/Popover";
+import ProfileIcon from "./profileIcon";
 import Footer from "../general/footer";
+
+const profileIconArr = [
+  "astronaut.png",
+  "businessman.png",
+  "manager.png",
+  "captain.png",
+  "chef.png",
+  "detective.png",
+  "diver.png",
+  "doctor.png",
+  "doctor-m.png",
+  "engineer.png",
+  "gentleman.png",
+  "nurse.png",
+  "scientist.png",
+  "journalist.png",
+  "teacher.png",
+  "writer.png",
+];
 
 const UserProfile = () => {
   const [user, setUser] = useState({
@@ -28,6 +46,17 @@ const UserProfile = () => {
   });
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
+  let tempProfileIconArr = profileIconArr.filter(
+    (iconName) => iconName !== user.profileIcon,
+  );
+
+  let largerArr = [];
+  let pos = 0;
+
+  for (let i = 0; i < tempProfileIconArr.length - 4; i += 5) {
+    largerArr[pos] = tempProfileIconArr.slice(i, i + 5);
+    pos++;
+  }
 
   const handleShow = () => setShow(true);
   const handleClose = () => setShow(false);
@@ -65,7 +94,7 @@ const UserProfile = () => {
   return (
     <div>
       <Navigationbar />
-      <Container fluid>
+      <Container draggable="false" fluid>
         {show && (
           <ProfileUpdateForm
             user={user}
@@ -77,9 +106,49 @@ const UserProfile = () => {
         <Row className="justify-content-center mt-5">
           <Col lg="4" xs="11" className="bg-white rounded pt-5">
             <Row className="justify-content-center">
-              <Col lg="2" xs="4">
+              <Col lg="2" xs="4" draggable="false">
                 <div>
-                  <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
+                  <OverlayTrigger
+                    rootClose
+                    trigger="click"
+                    overlay={
+                      <Popover id="popover">
+                        <Popover.Body>
+                          <Container draggable="false" fluid>
+                            {largerArr.map((subArr) => {
+                              return (
+                                <Row
+                                  draggable="false"
+                                  className="mb-3"
+                                  key={subArr[0]}
+                                >
+                                  {subArr.map((iconName) => {
+                                    return (
+                                      <ProfileIcon
+                                        key={iconName}
+                                        icon={iconName}
+                                        user={user}
+                                        setUser={setUser}
+                                      />
+                                    );
+                                  })}
+                                </Row>
+                              );
+                            })}
+                          </Container>
+                        </Popover.Body>
+                      </Popover>
+                    }
+                    placement="bottom"
+                  >
+                    <Image
+                      id="profileIcon"
+                      title="Change Profile Icon"
+                      role="button"
+                      src={`/ProfileIcons/${user.profileIcon}`}
+                      fluid
+                    />
+                  </OverlayTrigger>
                 </div>
               </Col>
             </Row>
@@ -109,6 +178,7 @@ const UserProfile = () => {
             <Row className="mt-2">
               <Col className="d-flex justify-content-center">
                 <img
+                  draggable="false"
                   src="/envelope-fill.svg"
                   alt="Bootstrap"
                   width="25"
@@ -121,6 +191,7 @@ const UserProfile = () => {
             <Row className="mt-2">
               <Col className="d-flex justify-content-center">
                 <img
+                  draggable="false"
                   src="/telegram.svg"
                   alt="Bootstrap"
                   width="25"
@@ -152,233 +223,16 @@ const UserProfile = () => {
           </Col>
         </Row>
       </Container>
-      <Footer />
+      <div id="footer">
+        <Footer />
+      </div>
     </div>
-  );
-};
-
-const ProfileUpdateForm = (props) => {
-  const { Formik } = formik;
-  const user = props.user;
-  const setUser = props.setUser;
-  const handleClose = props.handleClose;
-  const navigate = useNavigate();
-
-  async function handleSubmit(values) {
-    try {
-      for (const prop in values) {
-        if (prop !== "bio" && prop !== "year") {
-          values[prop] = values[prop].trim();
-        }
-      }
-      setUser(values);
-      const response = await protectedFetch(`/user/profile/update`, navigate, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(values),
-      });
-
-      if (response.success) {
-        handleClose();
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  }
-
-  async function checkEmail(value) {
-    try {
-      let error;
-      if (!value) {
-        error = "Required";
-      } else if (!value.match(/^[\w-\.]+@([\w-]+\.)+[\w-]{1,4}$/g)) {
-        error = "Please enter a valid Email Address";
-      } else if (value !== user.email) {
-        let response = await fetch("http://localhost:5050/checkEmail", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email: value }),
-        });
-        response = await response.json();
-        if (response.banned) {
-          error = "This Email is banned";
-        } else if (response.emailTaken) {
-          error = "Email already exists!";
-        }
-      }
-      return error;
-    } catch (err) {
-      console.error(err.message);
-    }
-  }
-
-  return (
-    <Formik
-      onSubmit={handleSubmit}
-      initialValues={{
-        profileIcon: user.profileIcon || "businessman.png",
-        displayName: user.displayName || user.username,
-        bio: user.bio,
-        username: user.username,
-        email: user.email,
-        telegramHandle: user.telegramHandle,
-        year: user.year,
-        course: user.course,
-      }}
-    >
-      {({ handleSubmit, handleChange, values, touched, errors }) => (
-        <Form onSubmit={handleSubmit} noValidate>
-          <Modal backdrop="static" show={props.show} onHide={handleClose}>
-            <Modal.Header closeButton>
-              <Modal.Title>Edit Profile</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-              <Form.Group as={Row} className="mb-3">
-                <Form.Label column lg="3">
-                  Profile Icon
-                </Form.Label>
-                <Col>
-                  <Form.Control
-                    type="text"
-                    name="profileIcon"
-                    value={values.profileIcon}
-                    onChange={handleChange}
-                  />
-                </Col>
-              </Form.Group>
-              <Form.Group as={Row} className="mb-3">
-                <Form.Label column lg="3" xs="4">
-                  Display Name
-                </Form.Label>
-                <Col>
-                  <Form.Control
-                    type="text"
-                    name="displayName"
-                    value={values.displayName}
-                    onChange={handleChange}
-                  />
-                </Col>
-              </Form.Group>
-              <Form.Group as={Row} className="mb-3">
-                <Form.Label column lg="2" xs="3">
-                  About
-                </Form.Label>
-                <Col lg="10">
-                  <Form.Control
-                    as="textarea"
-                    type="text"
-                    name="bio"
-                    value={values.bio}
-                    placeholder="Introduce Yourself!"
-                    onChange={handleChange}
-                  />
-                </Col>
-              </Form.Group>
-              <Form.Group as={Row} className="mb-3">
-                <Form.Label column lg="2" xs="3">
-                  Username
-                </Form.Label>
-                <div className="col-sm-auto">
-                  <Form.Control
-                    name="username"
-                    readOnly
-                    disabled
-                    value={values.username}
-                  />
-                </div>
-              </Form.Group>
-              <Form.Group as={Row} controlId="telegramInput" className="mb-3">
-                <Form.Label column lg="2">
-                  Telegram <em className="text-muted"> (optional) </em>
-                </Form.Label>
-                <Col lg="8">
-                  <InputGroup>
-                    <InputGroup.Text> @ </InputGroup.Text>
-                    <Form.Control
-                      type="text"
-                      name="telegramHandle"
-                      value={values.telegramHandle}
-                      onChange={handleChange}
-                    />
-                  </InputGroup>
-                </Col>
-              </Form.Group>
-              <Form.Group as={Row} controlId="courseInput" className="mb-3">
-                <Form.Label column lg="2">
-                  Course <em className="text-muted"> (optional) </em>
-                </Form.Label>
-                <Col>
-                  <Form.Control
-                    type="text"
-                    name="course"
-                    value={values.course}
-                    onChange={handleChange}
-                  />
-                </Col>
-              </Form.Group>
-              <Form.Group as={Row} controlId="yearInput" className="mb-3">
-                <Form.Label column lg="2">
-                  Year <em className="text-muted"> (optional) </em>
-                </Form.Label>
-                <Col lg="3">
-                  <InputGroup>
-                    <Form.Select
-                      name="year"
-                      value={values.year}
-                      onChange={handleChange}
-                    >
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="0"> NA </option>
-                    </Form.Select>
-                  </InputGroup>
-                </Col>
-              </Form.Group>
-              <Form.Group as={Row} controlId="emailInput" className="mb-3">
-                <Form.Label column lg="2">
-                  Email
-                </Form.Label>
-                <Col>
-                  <Form.Control
-                    type="email"
-                    name="email"
-                    as={Field}
-                    validate={checkEmail}
-                    isInvalid={touched.email && errors.email}
-                    isValid={touched.email && !errors.email}
-                    value={values.email}
-                    onChange={handleChange}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    {errors.email}
-                  </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
-            </Modal.Body>
-            <Modal.Footer>
-              <Button variant="secondary" onClick={handleClose}>
-                Close
-              </Button>
-              <Button variant="primary" onClick={handleSubmit}>
-                Save Changes
-              </Button>
-            </Modal.Footer>
-          </Modal>
-        </Form>
-      )}
-    </Formik>
   );
 };
 
 const CourseAndYear = (props) => {
   const course = props.course;
-  const year = props.year;
+  const year = parseInt(props.year);
 
   if (course && year !== 0) {
     return (

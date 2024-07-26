@@ -5,6 +5,7 @@ import {
   logout,
   checkUsername,
   checkEmail,
+  changePassword,
 } from "../controllers/authentication.js";
 import {
   reports,
@@ -45,6 +46,9 @@ router.post("/signup", signUp);
 router.post("/checkUsername", checkUsername);
 
 router.post("/checkEmail", checkEmail);
+
+//Change Password
+router.patch("/user/changepassword", changePassword);
 
 //Logout
 router.post("/logout", logout);
