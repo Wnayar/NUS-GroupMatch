@@ -31,3 +31,8 @@
   background-color: #1c2e4a !important;
   border-color: #1c2e4a !important;
 }
+
+.dark {
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+}

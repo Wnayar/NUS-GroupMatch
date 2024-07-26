@@ -205,15 +205,15 @@ const Reports = () => {
                     </div>
                   </Row>
                   <Row>
-                    <Col xs={3} sm={5} md={7} lg={8}>
+                    <Col xs={2} sm={4} md={6} lg={8}>
                       <div></div>
                     </Col>
-                    <Col xs={4} sm={3} md={2} lg={2}>
+                    <Col xs={5} sm={4} md={3} lg={2}>
                       <Button
                         onClick={() => banUserEvent(x.userToBeReported, x._id)}
                         className="BanUserButton"
                       >
-                        Ban User
+                        &nbsp;&nbsp;Ban User&nbsp;&nbsp;
                       </Button>
                     </Col>
                     <Col xs={5} sm={4} md={3} lg={2}>

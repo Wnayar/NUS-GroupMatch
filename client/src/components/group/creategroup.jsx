@@ -165,7 +165,7 @@ const CreateGroup = () => {
       <Navigationbar tab={tab} />
       <Container>
         {showAlert && (
-          <Alert variant="warning" dismissible>
+          <Alert variant="warning">
             <Alert.Heading>Creating a group was unsuccessful</Alert.Heading>
             <p>{showAlert}</p>
           </Alert>

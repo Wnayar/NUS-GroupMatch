@@ -92,7 +92,9 @@ const Footer = () => {
         </Modal.Header>
         {showAlert && (
           <Alert variant="warning">
-            <Alert.Heading>{showAlert}</Alert.Heading>
+            <b>
+              <p>{showAlert}</p>
+            </b>
             <p>Please ensure you have valid feedback.</p>
           </Alert>
         )}
@@ -144,13 +146,15 @@ const Footer = () => {
       </div>
       <footer>
         <p>
-          &copy; 2024 NUS GroupMatch &nbsp; <span className="divider">|</span>
-          &nbsp; Icon made by Freepik from www.flaticon.com &nbsp;
+          &copy; 2024 NUS GroupMatch &nbsp;
           <span className="divider">|</span> &nbsp;
           <span className="feedBack" onClick={handleShow}>
             Feedback
           </span>
         </p>
+        <small>
+          <p>Acknowledgement - Icons made by Freepik from www.flaticon.com</p>
+        </small>
       </footer>
     </Container>
   );

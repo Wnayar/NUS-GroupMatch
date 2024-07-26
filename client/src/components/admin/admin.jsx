@@ -29,7 +29,6 @@ const Admin = () => {
           id="uncontrolled-tab-example"
           className="mb-3"
         >
-
           <Tab eventKey="userReports" title="User Reports">
             <Reports />
           </Tab>

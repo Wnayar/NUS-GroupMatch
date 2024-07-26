@@ -145,7 +145,10 @@ const UserModal = (props) => {
       )}
       {showAlert && (
         <Alert variant="success">
-          <Alert.Heading>{showAlert}</Alert.Heading>
+          {/* <Alert.Heading>{showAlert}</Alert.Heading> */}
+          <b>
+            <p>{showAlert}</p>
+          </b>
           <p>
             Report submitted: Thank you for helping to improve the NUS
             GroupMatch community.
