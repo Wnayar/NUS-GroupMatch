@@ -62,7 +62,7 @@ export async function signUp(req, res) {
 
     const newUserProfile = new UserProfile({
       profileIcon: "businessman.png",
-      displayName: "",
+      displayName: username,
       username,
       email,
       telegramHandle,

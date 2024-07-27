@@ -25,7 +25,7 @@ export async function displayOtherProfile(req, res) {
     if (userProfile) {
       res.send({ user: userProfile, viewer: req.session.user.username });
     } else {
-      res.status(404).send({ message: "User does not exist" });
+      res.status(404).send({ userNotFound: true });
     }
   } catch (err) {
     console.log(err);

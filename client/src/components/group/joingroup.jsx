@@ -20,6 +20,7 @@ const JoinGroup = () => {
   const [validated, setValidated] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [alertLoading, setAlertLoading] = useState(false);
+  const [displayNames, setdisplayNames] = useState("");
 
   const [type, setType] = useState("Subject");
   const [data, setData] = useState(null);
@@ -90,6 +91,38 @@ const JoinGroup = () => {
           navigate,
         );
         if (!response.message) {
+          // Get usernames from group data
+          const membersUsernames = [];
+          for (let i = 0; i < response.length; i++) {
+            membersUsernames[i] = [];
+            for (let j = 0; j < response[i].members.length; j++) {
+              membersUsernames[i][j] = response[i].members[j];
+            }
+          }
+          // fetch user data from server
+          const members = await protectedFetch("/group/findMembers", navigate, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(membersUsernames),
+          });
+
+          // create array of display names
+          let tempArr = [];
+          for (let i = 0; i < members.users2DArr.length; i++) {
+            tempArr[i] = [];
+            for (let j = 0; j < members.users2DArr[i].length; j++) {
+              const user = members.users2DArr[i][j];
+              if (user.displayName) {
+                tempArr[i][j] = user.displayName;
+              } else {
+                tempArr[i][j] = user.username;
+              }
+            }
+          }
+          setdisplayNames(tempArr);
+
           setData(response);
         } else if (response.message) {
           setData(null);
@@ -105,6 +138,38 @@ const JoinGroup = () => {
           navigate,
         );
         if (!response.message) {
+          // Get usernames from group data
+          const membersUsernames = [];
+          for (let i = 0; i < response.length; i++) {
+            membersUsernames[i] = [];
+            for (let j = 0; j < response[i].members.length; j++) {
+              membersUsernames[i][j] = response[i].members[j];
+            }
+          }
+          // fetch user data from server
+          const members = await protectedFetch("/group/findMembers", navigate, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(membersUsernames),
+          });
+
+          // create array of display names
+          let tempArr = [];
+          for (let i = 0; i < members.users2DArr.length; i++) {
+            tempArr[i] = [];
+            for (let j = 0; j < members.users2DArr[i].length; j++) {
+              const user = members.users2DArr[i][j];
+              if (user.displayName) {
+                tempArr[i][j] = user.displayName;
+              } else {
+                tempArr[i][j] = user.username;
+              }
+            }
+          }
+          setdisplayNames(tempArr);
+
           setData(response);
         } else if (response.message) {
           setData(null);
@@ -229,7 +294,7 @@ const JoinGroup = () => {
         )}
         <ListGroup>
           {data &&
-            data.map((x) => (
+            data.map((x, indexOfX) => (
               <div key={x._id}>
                 <ListGroup.Item variant="light" key={x._id}>
                   <Row className="generalTheme">
@@ -257,16 +322,16 @@ const JoinGroup = () => {
 
                     <Row>
                       <div>
-                        {x.members.map((y) => (
+                        {x.members.map((y, indexOfY) => (
                           <div key={y} className="generalTheme">
-                            {x.members.indexOf(y) + 1}.{" "}
+                            {indexOfY + 1}.{" "}
                             <span
                               role="button"
                               onClick={handleShow}
                               id={y}
                               className="members"
                             >
-                              {y}
+                              {displayNames[indexOfX][indexOfY]}
                             </span>
                           </div>
                         ))}

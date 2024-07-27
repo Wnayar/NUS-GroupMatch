@@ -32,6 +32,7 @@ import {
   showGroupsBySubject,
   leaveGroup,
   deleteGroup,
+  findMembersDisplayNames,
 } from "../controllers/dashboard.js";
 import { feedback } from "../controllers/userFeedback.js";
 
@@ -85,6 +86,8 @@ router.delete("/deleteGeneralImprovement/:reportId", deleteGeneralImprovement);
 router.delete("/deleteBug/:reportId", deleteBug);
 
 // Groups
+router.post("/group/findMembers", findMembersDisplayNames);
+
 router.get("/showMyGroups", showMyGroups);
 
 router.get("/showGroup/:groupName", showGroup);

@@ -38,6 +38,7 @@ const Bugs = () => {
         {
           method: "DELETE",
         },
+        "/dashboard",
       );
       if (responseDeleteReport.success === true) {
         const dataArray = data.filter((report) => report._id !== reportId);
@@ -54,7 +55,12 @@ const Bugs = () => {
 
   const fetchData = async () => {
     try {
-      const jsonData = await protectedFetch("/bugs", navigate);
+      const jsonData = await protectedFetch(
+        "/bugs",
+        navigate,
+        {},
+        "/dashboard",
+      );
       if (
         jsonData._id !== null &&
         JSON.stringify(jsonData) !== JSON.stringify(data)

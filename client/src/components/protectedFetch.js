@@ -1,4 +1,13 @@
-export default async function protectedFetch(url, navigate, options) {
+export default async function protectedFetch(
+  url,
+  navigate,
+  options,
+  navigateTo,
+) {
+  let redirectLoc = "/";
+  if (navigateTo) {
+    redirectLoc = navigateTo;
+  }
   const serverUrl = "http://localhost:5050";
   if (options) {
     options.credentials = "include";
@@ -11,10 +20,10 @@ export default async function protectedFetch(url, navigate, options) {
   response = await response.json();
 
   if (response.failedAuthentication) {
-    navigate("/");
+    navigate(navigateTo);
   } else if (response.authenticationError) {
     console.error(response.authenticationError.message);
-    navigate("/");
+    navigate(navigateTo);
   } else {
     return response;
   }
@@ -27,14 +36,15 @@ example usage:  const response = await protectedFetch(`/${user.username}/update`
                         "Content-Type": "application/json",
                       },
                       body: JSON.stringify(user),
-                    }
+                    },
+                    "/dashboard"
                   );
 
 paramater: 
 url - same as fetch but only needs string after '/'
 navigate- useNavigate() hook
 (optional) options- same as fetch
-
+(optional) navigateTo- path to redirect user to if authentication fails 
 return:
 promise<res>
 

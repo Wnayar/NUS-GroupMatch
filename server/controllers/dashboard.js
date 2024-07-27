@@ -1,4 +1,23 @@
 import Group from "../schemas/groupSchema.js";
+import UserProfile from "../schemas/userProfileSchema.js";
+
+export async function findMembersDisplayNames(req, res) {
+  try {
+    let members2DArr = req.body;
+    let users2DArr = [];
+    let groupNo = 0;
+    for (const memberArr of members2DArr) {
+      users2DArr[groupNo] = await UserProfile.find({
+        username: { $in: memberArr },
+      });
+      groupNo++;
+    }
+    res.send({ users2DArr: users2DArr }).status(200);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send({ errorMessage: err });
+  }
+}
 
 // showMyGroups function (get)
 export async function showMyGroups(req, res) {

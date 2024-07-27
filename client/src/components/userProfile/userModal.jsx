@@ -16,7 +16,7 @@ const UserModal = (props) => {
   const handleClose = props.handleClose;
   const navigate = useNavigate();
   const [user, setUser] = useState("");
-
+  const [userNotFound, setUserNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [showReport, setShowReport] = useState(false);
@@ -96,7 +96,7 @@ const UserModal = (props) => {
   async function fetchData() {
     const res = await protectedFetch(`/view/${props.username}`, navigate);
 
-    if (res.viewer === props.username) {
+    if (res.viewer === props.username || res.userNotFound) {
       setShowReportButton(false);
     }
 
@@ -107,7 +107,20 @@ const UserModal = (props) => {
       setShowReportButton(true);
     }
 
-    if (!user.username) {
+    if (res.userNotFound) {
+      setLoading(false);
+      setUserNotFound(true);
+      setUser({
+        profileIcon: "",
+        displayName: "",
+        username: "",
+        bio: "",
+        telegramHandle: "",
+        year: 0,
+        course: "",
+        email: "",
+      });
+    } else if (!user.username) {
       const userFromServer = res.user;
       setUser({
         profileIcon: userFromServer.profileIcon,
@@ -131,12 +144,18 @@ const UserModal = (props) => {
     } catch (err) {
       console.error(err);
     }
-  }, [navigate, user, showAlertModal, showAlert]);
+  }, [navigate, showAlertModal, showAlert]);
 
   return (
     <Modal size="sm" show={props.show} onHide={handleClose}>
       <Modal.Header closeButton>
-        <Modal.Title>{props.username}</Modal.Title>
+        <Modal.Title>
+          {user.displayName
+            ? user.displayName
+            : user.username
+              ? user.username
+              : "User: " + props.username + " Not Found"}
+        </Modal.Title>
       </Modal.Header>
       {loading && (
         <div className="text-center">
@@ -157,6 +176,14 @@ const UserModal = (props) => {
       )}
       <Modal.Body id="modalBody">
         <Container>
+          <Row>
+            <Col>
+              <Alert show={userNotFound} variant="warning">
+                User Not Found! User: {props.username} may have been banned or
+                deleted.
+              </Alert>
+            </Col>
+          </Row>
           <Modal show={showReport} onHide={handleCloseReport} backdrop="static">
             <Modal.Header closeButton>
               <Modal.Title>Report User</Modal.Title>
@@ -201,7 +228,9 @@ const UserModal = (props) => {
 
           <Row>
             <Col xs="4" lg="5" className="d-flex justify-content-center">
-              <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
+              {user.username && (
+                <Image src={`/ProfileIcons/${user.profileIcon}`} fluid />
+              )}
             </Col>
             <Col className="align-self-end" lg="6" xs="6">
               <Row
@@ -211,7 +240,9 @@ const UserModal = (props) => {
                 {user.displayName || user.username}
               </Row>
               <Row>
-                <div className="text-muted"> @{user.username}</div>
+                <div className="text-muted">
+                  {user.username && "@" + user.username}
+                </div>
               </Row>
             </Col>
           </Row>
@@ -220,41 +251,45 @@ const UserModal = (props) => {
               <CourseAndYear course={user.course} year={user.year} />
             </Col>
           </Row>
-          <Row className="mt-4 bg-white rounded d-flex justify-content-center fw-medium">
-            Contact
-          </Row>
-          <Row className="bg-white rounded">
-            <Col
-              title={user.email}
-              className="mt-2 d-flex justify-content-center overflow-hidden"
-            >
-              <img
-                src="/envelope-fill.svg"
-                alt="Bootstrap"
-                width="25"
-                height="25"
-                className="me-2 mb-1"
-              />
-              {user.email}
-            </Col>
-          </Row>
-          <Row className="bg-white rounded">
-            <Col
-              title={user.telegramHandle}
-              className="mt-2 d-flex justify-content-center"
-            >
-              <img
-                src="/telegram.svg"
-                alt="Bootstrap"
-                width="25"
-                height="25"
-                className="me-2 mb-1"
-              />
-              {(user.telegramHandle && "@" + user.telegramHandle) || (
-                <em> -Not Specified-</em>
-              )}
-            </Col>
-          </Row>
+          {user.username && (
+            <div>
+              <Row className="mt-4 bg-white rounded d-flex justify-content-center fw-medium">
+                Contact
+              </Row>
+              <Row className="bg-white rounded">
+                <Col
+                  title={user.email}
+                  className="mt-2 d-flex justify-content-center overflow-hidden"
+                >
+                  <img
+                    src="/envelope-fill.svg"
+                    alt="Bootstrap"
+                    width="25"
+                    height="25"
+                    className="me-2 mb-1"
+                  />
+                  {user.email}
+                </Col>
+              </Row>
+              <Row className="bg-white rounded">
+                <Col
+                  title={user.telegramHandle}
+                  className="mt-2 d-flex justify-content-center"
+                >
+                  <img
+                    src="/telegram.svg"
+                    alt="Bootstrap"
+                    width="25"
+                    height="25"
+                    className="me-2 mb-1"
+                  />
+                  {(user.telegramHandle && "@" + user.telegramHandle) || (
+                    <em> -Not Specified-</em>
+                  )}
+                </Col>
+              </Row>
+            </div>
+          )}
           <About bio={user.bio} />
         </Container>
       </Modal.Body>

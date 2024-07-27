@@ -105,7 +105,12 @@ const Reports = () => {
 
   const fetchData = async () => {
     try {
-      const jsonData = await protectedFetch("/reports", navigate);
+      const jsonData = await protectedFetch(
+        "/reports",
+        navigate,
+        {},
+        "/dashboard",
+      );
       if (
         jsonData._id !== null &&
         JSON.stringify(jsonData) !== JSON.stringify(data)
