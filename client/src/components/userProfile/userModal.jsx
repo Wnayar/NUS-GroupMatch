@@ -115,7 +115,7 @@ const UserModal = (props) => {
         username: userFromServer.username,
         bio: userFromServer.bio,
         telegramHandle: userFromServer.telegramHandle,
-        year: userFromServer.yearOfStudy,
+        year: userFromServer.year,
         course: userFromServer.course,
         email: userFromServer.email,
       });
