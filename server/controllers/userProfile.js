@@ -42,7 +42,7 @@ export async function updateProfile(req, res) {
         displayName: req.body.displayName,
         bio: req.body.bio,
         telegramHandle: req.body.telegramHandle,
-        yearOfStudy: req.body.year,
+        year: req.body.year,
         course: req.body.course,
         email: req.body.email,
       },

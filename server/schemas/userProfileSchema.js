@@ -21,7 +21,7 @@ const UserProfileSchema = new mongoose.Schema({
   course: {
     type: String,
   },
-  yearOfStudy: {
+  year: {
     type: Number,
   },
   bio: {

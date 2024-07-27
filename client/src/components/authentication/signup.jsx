@@ -117,7 +117,6 @@ const SignUp = () => {
           values[prop] = values[prop].trim();
         }
       }
-
       timeoutID = setTimeout(() => setserverPending(true), 5000);
       let response = await fetch("http://localhost:5050/signup", {
         method: "POST",
@@ -163,7 +162,7 @@ const SignUp = () => {
             password: "",
             confirmPassword: "",
             telegramHandle: "",
-            year: "",
+            year: "1",
             course: "",
           }}
         >

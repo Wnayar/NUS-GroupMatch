@@ -51,9 +51,8 @@ export async function login(req, res) {
 
 export async function signUp(req, res) {
   try {
-    const { username, email, password, telegramHandle, yearOfStudy, course } =
+    const { username, email, password, telegramHandle, year, course } =
       req.body;
-
     const newUserCredentials = new UserCredential({
       username,
       email,
