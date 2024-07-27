@@ -307,7 +307,9 @@ const About = (props) => {
       <div className="bg-white rounded mt-4">
         <Row className="d-flex justify-content-center fw-medium">About</Row>
         <Row className="pb-4">
-          <Col className="d-flex justify-content-center mt-3">{about}</Col>
+          <Col className="d-flex justify-content-center mt-3 pe-4 ps-4">
+            {about}
+          </Col>
         </Row>
       </div>
     );

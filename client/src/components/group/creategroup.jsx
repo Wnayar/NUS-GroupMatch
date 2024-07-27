@@ -50,7 +50,7 @@ const CreateGroup = () => {
   async function handleClassNUSMods() {
     try {
       let response = await fetch(
-        `https://api.nusmods.com/v2/${yearInput}/modules/${subjectInput.toUpperCase()}.json`,
+        `https://api.nusmods.com/v2/${yearInput}/modules/${subjectInput.toUpperCase().trimStart()}.json`,
       );
       response = await response.json();
       const sorterByDay = {

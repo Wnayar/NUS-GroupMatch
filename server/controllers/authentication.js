@@ -68,7 +68,7 @@ export async function signUp(req, res) {
       email,
       telegramHandle,
       course,
-      yearOfStudy,
+      year,
       bio: "",
     });
     await newUserProfile.save();
