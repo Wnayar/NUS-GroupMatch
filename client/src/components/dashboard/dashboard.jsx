@@ -141,7 +141,11 @@ const Dashboard = () => {
         {!data && !loading && (
           <ListGroup>
             {" "}
-            <ListGroup.Item className="NoGroupsFound" key="noGroups">
+            <ListGroup.Item
+              className="NoGroupsFound"
+              variant="light rounded shadow-sm"
+              key="noGroups"
+            >
               {" "}
               <div className="text-center">
                 {" "}
@@ -165,7 +169,10 @@ const Dashboard = () => {
           {data &&
             data.map((x, indexOfX) => (
               <div key={x._id}>
-                <ListGroup.Item variant="light">
+                <ListGroup.Item
+                  className="itemList"
+                  variant="light rounded shadow-sm"
+                >
                   <Row
                     style={{ color: "#34568B", fontFamily: "Times New Roman" }}
                     className="generalTheme"

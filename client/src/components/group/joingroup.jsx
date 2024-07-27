@@ -273,7 +273,11 @@ const JoinGroup = () => {
           <div className="text-center">
             <ListGroup>
               {" "}
-              <ListGroup.Item className="NoGroupsFound" key="noGroups">
+              <ListGroup.Item
+                className="NoGroupsFound"
+                variant="light rounded shadow-sm"
+                key="noGroups"
+              >
                 {" "}
                 <div className="text-center">
                   {" "}
@@ -296,7 +300,11 @@ const JoinGroup = () => {
           {data &&
             data.map((x, indexOfX) => (
               <div key={x._id}>
-                <ListGroup.Item variant="light" key={x._id}>
+                <ListGroup.Item
+                  className="itemList"
+                  variant="light rounded shadow-sm"
+                  key={x._id}
+                >
                   <Row className="generalTheme">
                     <u>
                       <h4>

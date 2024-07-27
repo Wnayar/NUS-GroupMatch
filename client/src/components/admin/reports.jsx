@@ -144,7 +144,11 @@ const Reports = () => {
         )}
         {!data && !loading && (
           <ListGroup>
-            <ListGroup.Item className="NoOutStandingReports" key="noGroups">
+            <ListGroup.Item
+              className="NoOutStandingReports"
+              variant="light rounded shadow-sm"
+              key="noGroups"
+            >
               <div className="text-center">
                 <h4>
                   {" "}
@@ -157,7 +161,10 @@ const Reports = () => {
         {data &&
           data.map((x) => (
             <div key={x._id}>
-              <ListGroup.Item variant="light">
+              <ListGroup.Item
+                className="itemList"
+                variant="light rounded shadow-sm"
+              >
                 <br></br>
                 <h5>
                   <Row>

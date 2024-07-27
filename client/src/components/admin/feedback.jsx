@@ -88,7 +88,11 @@ const Feedback = () => {
         )}
         {!data && !loading && (
           <ListGroup>
-            <ListGroup.Item className="NoOutStandingFeedback" key="noGroups">
+            <ListGroup.Item
+              className="NoOutStandingFeedback"
+              variant="light rounded shadow-sm"
+              key="noGroups"
+            >
               <div className="text-center">
                 <h4>
                   {" "}
@@ -101,7 +105,10 @@ const Feedback = () => {
         {data &&
           data.map((x) => (
             <div key={x._id}>
-              <ListGroup.Item variant="light">
+              <ListGroup.Item
+                className="itemList"
+                variant="light rounded shadow-sm"
+              >
                 <br></br>
                 <h5>
                   <Row>
