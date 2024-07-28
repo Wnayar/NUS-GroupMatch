@@ -231,7 +231,7 @@ const UserProfile = () => {
           </Col>
         </Row>
       </Container>
-      <div id="footer">
+      <div>
         <Footer />
       </div>
     </div>
