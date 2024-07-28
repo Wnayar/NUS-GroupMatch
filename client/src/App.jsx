@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./components/authentication/login.jsx";
 import SignUp from "./components/authentication/signup.jsx";
+import CheckIfLoggedIn from "./components/authentication/checkIfLoggedIn.jsx";
 import AuthProvider from "./wrapper/AuthProvider.jsx";
 import Dashboard from "./components/dashboard/dashboard.jsx";
 import JoinGroup from "./components/group/joingroup.jsx";
@@ -24,6 +25,7 @@ const App = () => {
             <Route path="/admin" element={<Admin />} />
             <Route path="/user/profile" element={<UserProfile />} />
             <Route path="/user/changepassword" element={<ChangePassword />} />
+            <Route path="*" element={<CheckIfLoggedIn />} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>

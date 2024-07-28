@@ -20,10 +20,10 @@ export default async function protectedFetch(
   response = await response.json();
 
   if (response.failedAuthentication) {
-    navigate(navigateTo);
+    navigate(redirectLoc);
   } else if (response.authenticationError) {
     console.error(response.authenticationError.message);
-    navigate(navigateTo);
+    navigate(redirectLoc);
   } else {
     return response;
   }

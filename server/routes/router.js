@@ -6,6 +6,7 @@ import {
   checkUsername,
   checkEmail,
   changePassword,
+  checkUserLoggedIn,
 } from "../controllers/authentication.js";
 import {
   reports,
@@ -37,6 +38,8 @@ import {
 import { feedback } from "../controllers/userFeedback.js";
 
 const router = express.Router();
+
+router.get("/user/checkLoggedIn", checkUserLoggedIn);
 
 // Login
 router.post("/", login);

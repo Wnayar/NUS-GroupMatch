@@ -119,6 +119,17 @@ export async function checkEmail(req, res) {
   }
 }
 
+export async function checkUserLoggedIn(req, res) {
+  try {
+    if (req.session.user) {
+      res.status(404).send({ loggedIn: true });
+    }
+  } catch (err) {
+    console.log(err);
+    res.status(400).send(err);
+  }
+}
+
 export async function changePassword(req, res) {
   try {
     const username = req.session.user.username;
