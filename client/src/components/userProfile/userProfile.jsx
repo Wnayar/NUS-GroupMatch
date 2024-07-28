@@ -13,8 +13,6 @@ import ProfileUpdateForm from "./userUpdateForm";
 import Popover from "react-bootstrap/Popover";
 import ProfileIcon from "./profileIcon";
 import Footer from "../general/footer";
-import { Oval } from "react-loading-icons";
-
 
 const profileIconArr = [
   "astronaut.png",
@@ -49,16 +47,12 @@ const UserProfile = () => {
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
   const [enlarge, setEnlarge] = useState("");
-  const [test, setTest] = useState("");
-  const [loading, setLoading] = useState(true);
   let tempProfileIconArr = profileIconArr.filter(
     (iconName) => iconName !== user.profileIcon,
   );
 
   let largerArr = [];
   let pos = 0;
-
-
 
   for (let i = 0; i < tempProfileIconArr.length - 4; i += 5) {
     largerArr[pos] = tempProfileIconArr.slice(i, i + 5);
@@ -87,28 +81,6 @@ const UserProfile = () => {
         course: userFromServer.course,
         email: userFromServer.email,
       });
-      setLoading(false);
-      setTest(largerArr.map(subArr => {
-        return (
-          <Row
-            draggable="false"
-            className="mb-3"
-            key={subArr[0]}
-          >
-            {subArr.map((iconName) => {
-              return (
-                <ProfileIcon
-                  key={iconName}
-                  icon={iconName}
-                  user={user}
-                  setUser={setUser}
-                />
-              
-              );
-            })}
-          </Row>
-        );
-      }))
     }
   }
 
@@ -123,12 +95,6 @@ const UserProfile = () => {
   return (
     <div>
       <Navigationbar />
-              {loading && (
-          <div className="text-center">
-            <Oval stroke="	#2F4F4F" />
-          </div>
-        )}
-        {!loading &&  <div>
       <Container draggable="false">
         {show && (
           <ProfileUpdateForm
@@ -147,11 +113,10 @@ const UserProfile = () => {
                     rootClose
                     trigger="click"
                     overlay={
-                    
-                      <Popover id="popover"  >
+                      <Popover id="popover">
                         <Popover.Body>
-                          <Container draggable="false" >
-                            {/* {largerArr.map((subArr) => {
+                          <Container draggable="false">
+                            {largerArr.map((subArr) => {
                               return (
                                 <Row
                                   draggable="false"
@@ -166,13 +131,11 @@ const UserProfile = () => {
                                         user={user}
                                         setUser={setUser}
                                       />
-                                    
                                     );
                                   })}
                                 </Row>
                               );
-                            })} */}
-                            {test}
+                            })}
                           </Container>
                         </Popover.Body>
                       </Popover>
@@ -267,10 +230,10 @@ const UserProfile = () => {
             </Row>
           </Col>
         </Row>
-      </Container>  <Footer /></div>}
-      {/* <div>
+      </Container>
+      <div id="footer">
         <Footer />
-      </div> */}
+      </div>
     </div>
   );
 };
