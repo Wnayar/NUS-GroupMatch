@@ -12,7 +12,6 @@ const Navigationbar = (props) => {
 
   const auth = useAuth();
   const [data, setData] = useState(false);
-  const [profileName, setProfileName] = useState("");
 
   const unselectedTabDesign = { color: "" };
   const [colorMyGroups, setColorMyGroups] = useState(unselectedTabDesign);
@@ -47,13 +46,12 @@ const Navigationbar = (props) => {
         if (jsonData.admin) {
           setData(true);
         }
-        setProfileName(jsonData.username);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
     fetchData();
-  }, [data, profileName]);
+  }, [data]);
 
   return (
     <Navbar
@@ -115,7 +113,7 @@ const Navigationbar = (props) => {
             id="basic-nav-dropdown"
           >
             <NavDropdown.Item as={Link} to={"/user/profile"}>
-              Profile ({profileName})
+              Profile
             </NavDropdown.Item>
             <NavDropdown.Divider />
             <NavDropdown.Item as={Link} to={"/user/changepassword"}>

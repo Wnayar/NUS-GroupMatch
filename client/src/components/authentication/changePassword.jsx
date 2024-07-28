@@ -224,7 +224,7 @@ const ChangePassword = () => {
           </Col>
         </Row>
       </Container>
-      <div style={{ position: "absolute", bottom: "0" }}>
+      <div>
         <Footer />
       </div>
     </div>

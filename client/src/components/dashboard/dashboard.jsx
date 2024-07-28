@@ -11,6 +11,8 @@ import Col from "react-bootstrap/Col";
 import protectedFetch from "../protectedFetch";
 import { Oval } from "react-loading-icons";
 import UserModal from "../userProfile/userModal.jsx";
+import Popover from "react-bootstrap/Popover";
+
 
 const Dashboard = () => {
   const tab = "My Groups";
