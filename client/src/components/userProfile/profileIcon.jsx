@@ -1,4 +1,5 @@
 import Col from "react-bootstrap/Col";
+import { useState } from "react";
 import Image from "react-bootstrap/Image";
 import { useNavigate } from "react-router-dom";
 import protectedFetch from "../protectedFetch";
@@ -7,6 +8,7 @@ import "./css/profileIcon.css";
 const ProfileIcon = (props) => {
   const user = props.user;
   const setUser = props.setUser;
+  const [enlarge, setEnlarge] = useState("");
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
@@ -51,6 +53,13 @@ const ProfileIcon = (props) => {
         role="button"
         id={props.icon}
         onClick={handleSubmit}
+        style={{ transform: enlarge }}
+        onMouseOver={(e) => {
+          setEnlarge("Scale(1.2)");
+        }}
+        onMouseOut={(e) => {
+          setEnlarge("");
+        }}
         src={`/ProfileIcons/${props.icon}`}
         fluid
       />

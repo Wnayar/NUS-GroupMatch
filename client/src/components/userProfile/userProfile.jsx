@@ -46,6 +46,7 @@ const UserProfile = () => {
   });
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
+  const [enlarge, setEnlarge] = useState("");
   let tempProfileIconArr = profileIconArr.filter(
     (iconName) => iconName !== user.profileIcon,
   );
@@ -145,6 +146,13 @@ const UserProfile = () => {
                       id="profileIcon"
                       title="Change Profile Icon"
                       role="button"
+                      style={{ transform: enlarge }}
+                      onMouseOver={(e) => {
+                        setEnlarge("Scale(1.2)");
+                      }}
+                      onMouseOut={(e) => {
+                        setEnlarge("");
+                      }}
                       src={`/ProfileIcons/${user.profileIcon}`}
                       fluid
                     />
