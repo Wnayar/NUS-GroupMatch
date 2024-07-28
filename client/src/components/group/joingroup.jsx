@@ -110,14 +110,22 @@ const JoinGroup = () => {
 
           // create array of display names
           let tempArr = [];
-          for (let i = 0; i < members.users2DArr.length; i++) {
+          for (let i = 0; i < response.length; i++) {
             tempArr[i] = [];
-            for (let j = 0; j < members.users2DArr[i].length; j++) {
-              const user = members.users2DArr[i][j];
-              if (user.displayName) {
-                tempArr[i][j] = user.displayName;
-              } else {
-                tempArr[i][j] = user.username;
+            for (let j = 0; j < response[i].members.length; j++) {
+              const username = response[i].members[j];
+              let user;
+
+              // Search operation so that names match
+              for (let z = 0; z < members.users2DArr[i].length; z++) {
+                if (username === members.users2DArr[i][z].username) {
+                  user = members.users2DArr[i][z];
+                  if (user.displayName) {
+                    tempArr[i][j] = user.displayName;
+                  } else {
+                    tempArr[i][j] = user.username;
+                  }
+                }
               }
             }
           }
@@ -157,14 +165,22 @@ const JoinGroup = () => {
 
           // create array of display names
           let tempArr = [];
-          for (let i = 0; i < members.users2DArr.length; i++) {
+          for (let i = 0; i < response.length; i++) {
             tempArr[i] = [];
-            for (let j = 0; j < members.users2DArr[i].length; j++) {
-              const user = members.users2DArr[i][j];
-              if (user.displayName) {
-                tempArr[i][j] = user.displayName;
-              } else {
-                tempArr[i][j] = user.username;
+            for (let j = 0; j < response[i].members.length; j++) {
+              const username = response[i].members[j];
+              let user;
+
+              // Search operation so that names match
+              for (let z = 0; z < members.users2DArr[i].length; z++) {
+                if (username === members.users2DArr[i][z].username) {
+                  user = members.users2DArr[i][z];
+                  if (user.displayName) {
+                    tempArr[i][j] = user.displayName;
+                  } else {
+                    tempArr[i][j] = user.username;
+                  }
+                }
               }
             }
           }

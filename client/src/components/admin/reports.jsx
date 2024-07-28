@@ -12,6 +12,7 @@ import UserModal from "../userProfile/userModal.jsx";
 const Reports = () => {
   const [show, setShow] = useState(false);
   const [username, setUsername] = useState("");
+  const [displayNames, setdisplayNames] = useState("");
 
   function handleShow(e) {
     const username = e.currentTarget.id;
@@ -115,6 +116,63 @@ const Reports = () => {
         jsonData._id !== null &&
         JSON.stringify(jsonData) !== JSON.stringify(data)
       ) {
+        // Get usernames from group data
+        const membersUsernames = [];
+        for (let i = 0; i < jsonData.length; i++) {
+          membersUsernames[i] = [];
+
+          membersUsernames[i][0] = jsonData[i].userToBeReported;
+          membersUsernames[i][1] = jsonData[i].userReporting;
+        }
+        // fetch user data from server
+        const members = await protectedFetch("/group/findMembers", navigate, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(membersUsernames),
+        });
+
+        // create array of display names
+        let tempArr = [];
+        for (let i = 0; i < jsonData.length; i++) {
+          tempArr[i] = [];
+
+          if (
+            jsonData[i].userToBeReported === members.users2DArr[i][0].username
+          ) {
+            const reportedUser = members.users2DArr[i][0];
+            const reportingUser = members.users2DArr[i][1];
+            if (reportedUser.displayName) {
+              tempArr[i][0] = reportedUser.displayName;
+            } else {
+              tempArr[i][0] = reportedUser.username;
+            }
+
+            if (reportingUser.displayName) {
+              tempArr[i][1] = reportingUser.displayName;
+            } else {
+              tempArr[i][1] = reportingUser.username;
+            }
+          } else {
+            const reportedUser = members.users2DArr[i][1];
+            const reportingUser = members.users2DArr[i][0];
+
+            if (reportedUser.displayName) {
+              tempArr[i][0] = reportedUser.displayName;
+            } else {
+              tempArr[i][0] = reportedUser.username;
+            }
+
+            if (reportingUser.displayName) {
+              tempArr[i][1] = reportingUser.displayName;
+            } else {
+              tempArr[i][1] = reportingUser.username;
+            }
+          }
+        }
+        setdisplayNames(tempArr);
+
         setData(jsonData);
       }
       setLoading(false);
@@ -159,7 +217,7 @@ const Reports = () => {
           </ListGroup>
         )}
         {data &&
-          data.map((x) => (
+          data.map((x, indexOfX) => (
             <div key={x._id}>
               <ListGroup.Item
                 className="itemList"
@@ -185,7 +243,7 @@ const Reports = () => {
                           id={x.userToBeReported}
                           className="members"
                         >
-                          {x.userToBeReported}
+                          {displayNames[indexOfX][0]}
                         </span>
                       </div>
                     </h4>
@@ -212,7 +270,7 @@ const Reports = () => {
                         id={x.userReporting}
                         className="members"
                       >
-                        {x.userReporting}
+                        {displayNames[indexOfX][1]}
                       </span>
                     </div>
                   </Row>

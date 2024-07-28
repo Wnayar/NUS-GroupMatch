@@ -12,6 +12,7 @@ import UserModal from "../userProfile/userModal.jsx";
 const Feedback = () => {
   const [show, setShow] = useState(false);
   const [username, setUsername] = useState("");
+  const [displayNames, setdisplayNames] = useState("");
 
   function handleShow(e) {
     const username = e.currentTarget.id;
@@ -59,6 +60,34 @@ const Feedback = () => {
         jsonData._id !== null &&
         JSON.stringify(jsonData) !== JSON.stringify(data)
       ) {
+        // Get usernames from group data
+        const membersUsernames = [];
+        for (let i = 0; i < jsonData.length; i++) {
+          membersUsernames[i] = [];
+
+          membersUsernames[i][0] = jsonData[i].userReporting;
+        }
+        // fetch user data from server
+        const members = await protectedFetch("/group/findMembers", navigate, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(membersUsernames),
+        });
+
+        // create array of display names
+        let tempArr = [];
+        for (let i = 0; i < members.users2DArr.length; i++) {
+          const user = members.users2DArr[i][0];
+          if (user.displayName) {
+            tempArr[i] = user.displayName;
+          } else {
+            tempArr[i] = user.username;
+          }
+        }
+        setdisplayNames(tempArr);
+
         setData(jsonData);
       }
       setLoading(false);
@@ -103,7 +132,7 @@ const Feedback = () => {
           </ListGroup>
         )}
         {data &&
-          data.map((x) => (
+          data.map((x, indexOfX) => (
             <div key={x._id}>
               <ListGroup.Item
                 className="itemList"
@@ -129,7 +158,7 @@ const Feedback = () => {
                           id={x.userReporting}
                           className="members"
                         >
-                          {x.userReporting}
+                          {displayNames[indexOfX]}
                         </span>
                       </div>
                     </h4>
