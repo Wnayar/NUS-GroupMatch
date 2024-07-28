@@ -13,6 +13,7 @@ import ProfileUpdateForm from "./userUpdateForm";
 import Popover from "react-bootstrap/Popover";
 import ProfileIcon from "./profileIcon";
 import Footer from "../general/footer";
+import { Oval } from "react-loading-icons";
 
 const profileIconArr = [
   "astronaut.png",
@@ -34,6 +35,7 @@ const profileIconArr = [
 ];
 
 const UserProfile = () => {
+  const [loading, setLoading] = useState(true);
   const [user, setUser] = useState({
     profileIcon: "",
     displayName: "",
@@ -81,6 +83,8 @@ const UserProfile = () => {
         course: userFromServer.course,
         email: userFromServer.email,
       });
+      setLoading(false);
+
     }
   }
 
@@ -95,6 +99,13 @@ const UserProfile = () => {
   return (
     <div>
       <Navigationbar />
+      {loading && (
+          <div className="text-center">
+            <Oval stroke="	#2F4F4F" />
+          </div>
+        )}
+      {!loading && 
+      <div>
       <Container draggable="false">
         {show && (
           <ProfileUpdateForm
@@ -234,6 +245,7 @@ const UserProfile = () => {
       <div>
         <Footer />
       </div>
+      </div>}
     </div>
   );
 };

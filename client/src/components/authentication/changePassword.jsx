@@ -89,9 +89,9 @@ const ChangePassword = () => {
   return (
     <div>
       <Navigationbar />
-      <Container fluid>
+      <Container >
         <Row className="mt-3 justify-content-center">
-          <Col xs="7" lg="2">
+          <Col xs="8" sm="6" md="5" lg="4">
             <Alert
               show={success}
               variant="success"
@@ -102,8 +102,15 @@ const ChangePassword = () => {
             </Alert>
           </Col>
         </Row>
-        <Row className="justify-content-center mt-5">
-          <Col lg="2" xs="11" className="bg-white rounded mt-5 pe-5">
+                <br></br>
+        <h4 className="generalHeader">
+          <b>Change Password</b>
+        </h4>
+        <div className="generalHeader">
+          <h5>Keep your account secure!</h5>
+        </div>
+        <Row className="justify-content-center mt-4">
+          <Col lg="5" md="7" sm="10" xs="11" className="bg-white rounded mt-5 pe-5">
             <Formik
               onSubmit={handleSubmit}
               initialValues={{
@@ -128,7 +135,7 @@ const ChangePassword = () => {
                     >
                       Current Password
                     </Form.Label>
-                    <Col>
+                    <Col lg="">
                       <Form.Control
                         type="password"
                         name="currPassword"
