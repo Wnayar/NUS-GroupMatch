@@ -70,6 +70,7 @@ const UserModal = (props) => {
       }
 
       // protected fetch to report a user
+      // note here the user.username is used instead of the form which has the display name
       let response = await protectedFetch("/reportUser", navigate, {
         method: "POST",
         headers: {
@@ -202,7 +203,7 @@ const UserModal = (props) => {
               <Modal.Body>
                 <Form.Group className="mb-3" controlId="reportUser">
                   <Form.Label>Report User:</Form.Label>
-                  <Form.Control type="text" disabled value={user.username} />
+                  <Form.Control type="text" disabled value={user.displayName} />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="reportReason">
                   <Form.Label>Reason:</Form.Label>
@@ -234,7 +235,7 @@ const UserModal = (props) => {
             </Col>
             <Col className="align-self-end" lg="6" xs="6">
               <Row
-                className="fs-2 fw-semibold overflow-hidden"
+                className="fs-2 fw-semibold overflow-auto"
                 title={user.displayName || user.username}
               >
                 {user.displayName || user.username}
