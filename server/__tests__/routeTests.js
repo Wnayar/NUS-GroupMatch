@@ -19,7 +19,7 @@ beforeAll(async () => {
   const PORT = process.env.PORT || 5050;
 
   const Mongo_URI =
-    "mongodb+srv://nic:qYJHPI2nfYIcf8nH@mernapp.qpkdhp7.mongodb.net/UnitTest?retryWrites=true&w=majority&appName=MERNapp";
+    "envToDo";
 
   (async () => {
     try {
